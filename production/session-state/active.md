@@ -344,4 +344,18 @@
 - Epic Status: **Epic `inventory-system` fully complete (4/4 stories: 001, 002, 003, 004 done)**
 - Next Step: Advance to next Core Epic (`analytical-instruments`) or execute Studio Gate Checks / Sprint Review
 
+## Session Extract — Studio Handover & Roadmap Pipeline 2026-11-18
+- Task: CCGS Studio Initialization, GitHub Migration, Hardware Profiling & Game Vision Alignment
+- Status: Complete & Active
+- Repository: Migrated and pushed to `mertgoevse-wq/Athanor-Ascension` on branch `main` (1 worktree, 1 branch)
+- Hardware Strategy: Dual-profile scalability targeting Dell Latitude 5530 (Intel Iris Xe, 16 GB RAM with 6-8 GB budget) + Ultra-Cinematic Nanite/Lumen profile for future gaming dGPUs
+- Character Systems: 5 Archetypes with unremovable base garments, layered protective apparel, Skyrim-style 1-99 progression across all skills
+- Companion Systems: Summoning available from start; tiers unlock via individual skill masteries and Total Skill Level sum
+- Sequential Autonomous Execution Pipeline:
+  1. `analytical-instruments` (UV-Vis, 1H-NMR, GC-MS spectrometers & 2D spectral UMG canvas)
+  2. `character-and-companions` (5 Archetypes, Layered Equipment & Summoning Companion Framework)
+  3. `procedural-open-world` (No Man's Sky procedural generation for 80+ labs, pop-up facilities & rogue NPCs alongside hand-crafted core questlines)
+- Next Command: `/create-stories analytical-instruments` or implement Story 001 of Analytical Instruments
+
+
 
