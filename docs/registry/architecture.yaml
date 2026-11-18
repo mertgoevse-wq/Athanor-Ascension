@@ -40,7 +40,7 @@
 #   unsupported layout, with its number.
 
 version: 1
-last_updated: ""
+last_updated: "2026-11-18"
 
 # ─── STATE OWNERSHIP ─────────────────────────────────────────────────────────
 # Who is the authoritative owner of each piece of shared game state.
@@ -53,7 +53,42 @@ last_updated: ""
 # interface: how other systems access this state (read-only property, method call,
 #   signal, shared resource, etc.) — this is the contract other ADRs depend on.
 
-state_ownership: []
+state_ownership:
+  - state: reaction_mixture_state
+    status: active
+    owner_system: reaction-engine
+    adr: docs/architecture/adr-0001-pure-cpp-kinetic-solver.md
+    interface: "FChemicalMixture (moles, temperature, volume, concentrations)"
+    write_access: reaction-engine-only
+    referenced_by:
+      - docs/architecture/adr-0001-pure-cpp-kinetic-solver.md
+      - docs/architecture/adr-0002-astm-glassware-joint-dag.md
+      - docs/architecture/adr-0003-dual-resource-inventory-molar-accounting.md
+    added: 2026-11-18
+    revised: ""
+
+  - state: apparatus_dag_topology
+    status: active
+    owner_system: glassware-physics
+    adr: docs/architecture/adr-0002-astm-glassware-joint-dag.md
+    interface: "AApparatusAssemblyActor (DAG adjacency list, joint connections)"
+    write_access: glassware-physics-only
+    referenced_by:
+      - docs/architecture/adr-0002-astm-glassware-joint-dag.md
+      - docs/architecture/adr-0003-dual-resource-inventory-molar-accounting.md
+    added: 2026-11-18
+    revised: ""
+
+  - state: inventory_chemical_reservation
+    status: active
+    owner_system: inventory-system
+    adr: docs/architecture/adr-0003-dual-resource-inventory-molar-accounting.md
+    interface: "ULabcraftInventoryComponent (FChemicalTransferReservation)"
+    write_access: inventory-system-only
+    referenced_by:
+      - docs/architecture/adr-0003-dual-resource-inventory-molar-accounting.md
+    added: 2026-11-18
+    revised: ""
 
 # Example:
 #
@@ -81,7 +116,34 @@ state_ownership: []
 #
 # pattern options: signal | direct_call | event_bus | shared_resource | rpc | none
 
-interfaces: []
+interfaces:
+  - contract: chemical_transport_routing
+    status: active
+    pattern: direct_call
+    producer: glassware-physics
+    consumers:
+      - reaction-engine
+      - inventory-system
+    adr: docs/architecture/adr-0002-astm-glassware-joint-dag.md
+    signal_signature: "RouteFluidTransfer(double RequestedMolesPerSecond, double DeltaTime)"
+    referenced_by:
+      - docs/architecture/adr-0002-astm-glassware-joint-dag.md
+    added: 2026-11-18
+    revised: ""
+
+  - contract: inventory_chemical_transaction
+    status: active
+    pattern: direct_call
+    producer: inventory-system
+    consumers:
+      - reaction-engine
+      - glassware-physics
+    adr: docs/architecture/adr-0003-dual-resource-inventory-molar-accounting.md
+    signal_signature: "ReserveChemicalTransfer(Source, Target, RequestedMoles) -> FChemicalTransferReservation"
+    referenced_by:
+      - docs/architecture/adr-0003-dual-resource-inventory-molar-accounting.md
+    added: 2026-11-18
+    revised: ""
 
 # Example:
 #
@@ -110,7 +172,26 @@ interfaces: []
 # Register a budget when an ADR explicitly claims a frame time allocation.
 # The registry lets /architecture-review verify the total doesn't exceed the target.
 
-performance_budgets: []
+performance_budgets:
+  - system: reaction-engine
+    status: active
+    budget_ms: 1.0
+    adr: docs/architecture/adr-0001-pure-cpp-kinetic-solver.md
+    notes: "Pure C++ numerical ODE solver (100 Hz fixed substep, 50 active reaction networks)"
+    referenced_by:
+      - docs/architecture/adr-0001-pure-cpp-kinetic-solver.md
+    added: 2026-11-18
+    revised: ""
+
+  - system: glassware-rendering
+    status: active
+    budget_ms: 1.5
+    adr: docs/architecture/adr-0004-borosilicate-optical-meniscus-shading.md
+    notes: "Translucent borosilicate glass, Cauchy dispersion, and Young-Dupré meniscus shader pass (up to 30 visible vessels)"
+    referenced_by:
+      - docs/architecture/adr-0004-borosilicate-optical-meniscus-shading.md
+    added: 2026-11-18
+    revised: ""
 
 # Example:
 #
@@ -141,7 +222,39 @@ performance_budgets: []
 # Register an API decision when the choice is non-obvious and other ADRs might
 # make a different choice for the same purpose without knowing this was decided.
 
-api_decisions: []
+api_decisions:
+  - purpose: stiff_ode_kinetics
+    status: active
+    api: "FKineticIntegrator (pure C++ numerical solver in LabcraftReactionEngine module)"
+    not: "UActorComponent::TickComponent"
+    adr: docs/architecture/adr-0001-pure-cpp-kinetic-solver.md
+    reason: "Pure C++ isolated from UObject GC avoids hitching and ensures 100 Hz deterministic substepping"
+    referenced_by:
+      - docs/architecture/adr-0001-pure-cpp-kinetic-solver.md
+    added: 2026-11-18
+    revised: ""
+
+  - purpose: clamped_glassware_physics
+    status: active
+    api: "AApparatusAssemblyActor aggregate CoM (10 Hz throttled update, child physics disabled)"
+    not: "Individual Chaos weld or rigid body physics constraints on attached glassware"
+    adr: docs/architecture/adr-0002-astm-glassware-joint-dag.md
+    reason: "Prevents constraint jitter, rotation drift on slopes, and solver instability under extreme mass ratios"
+    referenced_by:
+      - docs/architecture/adr-0002-astm-glassware-joint-dag.md
+    added: 2026-11-18
+    revised: ""
+
+  - purpose: borosilicate_optics_and_meniscus
+    status: active
+    api: "FGlassMaterialParameters + custom HLSL (/Project/LabcraftGlassShading.usf)"
+    not: "Default engine translucent PBR material or forced Substrate beta in UE 5.4"
+    adr: docs/architecture/adr-0004-borosilicate-optical-meniscus-shading.md
+    reason: "Delivers physically-accurate Cauchy dispersion and Young-Dupré meniscus while bridging UE 5.4 deferred to UE 5.8 Substrate"
+    referenced_by:
+      - docs/architecture/adr-0004-borosilicate-optical-meniscus-shading.md
+    added: 2026-11-18
+    revised: ""
 
 # Example:
 #
@@ -167,7 +280,34 @@ api_decisions: []
 # Register a pattern when an ADR explicitly bans it AND other ADRs might
 # unknowingly use it (i.e., it's a tempting but wrong approach for this project).
 
-forbidden_patterns: []
+forbidden_patterns:
+  - pattern: uobject_inside_numerical_solver
+    status: active
+    description: "Numerical ODE integration inner loops must never reference UObject, TObjectPtr, or UActorComponent."
+    why: "GC sweeps, thread contention, and cache thrashing cause unacceptable hitching in high-frequency chemical kinetics."
+    adr: docs/architecture/adr-0001-pure-cpp-kinetic-solver.md
+    added: 2026-11-18
+
+  - pattern: cyclic_glassware_fluid_loops
+    status: active
+    description: "Glassware fluid routing connections must not form closed physical cycles without an overpressure relief vent."
+    why: "Closed thermodynamic loops with heat inputs create runaway pressure buildup and infinite graph traversal cycles."
+    adr: docs/architecture/adr-0002-astm-glassware-joint-dag.md
+    added: 2026-11-18
+
+  - pattern: direct_molar_deduction_without_reservation
+    status: active
+    description: "Chemical molar quantities must never be deducted from inventory containers without an atomic FChemicalTransferReservation."
+    why: "Direct deduction without two-phase commit causes ghost reagent duping or destruction during interrupted pouring actions."
+    adr: docs/architecture/adr-0003-dual-resource-inventory-molar-accounting.md
+    added: 2026-11-18
+
+  - pattern: nanite_on_translucent_glassware_ue54
+    status: active
+    description: "Nanite geometry must not be enabled on translucent glassware meshes in Unreal Engine 5.4 builds."
+    why: "Nanite translucency support in UE 5.4 is limited and causes severe depth sorting and refraction ray artifacts."
+    adr: docs/architecture/adr-0004-borosilicate-optical-meniscus-shading.md
+    added: 2026-11-18
 
 # Example:
 #
