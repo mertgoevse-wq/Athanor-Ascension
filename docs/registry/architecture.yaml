@@ -90,6 +90,17 @@ state_ownership:
     added: 2026-11-18
     revised: ""
 
+  - state: chemical_catalog_and_thermal_state
+    status: active
+    owner_system: reaction-engine
+    adr: docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    interface: "FChemicalDatabase (InChIKey hash lookup), FThermalBoundaryNetwork (3-node boundary temperatures)"
+    write_access: reaction-engine-only
+    referenced_by:
+      - docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    added: 2026-11-18
+    revised: ""
+
 # Example:
 #
 # state_ownership:
@@ -145,6 +156,34 @@ interfaces:
     added: 2026-11-18
     revised: ""
 
+  - contract: thermal_boundary_coupling
+    status: active
+    pattern: direct_call
+    producer: reaction-engine
+    consumers:
+      - glassware-physics
+      - inventory-system
+    adr: docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    signal_signature: "StepThermalNetwork(DeltaTime, Enthalpy, Conductivity, Thickness, Area, AmbientTemp, ...)"
+    referenced_by:
+      - docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    added: 2026-11-18
+    revised: ""
+
+  - contract: unscripted_sandbox_reactivity
+    status: active
+    pattern: direct_call
+    producer: reaction-engine
+    consumers:
+      - glassware-physics
+      - world-chemistry
+    adr: docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    signal_signature: "ResolveInstantaneousAcidBase, CalculateMayrCouplingRate, ResolveLatticePrecipitation, ResolveHenryDegassing"
+    referenced_by:
+      - docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    added: 2026-11-18
+    revised: ""
+
 # Example:
 #
 # interfaces:
@@ -190,6 +229,16 @@ performance_budgets:
     notes: "Translucent borosilicate glass, Cauchy dispersion, and Young-Dupré meniscus shader pass (up to 30 visible vessels)"
     referenced_by:
       - docs/architecture/adr-0004-borosilicate-optical-meniscus-shading.md
+    added: 2026-11-18
+    revised: ""
+
+  - system: thermodynamics-and-thermal-network
+    status: active
+    budget_ms: 0.5
+    adr: docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    notes: "3-node thermal boundary stepping, UNIFAC/Pitzer activity, and 250k compound database memory-mapped lookups"
+    referenced_by:
+      - docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
     added: 2026-11-18
     revised: ""
 
@@ -256,6 +305,28 @@ api_decisions:
     added: 2026-11-18
     revised: ""
 
+  - purpose: compound_catalog_storage
+    status: active
+    api: "FPackedChemicalRecord (memory-mapped flat binary asset indexed by 64-bit InChIKey hash)"
+    not: "SQLite or relational database on game thread"
+    adr: docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    reason: "Sub-microsecond zero-allocation lookups prevent 100 Hz substepping loop stalls"
+    referenced_by:
+      - docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    added: 2026-11-18
+    revised: ""
+
+  - purpose: ai_spectral_inference
+    status: active
+    api: "FChemLLMBridge (asynchronous worker thread / IPC to Ollama with 4-tier fallback)"
+    not: "Synchronous in-process LLM inference on game thread"
+    adr: docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    reason: "Prevents 500-5000 ms frame freezes while providing realistic generative predictions"
+    referenced_by:
+      - docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    added: 2026-11-18
+    revised: ""
+
 # Example:
 #
 # api_decisions:
@@ -307,6 +378,20 @@ forbidden_patterns:
     description: "Nanite geometry must not be enabled on translucent glassware meshes in Unreal Engine 5.4 builds."
     why: "Nanite translucency support in UE 5.4 is limited and causes severe depth sorting and refraction ray artifacts."
     adr: docs/architecture/adr-0004-borosilicate-optical-meniscus-shading.md
+    added: 2026-11-18
+
+  - pattern: synchronous_llm_on_game_thread
+    status: active
+    description: "Direct synchronous calls to ChemLLM or external AI models must never occur on the game thread."
+    why: "Inference latencies cause unacceptable frame freezes exceeding the 16.6 ms frame budget."
+    adr: docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
+    added: 2026-11-18
+
+  - pattern: string_matching_in_simulation_loop
+    status: active
+    description: "String-based chemical matching (SMILES, IUPAC) must never be executed inside the 100 Hz simulation loop."
+    why: "Dynamic string allocations and linear comparisons cause GC spikes and frame hitches; use 64-bit InChIKey hashes instead."
+    adr: docs/architecture/adr-0005-thermodynamics-phase-equilibrium.md
     added: 2026-11-18
 
 # Example:

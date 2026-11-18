@@ -70,7 +70,22 @@
 
 ## QA Test Cases
 
-*N/A — no qa-lead specs at this tier; implement against the Acceptance Criteria above*
+*Back-filled from QA Plan Sprint 001 (`KineticSolverTest.cpp`).*
+
+- **AC-1 (TC-KINETIC-001-A)**: Arrhenius First-Order Decay Verification
+  - Given: A first-order reaction with $A = 10^{13}\,\text{s}^{-1}$ and $E_a = 75\,\text{kJ/mol}$ at $T = 350\,\text{K}$.
+  - When: Rate constant $k$ is calculated and integrated for $t = 20\,\text{s}$ with $[C]_0 = 1.0\,\text{M}$.
+  - Then: Rate constant $k = 0.0247\,\text{s}^{-1} \pm 0.001$, and species concentration matches analytical solution within $10^{-6}$ relative error.
+
+- **AC-2 (TC-KINETIC-001-B)**: Reversible Equilibrium & Mass Conservation
+  - Given: Reversible reaction $A \rightleftharpoons B$ with $k_f = 0.1\,\text{s}^{-1}, k_r = 0.05\,\text{s}^{-1}$, $[A]_0 = 1.0\,\text{M}$.
+  - When: Implicit CVODE_BDF integrator integrates to equilibrium ($t = 100\,\text{s}$).
+  - Then: Equilibrium concentrations yield $[A]_{eq} = 0.333\,\text{M}$ and $[B]_{eq} = 0.667\,\text{M}$ with mass conservation $\sum [A]+[B] = 1.0\,\text{M} \pm 10^{-12}$.
+
+- **AC-3 (TC-KINETIC-001-C)**: Stiff ODE Auto-Selection & Step Convergence
+  - Given: Stiff consecutive reaction $A \to B \to C$ ($k_1 = 10^6\,\text{s}^{-1}, k_2 = 10^{-2}\,\text{s}^{-1}$).
+  - When: LSODA integrator detects stiffness and auto-switches to BDF.
+  - Then: Final concentration $[C] = 0.99999\,\text{M} \pm 10^{-5}$ is achieved without negative concentrations in $< 5000$ steps.
 
 ---
 

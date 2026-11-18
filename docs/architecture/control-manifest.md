@@ -3,7 +3,7 @@
 > **Engine**: Unreal Engine 5.4.4 (target) / 5.8 (reference)  
 > **Last Updated**: 2026-11-18  
 > **Manifest Version**: 2026-11-18  
-> **ADRs Covered**: ADR-0001, ADR-0002, ADR-0003, ADR-0004  
+> **ADRs Covered**: ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005  
 > **Status**: Active — regenerate with `/create-control-manifest update` when ADRs change  
 
 `Manifest Version` is the date this manifest was generated. Stories embed it when
@@ -27,16 +27,29 @@ read its ADR.
 - **Preallocated Contiguous Scratch Buffers**: Numerical Jacobians for CVODE BDF and LSODA Newton-Raphson solvers must be computed into preallocated contiguous 1D buffers (`TArray<double>` of size $N \times N$) using index math `Index = Row * N + Col` rather than nested dynamic arrays. — source: [ADR-0001]
 - **Zero-Allocation Telemetry Snapshots**: HUD and instrument telemetry must read state through const-reference snapshots (`FReactionTelemetrySnapshot`) with zero dynamic memory allocation on the game thread. — source: [ADR-0001]
 - **Symbol Export Macro**: Classes in the reaction engine module must strictly use `LABCRAFTREACTIONENGINE_API`. — source: [ADR-0001]
+- **3-Node Thermal Boundary Network**: Coupled liquid, vessel wall, and ambient environment thermal equations ($T_{fluid} \leftrightarrow T_{glass} \leftrightarrow T_{env}$) must be integrated at the 100 Hz fixed substep. Localized wall temperature rates $|dT/dt| > 50\,^\circ\text{C/s}$ must trigger thermal shock fracture, and vacuum differentials exceeding $P_{critical}$ must trigger implosion. — source: [ADR-0005]
+- **Memory-Mapped 250k+ Compound Catalog**: Chemical substance lookups must operate via memory-mapped flat binary records (`FPackedChemicalRecord`) indexed by 64-bit InChIKey hashes with zero runtime heap allocation. — source: [ADR-0005]
+- **Non-Ideal Electrolyte & VLE Activity Models**: Solution activities must apply Debye-Hückel limiting law ($I < 0.1\text{ M}$) and Pitzer models ($I \ge 0.1\text{ M}$); multi-component vapor-liquid phase equilibria must resolve azeotropes via UNIFAC-Dortmund group contributions. — source: [ADR-0005]
+- **Unscripted Sandbox Reactivity**: Arbitrary reagent mixing must resolve instantaneous Brønsted $pK_a$ proton exchange, Mayr-Patz electrophile-nucleophile coupling ($\log_{10} k = s_N(N+E)$), $K_{sp}$ lattice precipitation, and Henry's law headspace degassing. — source: [ADR-0005]
+- **Asynchronous Decoupled AI Spectral Bridge**: Synthetic predictions for uncatalogued molecules must route through an asynchronous 4-tier fallback hierarchy (Group Contribution $\rightarrow$ Analogue Transfer $\rightarrow$ ChemLLM $\rightarrow$ Safe Default) with empirical physical sanity filters ($E_a \ge 0$). — source: [ADR-0005]
+- **Deterministic Reaction Quality Scoring**: Reaction workup quality must be calculated deterministically via $Q = 0.40Y + 0.30P + 0.15S + 0.10N + 0.05E$, weighting character skill experience awards. — source: [ADR-0005]
 
 ### Forbidden Approaches
 - **Never Introduce UObjects in Solvers**: Programmers must never introduce `UObject*`, `TObjectPtr<UObject>`, or `TSubclassOf` within `FKineticIntegrator`, `FKineticSpecies`, or `FReactionStep`. — source: [ADR-0001]
 - **Never Allocate on Inner Integration Loop**: Programmers must never allocate dynamic heap memory (`new`, `FMemory::Malloc`, unbounded `TArray::Add`) within numerical integration loops. — source: [ADR-0001]
 - **Never Use ActorComponent Ticking for Kinetics**: Do not use `UActorComponent::TickComponent` for chemical kinetics (violates 100 Hz fixed substep stability and induces garbage collection stutter). — source: [ADR-0001]
 - **Never Dispatch Kinetic Branching to GPU**: Do not dispatch kinetic solvers to GPU compute shaders or Niagara particles (incompatible with stiff variable ODE convergence and dynamic species branching). — source: [ADR-0001]
+- **Never Block Game Thread on LLM / AI Inference**: Direct HTTP or IPC calls to ChemLLM-7B or external models must never execute on the game thread; all requests must route asynchronously through worker threads. — source: [ADR-0005]
+- **Never Perform String Matching in Simulation Inner Loop**: SMILES or IUPAC string parsing/comparisons must never occur inside the 100 Hz simulation loop; all compound queries must use 64-bit InChIKey hashes. — source: [ADR-0005]
+- **Never Use SQLite or Dynamic Relational Queries on Game Thread**: Chemical database queries must never execute via SQL queries during real-time gameplay ticks. — source: [ADR-0005]
+- **Never Dispatch Stiff ODEs to GPU Compute**: GPU compute shaders are restricted strictly to massive, non-stiff ambient reactions (open-world spills); stiff multi-step reactor equilibria must remain on CPU under CVODE/LSODA. — source: [ADR-0005]
 
 ### Performance Guardrails
 - **Kinetic Solver CPU Budget**: Max $0.8\,\text{ms}$ per 100 Hz tick across up to 50 active reaction networks. — source: [ADR-0001]
 - **Solver Memory Footprint**: Static allocation $< 4\,\text{MB}$ for scratch buffers and active reaction networks. — source: [ADR-0001]
+- **Thermodynamics & Thermal Network Budget**: Max $0.4\,\text{ms}$ per 100 Hz tick across 50 active reaction networks. — source: [ADR-0005]
+- **Compound Database Query Latency**: Max $0.02\,\text{ms}$ per compound lookup from memory-mapped catalog. — source: [ADR-0005]
+- **Database Static Memory Footprint**: Max $48\,\text{MB}$ RAM for 250,000+ compound records. — source: [ADR-0005]
 
 ---
 

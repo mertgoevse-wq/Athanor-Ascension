@@ -3,8 +3,8 @@
 > **Layer**: Core
 > **GDD**: design/gdd/analytical-instruments.md
 > **Architecture Module**: Labcraft
-> **Status**: Ready
-> **Stories**: Not yet created — run `/create-stories analytical-instruments`
+> **Status**: Complete
+> **Stories**: 4 stories
 
 ## Overview
 
@@ -24,6 +24,15 @@ Simulation and interactive visualization of chemical analytical instrumentation 
 - Optical Spectroscopy (FTIR vibrational stretches, UV-Vis absorbance, Raman scattering)
 - Interactive 2D data visualizer canvas with inverted chemical shift mapping ($14 \to 0\,\text{ppm}$), peak picking, integration, and baseline correction (`IP-05`)
 - Structure elucidation verification and purity calculation powering publication mechanics and RPG discipline milestones
+
+## Stories
+
+| # | Story | Type | Status | ADR |
+|---|-------|------|--------|-----|
+| 001 | [Instrument State Machine, Calibration Drift & Sample Prep](story-001-instrument-state-calibration-prep.md) | Logic | Complete | Control Manifest: Core Rules |
+| 002 | [High-Field NMR & Optical Spectroscopy Forward Simulation](story-002-nmr-optical-spectroscopy-physics.md) | Logic | Complete | Control Manifest: Core Rules |
+| 003 | [Mass Spectrometry, Multi-Dimensional Chromatography & Thermal](story-003-mass-spec-chromatography-thermal.md) | Logic | Complete | Control Manifest: Core Rules |
+| 004 | [Interactive 2D Spectral Plotting Canvas, Peak Ledger & Journal](story-004-spectral-umg-canvas-journal-binding.md) | UI | Complete | Control Manifest: Core Rules & IP-05 |
 
 ## Definition of Done
 

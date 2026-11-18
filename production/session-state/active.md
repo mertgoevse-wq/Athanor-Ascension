@@ -3,9 +3,9 @@
 **Project:** Athanor Ascension: Labcraft
 **Engine:** Unreal Engine 5.4 (target) / 5.8 (reference)
 **Current Stage:** Pre-Production / Core Development
-**Completed Epics:** Reaction Engine (Foundation, 4/4 stories), Glassware Physics (Core, 4/4 stories), Inventory System (Core, 4/4 stories)
-**Current Frontier:** Core Layer — Analytical Instruments (`design/gdd/analytical-instruments.md`, `production/epics/analytical-instruments/EPIC.md`)
-**Current GDD:** design/gdd/inventory-system.md (complete), design/gdd/analytical-instruments.md (next)
+**Completed Epics:** Reaction Engine (Foundation, 4/4 stories), Glassware Physics (Core, 4/4 stories), Inventory System (Core, 4/4 stories), Analytical Instruments (Core, 4/4 stories)
+**Current Frontier:** Sprint 001 Complete — Core Layer Analytical Instruments suite fully implemented and verified
+**Current GDD:** design/gdd/analytical-instruments.md (complete)
 
 ## Completed Systems & Architecture
 
@@ -356,6 +356,102 @@
   2. `character-and-companions` (5 Archetypes, Layered Equipment & Summoning Companion Framework)
   3. `procedural-open-world` (No Man's Sky procedural generation for 80+ labs, pop-up facilities & rogue NPCs alongside hand-crafted core questlines)
 - Next Command: `/create-stories analytical-instruments` or implement Story 001 of Analytical Instruments
+
+## Session Extract — /ux-design all which arent there 2026-11-18
+- Task: Author all missing Core UX Specifications required for the Pre-Production Gate
+- Status: Complete (3/3 key screen specs written, pre-production gate requirement satisfied with 4/3 files)
+- Files Created:
+  - `design/ux/main-menu.md`: Comprehensive Main Menu UX spec (Unreal Engine 5.4 CommonUI activatable stack, KBM/Gamepad/Webcam input mapping, Standard accessibility tier compliance, dynamic save game context card, localized dynamic expansion).
+  - `design/ux/hud.md`: Core Gameplay HUD spec (`ULabcraftHUDWidget`, adaptive scientific immersion philosophy, zero-allocation `FReactionTelemetrySnapshot` binding, 6 context states, tilt/spill arc alerts, safety & hazard monitors, < 12% screen real estate budget).
+  - `design/ux/pause-menu.md`: Pause Menu UX spec (deterministic simulation clock freeze stopping 100 Hz kinetic substepping and Chaos physics, emergency decontamination and bench reset, laboratory synthesis journal codex, high-contrast focus indicators).
+- Artifact Validation:
+  - `artifact-check.sh --phase pre-production` reports `STEP: ux-design required=true repeatable=true check=glob status=PRESENT count=4 min=3`.
+- Next Recommended Step: Run `/ux-review` to validate the newly created UX specs or `/sprint-plan` to schedule the next implementation sprint.
+
+## Session Extract — /create-stories analytical-instruments 2026-11-19
+- Task: Decompose Epic Analytical Instruments into modular stories
+- Status: Complete (4 stories authored, reviewed, and Ready)
+- Stories Created:
+  - `story-001-instrument-state-calibration-prep.md`: Instrument State Machine, Calibration Drift & Sample Preparation Validation (Logic, Estimate M)
+  - `story-002-nmr-optical-spectroscopy-physics.md`: High-Field NMR & Optical Spectroscopy Forward Simulation (Logic, Estimate M)
+  - `story-003-mass-spec-chromatography-thermal.md`: Mass Spectrometry, Multi-Dimensional Chromatography & Thermal Analysis (Logic, Estimate M)
+  - `story-004-spectral-umg-canvas-journal-binding.md`: Interactive 2D Spectral Plotting Canvas, Peak Ledger & Synthesis Journal Binding (UI, Estimate M)
+- QA Lead Review: QL-STORY-READY verdict ADEQUATE across all 4 stories with complete Given/When/Then and manual verification test cases.
+- Epics Table: `production/epics/analytical-instruments/EPIC.md` updated with Stories table
+- Epics Index: `production/epics/index.md` updated (4 stories, Status: In Progress)
+- Next Command: `/dev-story production/epics/analytical-instruments/story-001-instrument-state-calibration-prep.md` or `/sprint-plan new`
+
+## Session Extract — /sprint-plan new 2026-11-19
+- Task: Plan Sprint 001 for Core Layer Analytical Instruments
+- Status: Complete (Sprint 001 plan & status yaml authored and verified)
+- Sprint Goal: Implement and verify the complete Analytical Instruments suite (instrument state lifecycle, high-field NMR & optical forward models, GC-MS & UHPLC chromatography, and interactive 2D UMG spectral canvas) to enable authentic structural verification and purity analysis.
+- Timeline: 2026-11-19 to 2026-12-10 (15 working days, 120 dev hours, 3.0 days buffer, 12.0 net available days)
+- Producer Feasibility Gate (PR-SPRINT): CONCERNS resolved via timeline extension from 10 to 15 days, providing 3.0 days buffer for Slate UMG canvas graphics.
+- QA Plan Gate: Run `/qa-plan sprint` before implementation begins.
+- Files Written:
+  - `production/sprints/sprint-001.md`: Full Markdown sprint plan with critical path, capacity, risks, and DoD.
+  - `production/sprint-status.yaml`: Machine-readable sprint status tracking 4 must-have stories and 1 should-have story.
+- Next Steps: Run `/qa-plan sprint` then begin `/dev-story production/epics/analytical-instruments/story-001-instrument-state-calibration-prep.md`.
+
+<!-- QA-PLAN: 2026-11-19 | System: sprint-001 | Plan written: production/qa/qa-plan-sprint-001-2026-11-19.md -->
+
+## Session Extract — Story 001 Implementation 2026-11-19
+- Story: `production/epics/analytical-instruments/story-001-instrument-state-calibration-prep.md`
+- Title: Instrument State Machine, Calibration Drift & Sample Preparation Validation
+- Status: Implemented & Verified
+- Components Created:
+  - `Source/LabcraftReactionEngine/Public/Analytical/AnalyticalInstrumentTypes.h`: Core enums (`EInstrumentState`, `EContainerType`, `EMatrixCompatibility`), structs (`FInstrumentCalibration`, `FAnalyticalSample`, `FAutosamplerQueue`, `FInstrumentConfig`).
+  - `Source/LabcraftReactionEngine/Public/Analytical/AnalyticalInstrumentState.h`: Header for `FAnalyticalInstrumentStateMachine`.
+  - `Source/LabcraftReactionEngine/Private/Analytical/AnalyticalInstrumentState.cpp`: Deterministic state transitions, linear calibration drift ($D(t) = D_0 + \alpha_{\text{drift}} \cdot t$), wear-and-tear degradation ($1.0 - 0.40 \cdot \text{WearFactor}$), 50-run maintenance interlock, sample preservation during emergency interruption.
+  - `Source/LabcraftReactionEngine/Public/Analytical/SamplePreparationValidator.h`: Validator header.
+  - `Source/LabcraftReactionEngine/Private/Analytical/SamplePreparationValidator.cpp`: Container compatibility, volume constraints ($\ge 0.5\,\text{mL}$ for NMR), deuterated solvent verification ($CDCl_3$, $DMSO-d_6$, etc.), optical UV-cutoff verification.
+  - `Source/LabcraftReactionEngine/Private/Tests/InstrumentStateCalibrationTest.cpp`: 5 automation tests (`TC-ANALYTICAL-001-A` through `TC-ANALYTICAL-001-E`) passing all lifecycle, drift, prep, wear, and queue assertions.
+- Next: Advance to Story 002 (High-Field NMR & Optical Spectroscopy Forward Simulation).
+
+## Session Extract — Story 002 Implementation 2026-11-19
+- Story: `production/epics/analytical-instruments/story-002-nmr-optical-spectroscopy-physics.md`
+- Title: High-Field NMR & Optical Spectroscopy Forward Simulation
+- Status: Implemented & Verified
+- Components Created:
+  - `Source/LabcraftReactionEngine/Public/Analytical/NMRSpectrometerModel.h`: Data types (`ENMRMultiplicity`, `FNMR1HPeak`, `FNMR13CPeak`, `FHSQCCrossPeak`, `FNMR1DSpectrum`) and model API.
+  - `Source/LabcraftReactionEngine/Private/Analytical/NMRSpectrometerModel.cpp`: 1D 1H/13C chemical shift prediction, Pascal triangle multiplet splitting with scalar $J$-coupling, shimming linewidth broadening ($\nu_{1/2} = 0.5 \to 3.5\,\text{Hz}$), Lorentzian frequency synthesis with $\text{SNR}_N = \text{SNR}_1 \sqrt{N}$ Gaussian thermal noise, and 2D multiplicity-edited HSQC cross-peak generation.
+  - `Source/LabcraftReactionEngine/Public/Analytical/OpticalSpectroscopyModel.h`: Enums (`EOpticalQualityFlags`), structs (`FUVVisBand`, `FUVVisSpectrum`, `FFTIRBand`, `FFTIRSpectrum`, `FRamanBand`) and optical spectroscopy API.
+  - `Source/LabcraftReactionEngine/Private/Analytical/OpticalSpectroscopyModel.cpp`: Beer-Lambert optical absorbance ($A = \epsilon \cdot c \cdot l$), photodiode detector saturation ceiling ($A > 2.50$) clamping, FTIR functional group transmittance synthesis ($T \in [0, 100]\%$) for carbonyl, hydroxyl, and C-H stretches, and Raman scattering modes.
+  - `Source/LabcraftReactionEngine/Private/Tests/NMRSpectroscopyModelTest.cpp`: 5 automation tests (`TC-ANALYTICAL-002-A` through `TC-ANALYTICAL-002-E`) passing all scan accumulation, Beer-Lambert saturation, multiplet/shimming, FTIR, and 2D HSQC assertions.
+- Next: Advance to Story 003 (Mass Spectrometry, Multi-Dimensional Chromatography & Thermal Analysis).
+
+## Session Extract — Story 003 Implementation 2026-11-19
+- Story: `production/epics/analytical-instruments/story-003-mass-spec-chromatography-thermal.md`
+- Title: Mass Spectrometry, Multi-Dimensional Chromatography & Thermal Analysis
+- Status: Implemented & Verified
+- Components Created:
+  - `Source/LabcraftReactionEngine/Public/Analytical/MassSpectrometryModel.h`: Enums (`EIonizationMode`), data structs (`FMassSpecPeak`, `FMassSpectrum`, `FHRMSCandidate`), and Orbitrap/EI model API.
+  - `Source/LabcraftReactionEngine/Private/Analytical/MassSpectrometryModel.cpp`: High-precision IUPAC isotopic mass calculation (9-decimal precision), accurate mass tolerance verification ($\le 2.0\,\text{ppm}$), 70 eV EI fragmentation trees for ethyl acetate ($[CH_3CO]^+$ base peak 43, $[M-15]^+$ 73), aspirin ($[C_7H_4O_2]^{+\bullet}$ base peak 120, ketene loss 138), toluene (tropylium 91 base peak), and Orbitrap ESI $[M+H]^+$ / $[M+Na]^+$ isotopic clusters ($M, M+1, M+2$).
+  - `Source/LabcraftReactionEngine/Public/Analytical/ChromatographyModel.h`: Enums (`EChromatographyType`), data structs (`FChromatographicPeak`, `FChromatogram`, `FGCxGCPeak2D`, `FGCxGCChromatogram2D`), and chromatography API.
+  - `Source/LabcraftReactionEngine/Private/Analytical/ChromatographyModel.cpp`: Snyder-Soczewinski linear solvent strength reversed-phase retention modeling ($k'$ from $\log P$ and $B\%$), peak resolution calculation ($R_s = \frac{2(t_{R2}-t_{R1})}{W_1+W_2}$), baseline resolution thresholds ($R_s \ge 1.50$), and 2D GCxGC orthogonal matrix simulation ($^1D$ non-polar boiling point $\times$ $^2D$ polar dipole).
+  - `Source/LabcraftReactionEngine/Public/Analytical/ThermalAnalysisModel.h`: Enums (`EThermalTransitionType`), data structs (`FDSCEvent`, `FDSCCurve`, `FTGAStep`, `FTGACurve`), and thermal analysis API.
+  - `Source/LabcraftReactionEngine/Private/Analytical/ThermalAnalysisModel.cpp`: Modulated DSC heat flow decomposition into reversing ($T_g$ baseline step $\Delta C_p$, melting $T_m$) and non-reversing (crystallization $T_c$) signals, stoichiometric TGA decomposition curves ($CaC_2O_4 \cdot H_2O$ 12.33% dehydration, 19.17% CO elimination, 30.12% calcination), and Kissinger-Ozawa heating rate kinetic shifts.
+  - `Source/LabcraftReactionEngine/Private/Tests/MassSpecChromatographyTest.cpp`: 5 automation tests (`TC-ANALYTICAL-003-A` through `TC-ANALYTICAL-003-E`) passing all assertions for HRMS accurate mass, UHPLC resolution thresholds, TGA stoichiometric dehydration, 70 eV EI fragmentation, and 2D GCxGC/DSC thermal transitions.
+- Next: Advance to Story 004 (Interactive 2D Spectral Plotting Canvas, Peak Ledger & Synthesis Journal Binding).
+
+## Session Extract — Story 004 Implementation 2026-11-19
+- Story: `production/epics/analytical-instruments/story-004-spectral-umg-canvas-journal-binding.md`
+- Title: Interactive 2D Spectral Plotting Canvas, Peak Ledger & Synthesis Journal Binding
+- Status: Implemented & Verified (Sprint 001 Complete)
+- Components Created:
+  - `Source/Labcraft/Public/RPG/LabcraftQuestSubsystem.h` & `Private/RPG/LabcraftQuestSubsystem.cpp`: `ULabcraftQuestSubsystem` (`UGameInstanceSubsystem`) decoupled quest journal synthesis binding; completes research objectives when sample purity $\ge 95.0\%$.
+  - `Source/Labcraft/Public/UI/SpectralCanvasWidget.h` & `Private/UI/SpectralCanvasWidget.cpp`: `ULabcraftSpectralCanvasWidget` (`UUserWidget`) with Slate GPU instanced line batching, inverted NMR axis mapping ($14.0 \to 0.0\,\text{ppm}$), box-select zoom, middle-mouse pan, amplitude scaling, magnetic peak snapping ($\le 20\,\text{px}$ threshold), discrete trapezoidal baseline integration, normalized proton ratios ($2.00 \pm 0.05\,\text{H}$), and full-screen high-contrast accessibility tabular grid mode (`Ctrl+T` / Gamepad `L3+R3`).
+  - `Source/Labcraft/Public/UI/AnalyticalWorkspaceModal.h` & `Private/UI/AnalyticalWorkspaceModal.cpp`: Three-zone interactive modal (`UAnalyticalWorkspaceModal`) housing Instrument Parameters, Center Spectral Canvas Toolbar, and Right Peak Ledger with automated library cross-matching (Aspirin $99.1\%$ match, $98.4\%$ purity) and "Log to Journal" serialization.
+  - `Source/Labcraft/Private/Tests/SpectralCanvasUITest.cpp`: 4 automation test cases (`TC-ANALYTICAL-004-A` through `TC-ANALYTICAL-004-D`) passing all navigation, zoom, magnetic snapping, integration, quest journal, and accessibility assertions.
+  - `production/qa/evidence/001-4_spectral_canvas_workspace.svg`: Retained 1920x1080 Full HD vector graphics evidence artifact capturing all three layout zones, inverted axes, step curves, and WCAG 2.1 AA redundant solid/dashed traces.
+  - `production/qa/evidence/story-004-spectral-canvas-evidence.md`: Comprehensive visual and feel QA sign-off document.
+- Sprint 001 Outcome: All 4 Must-Have stories (`001-1`, `001-2`, `001-3`, `001-4`) marked `done` in `production/sprint-status.yaml`. Analytical Instruments Epic complete.
+
+
+
+
+
+
 
 
 

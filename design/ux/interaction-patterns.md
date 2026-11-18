@@ -192,6 +192,18 @@ Rapid emergency intervention pattern for decontaminating the player or mitigatin
 
 ---
 
+## Animation Standards
+
+| Parameter | Desktop (Mouse) | Gamepad | Webcam (Hand Tracking) | Accessibility Considerations |
+|-----------|----------------|---------|------------------------|-----------------------------|
+| **Transition Speed** | 150-300ms easing | 200-350ms easing | 250-400ms easing | Reduce animation duration by 50% when "Reduce Motion" setting is enabled |
+| **Feedback Duration** | 500-750ms visual highlights | 800-1000ms vibration pulses | 600-800ms visual trails | Ensure feedback persists for accessibility screen readers |
+| **Easing Function** | easeOutCubic | easeOutQuart | easeOutSine | Use linear easing for players with vestibular disorders |
+| **Frame Rate Target** | 60fps | 60fps | 45fps | Minimum 30fps required for all modalities |
+| **Synchronization** | All modalities locked to same animation timeline | | | Enable "Sync Animations" toggle in settings |
+
+---
+
 ## Open Questions
 
 | ID | Topic | Priority | Proposed Resolution |
