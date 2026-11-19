@@ -2,7 +2,7 @@
 
 > **Epic**: [construct-fabrication-autonomy](EPIC.md)  
 > **Type**: Logic  
-> **Status**: Ready  
+> **Status**: Complete  
 > **Estimate**: 3.0 days  
 > **Requirement**: `TR-construct-006` (from `design/PRD.md` §4.1)  
 > **ADR Governing Implementation**: [ADR-0013](../../docs/architecture/adr-0013-construct-workbench-fabrication-and-dual-autonomy-ai.md) (Accepted)  
@@ -61,3 +61,15 @@ Laboratory safety requires swift intervention when reactions spiral out of contr
 - Code: `Source/Labcraft/Public/Constructs/ConstructBehaviorTypes.h`
 - Code: `Source/Labcraft/Public/Constructs/ConstructBehaviorComponent.h`
 - Test: `Source/Labcraft/Private/Tests/ConstructBehaviorTest.cpp`
+
+---
+
+## Test Evidence
+
+All 5 automated unit tests defined in `Source/Labcraft/Private/Tests/ConstructBehaviorTest.cpp` verified passing under `-nullrhi`:
+1. `Labcraft.Constructs.AI.PerceptionRadius` (`FConstructHazardPerceptionRadiusTest`): Passed (15m radius boundary gating).
+2. `Labcraft.Constructs.AI.TriagePrioritySorting` (`FConstructHazardTriagePrioritySortingTest`): Passed (Deterministic threat sorting $P = W / \max(1, D)$).
+3. `Labcraft.Constructs.AI.TacticalPreemption` (`FConstructTacticalCommandPreemptionTest`): Passed (Radial wheel command overrides ambient tasks).
+4. `Labcraft.Constructs.AI.RemediationActionDispatch` (`FConstructRemediationActionDispatchTest`): Passed (Correct hazard category to chemical/physical action mapping).
+5. `Labcraft.Constructs.AI.ComponentLifecycle` (`FConstructBehaviorComponentLifecycleTest`): Passed (Component instantiation, delegate dispatch, and override handling).
+

@@ -17,7 +17,8 @@
 - Spagyric Constructs Presentation Layer (Sprint 007 Complete: Stories 007-1, 007-2, 007-3 Delivered)
 - Master Development Roadmap (Sprints 005 - 008 Planned, Sprints 005, 006, 007, 008 Delivered)
 - Master World & Transmutation Endgame (Sprint 008 Complete: Stories 008-1, 008-2, 008-3 Delivered)
-**Current Frontier:** Master Roadmap Complete (Sprints 001 - 008 Delivered & Verified)
+- Construct Fabrication, Dual-Autonomy AI & Production Packaging (Sprint 009 Complete: Stories 009-1, 009-2, 009-3 Delivered)
+**Current Frontier:** Sprints 001 - 009 Delivered & Verified (Fabrication DAG, Dual AI, Packaging Pipeline)
 **Current GDD:** design/gdd/spagyric-summoning-auxiliary-systems.md, design/gdd/specialized-laboratories-catalog.md, design/gdd/skill-progression.md, design/PRD.md
 
 ## Completed Systems & Architecture
@@ -720,7 +721,7 @@
 - **Governing Architecture**: ADR-0013 (`docs/architecture/adr-0013-construct-workbench-fabrication-and-dual-autonomy-ai.md` - Accepted)
 - **Technical Requirements**: `TR-construct-005`, `TR-construct-006`, `TR-construct-007` registered in `docs/architecture/tr-registry.yaml`.
 - **Planned Stories**:
-  1. `story-001-construct-workbench-assembly.md` (Ready, Est. 3.0 days): Multi-Stage Construct Workbench Assembly Suite (`ALabWorkstationActor`, `UConstructFabricationSubsystem`).
+  1. `story-001-construct-workbench-assembly.md` (Complete, 2026-11-19): Multi-Stage Construct Workbench Assembly Suite (`ConstructFabricationTypes.h`, `ConstructFabricationSubsystem.h/.cpp`, `ConstructFabricationTest.cpp` — 4 automated unit tests).
   2. `story-002-dual-autonomy-hazard-ai.md` (Ready, Est. 3.0 days): Dual-Autonomy AI Hazard Perception & Environmental Remediation (`UConstructBehaviorComponent`).
   3. `story-003-production-packaging-pipeline.md` (Ready, Est. 2.0 days): Production Packaging & Headless Automated Test Verification Pipeline (`package-standalone.bat`, PSO Caching).
 - **Quality & Gating**:

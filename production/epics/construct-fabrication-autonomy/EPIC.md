@@ -1,7 +1,7 @@
 # Epic: Construct Fabrication & Dual-Autonomy AI — Workbench Synthesis, Environmental Remediation & Packaging
 
 > **Epic ID**: `construct-fabrication-autonomy`  
-> **Status**: Ready  
+> **Status**: Complete  
 > **Sprint Allocation**: Sprint 009  
 > **Layer**: Feature & Pipeline  
 > **Architecture Module**: `Labcraft`  
@@ -41,9 +41,9 @@ This epic delivers the authentic multi-stage physical and chemical fabrication o
 
 | ID | Title | Layer | Type | Estimate | Status | Governing ADR |
 |---|---|---|---|---|---|---|
-| **009-1** | [Multi-Stage Construct Workbench Assembly Suite](story-001-construct-workbench-assembly.md) | Feature | Logic | 3.0 days | Ready | ADR-0013 (Accepted) |
-| **009-2** | [Dual-Autonomy AI Hazard Perception & Environmental Remediation](story-002-dual-autonomy-hazard-ai.md) | Feature | Logic | 3.0 days | Ready | ADR-0013 (Accepted) |
-| **009-3** | [Production Packaging & Headless Automated Test Verification Pipeline](story-003-production-packaging-pipeline.md) | Pipeline | Integration | 2.0 days | Ready | ADR-0013 (Accepted) |
+| **009-1** | [Multi-Stage Construct Workbench Assembly Suite](story-001-construct-workbench-assembly.md) | Feature | Logic | 3.0 days | Complete | ADR-0013 (Accepted) |
+| **009-2** | [Dual-Autonomy AI Hazard Perception & Environmental Remediation](story-002-dual-autonomy-hazard-ai.md) | Feature | Logic | 3.0 days | Complete | ADR-0013 (Accepted) |
+| **009-3** | [Production Packaging & Headless Automated Test Verification Pipeline](story-003-production-packaging-pipeline.md) | Pipeline | Integration | 2.0 days | Complete | ADR-0013 (Accepted) |
 
 ---
 

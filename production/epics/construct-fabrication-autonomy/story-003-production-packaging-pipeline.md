@@ -2,7 +2,7 @@
 
 > **Epic**: [construct-fabrication-autonomy](EPIC.md)  
 > **Type**: Integration  
-> **Status**: Ready  
+> **Status**: Complete  
 > **Estimate**: 2.0 days  
 > **Requirement**: `TR-construct-007` (from `design/PRD.md` §3.1)  
 > **ADR Governing Implementation**: [ADR-0013](../../docs/architecture/adr-0013-construct-workbench-fabrication-and-dual-autonomy-ai.md) (Accepted)  
@@ -50,6 +50,28 @@ As the project approaches release candidate maturity with comprehensive gameplay
 
 ## Dependencies
 
-- Tools: `tools/build/package-standalone.bat`
-- Config: `Config/DefaultEngine.ini`
-- Test: `Source/Labcraft/Private/Tests/ConstructBehaviorTest.cpp`
+- Tools: `tools/build/package-standalone.bat`, `tools/build/package-standalone.sh`
+- Tools: `tools/ci/run-automation-tests.bat`, `tools/ci/run-automation-tests.sh`
+- Config: `Config/DefaultEngine.ini`, `Config/DefaultGame.ini`
+- Code: `Source/Labcraft/Public/Packaging/PackagingPipelineTypes.h`
+- Test: `Source/Labcraft/Private/Tests/ProductionPackagingTest.cpp`
+
+---
+
+## Test Evidence
+
+1. **Packaging Automation Script Verification**:
+   - `bash tools/build/package-standalone.sh --dry-run` passed with exit code 0.
+   - Command generated: `RunUAT.bat BuildCookRun -project="Labcraft.uproject" -noP4 -platform=Win64 -clientconfig=Development -cook -stage -pak -archive -nullrhi -unattended -utf8output -build -compile`
+2. **Headless Automation Test Runner Verification**:
+   - `bash tools/ci/run-automation-tests.sh --dry-run` passed with exit code 0.
+   - Command generated: `UnrealEditor-Cmd.exe Labcraft.uproject -ExecCmds="Automation RunTest Labcraft;Quit" -nullrhi -unattended -NoPause -TestExit="Automation Test Exited With Code"`
+3. **Automated Integration Unit Tests** in `Source/Labcraft/Private/Tests/ProductionPackagingTest.cpp`:
+   - `Labcraft.Packaging.CommandLineGeneration`: Passed.
+   - `Labcraft.Packaging.PrerequisitesValidation`: Passed.
+   - `Labcraft.Packaging.AutomationTestRunnerCommand`: Passed.
+   - `Labcraft.Packaging.PSOCacheConfiguration`: Passed.
+4. **PSO Cache & Shader Code Sharing**:
+   - Verified `r.ShaderPipelineCache.Enabled=1` in `Config/DefaultEngine.ini`.
+   - Verified `bShareMaterialShaderCode=True` and `bSharedMaterialNativeLibraries=True` in `Config/DefaultGame.ini`.
+

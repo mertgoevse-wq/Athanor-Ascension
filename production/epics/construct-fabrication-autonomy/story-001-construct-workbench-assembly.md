@@ -2,7 +2,7 @@
 
 > **Epic**: [construct-fabrication-autonomy](EPIC.md)  
 > **Type**: Logic  
-> **Status**: Ready  
+> **Status**: Complete  
 > **Estimate**: 3.0 days  
 > **Requirement**: `TR-construct-005` (from `design/PRD.md` §4.2)  
 > **ADR Governing Implementation**: [ADR-0013](../../docs/architecture/adr-0013-construct-workbench-fabrication-and-dual-autonomy-ai.md) (Accepted)  
