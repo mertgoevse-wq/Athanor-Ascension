@@ -32,6 +32,7 @@ Labcraft is a photorealistic, first-principles chemistry laboratory simulation a
 | 13 | Creative Mode | Core | MVP | Approved | design/gdd/creative-mode.md | Reaction Engine, Inventory & Equipment, Lab Types |
 | 14 | Tutorial & Mentor System | Meta | Alpha | Approved | design/gdd/tutorial-system.md | Reaction Engine, Glassware Physics, Safety & Accidents |
 | 15 | PiHKAL & TiHKAL Pathways | Gameplay | Alpha | Approved | design/gdd/pihtkal-tihkal.md | Reaction Engine, Analytical Instruments, Storyline & Quests |
+| 16 | Spagyric Anima Summoning | Gameplay | Vertical Slice | Approved | design/gdd/spagyric-summoning-auxiliary-systems.md | Skill Progression, Character Customization & RPG, Reaction Engine |
 
 ---
 

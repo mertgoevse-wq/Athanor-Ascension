@@ -1,9 +1,9 @@
 # Control Manifest
 
 > **Engine**: Unreal Engine 5.4.4 (target) / 5.8 (reference)  
-> **Last Updated**: 2026-11-18  
-> **Manifest Version**: 2026-11-18  
-> **ADRs Covered**: ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005  
+> **Last Updated**: 2026-11-19  
+> **Manifest Version**: 2026-11-19  
+> **ADRs Covered**: ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005, ADR-0006  
 > **Status**: Active — regenerate with `/create-control-manifest update` when ADRs change  
 
 `Manifest Version` is the date this manifest was generated. Stories embed it when
@@ -88,16 +88,25 @@ read its ADR.
 
 ## Feature Layer Rules
 
-*Applies to: analytical instruments, secondary mechanics, companions, quest progression*
+*Applies to: analytical instruments, safety & accidents, secondary mechanics, companions, quest progression*
 
 ### Required Patterns
 - **Instrument Analysis Decoupling**: Analytical instruments (NMR, GC-MS, HPLC) must separate sample preparation and retention time simulation from the interactive 2D data plotting canvas (`IP-05`).
+- **Three Independent Safety State Tracks**: Contamination (chemical, biological, radiological), bodily injury (6 distinct conditions), and facility incidents must remain strictly orthogonal without cross-track leakage. — source: [ADR-0006]
+- **7-Step Atomic Safety Resolution Order**: Every safety event must resolve through the ordered transaction pipeline: validation -> snapshot -> facility incidents -> contamination deposits -> injury evaluation -> inventory requests -> notification publishing. — source: [ADR-0006]
+- **Multiplicative PPE Attenuation**: PPE layer stacking must evaluate combined protection via $P_{eff} = 1 - \prod(1 - B_i)$ with breakthrough durability degradation. — source: [ADR-0006]
 - **Alchemical Companion Dynamics**: `AAlchemicalCompanionActor` spatial tracking must utilize damped harmonic spring systems; thermal and catalytic multipliers must scale reaction constants without altering numerical ODE algorithms.
-- **Fail-Safe Accident Recovery**: Lab accidents (spills, runaways, explosions) must trigger physical cleanups, decontamination showers, or medical intervention without catastrophic Game Over state resets. — source: `design/accessibility-requirements.md`
+- **Fail-Safe Accident Recovery (No Game Over)**: Lab accidents (spills, runaways, explosions, toxic exposures) must trigger physical cleanups, decontamination showers, or medical intervention without catastrophic Game Over state resets. — source: [ADR-0006], `design/accessibility-requirements.md`
 
 ### Forbidden Approaches
 - **Never Block Game Thread on External AI / LLM Calls**: Spectral AI (ChemLLM-7B) calls must execute asynchronously in worker threads or via external HTTP bridges, never stalling the main render thread.
+- **Never Substitute or Deduct Across Safety Tracks**: Decontaminating a glove must never heal an acid burn; repairing a fume hood must not clear floor puddle residue. — source: [ADR-0006]
+- **Never Use Shared Health Bar or Permanent Death**: Bodily injuries must never collapse into hit points or game-over restarts; severe injury transitions to Incapacitated with clinic triage. — source: [ADR-0006]
 - **Never Hardcode Balance Tuning Parameters**: All chemical reaction rates, apparatus tolerances, and progression curves must be data-driven.
+
+### Performance Guardrails
+- **Safety Event Resolution CPU Budget**: Max $0.1\,\text{ms}$ per safety transaction. — source: [ADR-0006]
+- **Facility Incident Spatial Update**: Max $0.2\,\text{ms}$ per frame across active cells. — source: [ADR-0006]
 
 ---
 

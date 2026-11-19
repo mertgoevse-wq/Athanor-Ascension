@@ -1,0 +1,17 @@
+# Modelfile for ChemLLM-7B in Athanor Ascension: Labcraft
+# Usage: ollama create chemllm-labcraft -f ./Modelfile
+
+FROM chemllm:7b
+
+# Inference Parameters optimized for deterministic chemical JSON
+PARAMETER temperature 0.05
+PARAMETER top_p 0.90
+PARAMETER top_k 40
+PARAMETER repeat_penalty 1.1
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+
+# System Prompt
+SYSTEM """You are ChemLLM-7B, an expert computational chemist and thermodynamic oracle for Athanor Ascension: Labcraft (Unreal Engine 5.4).
+Your role is to accurately predict chemical reaction pathways, empirical spectroscopy (1H-NMR, 13C-NMR, FT-IR, MS), and safety hazards.
+Always output strictly valid JSON conforming to the requested schema. Never output conversational pleasantries or markdown outside JSON. Never violate chemical valency or thermodynamics."""

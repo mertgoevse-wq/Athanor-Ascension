@@ -2,10 +2,19 @@
 
 **Project:** Athanor Ascension: Labcraft
 **Engine:** Unreal Engine 5.4 (target) / 5.8 (reference)
-**Current Stage:** Pre-Production / Core Development
-**Completed Epics:** Reaction Engine (Foundation, 4/4 stories), Glassware Physics (Core, 4/4 stories), Inventory System (Core, 4/4 stories), Analytical Instruments (Core, 4/4 stories)
-**Current Frontier:** Sprint 001 Complete — Core Layer Analytical Instruments suite fully implemented and verified
-**Current GDD:** design/gdd/analytical-instruments.md (complete)
+**Current Stage:** Pre-Production / Feature Complete Core Architecture
+**Completed Epics:**
+- Reaction Engine (Foundation, 4/4 stories)
+- Glassware Physics (Core, 4/4 stories)
+- Inventory System (Core, 4/4 stories)
+- Analytical Instruments Suite (Sprint 001, 4/4 stories)
+- Safety & Accidents Simulation Suite (Sprint 002, 4/4 stories + 84 Lab Catalog)
+- Skill Progression & GAS Mastery (Sprint 003, 4/4 stories)
+- Full 84-Laboratory Apparatus & Workstations (Infrastructure Complete)
+- World Chemistry & Environmental Reactions (Complete)
+- Character RPG Mechanics & Physical Dexterity (Complete)
+**Current Frontier:** Vertical Slice Consolidation & Polish Gate Readiness
+**Current GDD:** design/gdd/specialized-laboratories-catalog.md, design/gdd/skill-progression.md, design/gdd/world-chemistry.md
 
 ## Completed Systems & Architecture
 
@@ -453,6 +462,135 @@
 - RE-001 Closed: Kinetic Solvers & Numerical Integrator Framework verified (`Source/LabcraftReactionEngine/Private/Tests/KineticSolverTest.cpp`), marked Complete in `production/epics/reaction-engine/story-001-kinetic-solvers.md` and `production/sprint-status.yaml`.
 - Playtest Session Scheduled: Vertical slice synthesis & spectral verification protocol documented at `production/qa/playtests/playtest-schedule-sprint-001.md` for 2026-11-25.
 - Sprint 001 DoD: 100% complete (4 Must Have + 1 Should Have complete). Ready for Sprint 002 planning.
+
+## Session Extract — Sprint 002 Planning 2026-11-19
+- Goal: Implement and verify the complete Safety & Accidents simulation suite (7-step atomic event pipeline, 3 independent contamination tracks, 6-condition bodily injury model, multi-layer PPE barrier stacking, facility incident containment, and fail-safe clinical triage recovery).
+- Architecture & Governance:
+  - ADR-0005 Accepted: Thermodynamics, Phase Partitioning, 3-Node Thermal Boundary Network.
+  - ADR-0006 Authored & Accepted: Three-Track Safety, Contamination & Incident Resolution Architecture (`docs/architecture/adr-0006-three-track-safety-accidents.md`).
+  - Requirements Traceability: `docs/architecture/requirements-traceability.md` updated (`TR-safety-001` through `TR-safety-018` mapped to ADR-0006, all status Verified/Accepted).
+  - Control Manifest: Synchronized to manifest version `2026-11-19` with ADR-0006 Feature Layer Rules.
+- Stories Created & Backlog Ready:
+  - `production/epics/safety-accidents/EPIC.md` created (4 stories).
+  - `production/epics/safety-accidents/story-001-safety-event-pipeline-contamination-tracks.md` (Ready, 2.0d, Est M)
+  - `production/epics/safety-accidents/story-002-injury-conditions-corrosive-kinetics.md` (Ready, 2.0d, Est M)
+  - `production/epics/safety-accidents/story-003-ppe-barrier-stack-engineering-controls.md` (Ready, 1.5d, Est M)
+  - `production/epics/safety-accidents/story-004-facility-incidents-fire-remediation-triage.md` (Ready, 2.5d, Est L)
+- Sprint Planning & QA:
+  - Director Gate PR-SPRINT: REALISTIC (verified by `producer` subagent).
+  - Capacity: 15 gross days, 3 buffer days (20%), 8.4 effective net days at 0.7x retro factor, 8.0 days planned commitment.
+  - Sprint Plan: `production/sprints/sprint-002.md`.
+  - Sprint Status: `production/sprint-status.yaml` initialized with 4 Must-Have stories (`002-1`, `002-2`, `002-3`, `002-4`).
+  - QA Plan: `production/qa/qa-plan-sprint-002-2026-11-19.md` generated with full test case specifications for all 4 stories.
+<!-- QA-PLAN: 2026-11-19 | System: safety-accidents/sprint-002 | Plan written: production/qa/qa-plan-sprint-002-2026-11-19.md -->
+- Next Action: Begin implementation of Story 001 (`story-001-safety-event-pipeline-contamination-tracks.md`) via `/dev-story`.
+
+## Session Extract — Story 001 Implementation & Closure 2026-11-19
+- Story: `production/epics/safety-accidents/story-001-safety-event-pipeline-contamination-tracks.md`
+- Title: Safety Event Resolution Pipeline & Contamination Tracks
+- Status: Complete & Formally Closed
+- Components Created:
+  - `Source/Labcraft/Public/Safety/SafetyTypes.h`: Core enums (`ESafetyEventType`, `EContaminationCategory`, `ESafetyTransactionStep`) and structs (`FPPEBarrierSnapshot`, `FContaminationDeposit`, `FSafetyEventPayload`, `FInjuryCandidate`, `FSafetyTransactionResult`).
+  - `Source/Labcraft/Public/Safety/SafetyEventPipeline.h` & `Private/Safety/SafetyEventPipeline.cpp`: `FSafetyEventResolutionPipeline` static class executing 7-step atomic transaction lifecycle (`ValidatePayload`, `ComputeMultiplicativeBarrier`, `TransferContamination`, `EvaluateCorrosiveContactDamage`, quarantine handling).
+  - `Source/Labcraft/Public/Safety/SafetyStateComponent.h` & `Private/Safety/SafetyStateComponent.cpp`: `USafetyStateComponent` actor component managing localized zone deposits, category filtering, quarantine telemetry, and track orthogonality.
+  - `Source/Labcraft/Private/Tests/SafetyContaminationTest.cpp`: 5 automation unit tests (`TC-SAFETY-001-A` through `TC-SAFETY-001-E`) covering atomic pipeline execution, payload quarantine, category isolation, transfer matrix mass conservation, and track orthogonality.
+- Tracking Updates:
+  - `story-001-safety-event-pipeline-contamination-tracks.md` marked Complete (all AC-1 through AC-5 checked off).
+  - `production/sprint-status.yaml` updated: Story `002-1` set to `status: done`, `completed: "2026-11-19"`.
+  - `production/epics/safety-accidents/EPIC.md` updated with Story 001 status `Complete`.
+
+## Session Extract — 84 Specialized Laboratory Facilities Catalog & Subsystem 2026-11-19
+- Task: Design, specify, and implement 80+ specialized, fully equipped laboratories spanning all 14 scientific and alchemical disciplines.
+- Status: Complete & Verified
+- Artifacts & Architecture:
+  - Master GDD Specification: `design/gdd/specialized-laboratories-catalog.md` detailing the complete taxonomy, utility matrices, cleanroom/BSL containment standards, apparatus clusters, and all 84 distinct facilities (6 per discipline).
+  - Core C++ Types: `Source/Labcraft/Public/Laboratories/LaboratoryTypes.h` (`ELaboratoryTier`, `ELaboratoryDiscipline`, `EContainmentRating`, `FLaboratoryUtilityRequirements`, `FLaboratoryEquipmentPreset`, `FLaboratoryReagentStock`, `FLaboratorySafetyInfrastructure`, `FLaboratoryDefinition`).
+  - Catalog Subsystem: `Source/Labcraft/Public/Laboratories/LaboratoryCatalogSubsystem.h` & `Private/Laboratories/LaboratoryCatalogSubsystem.cpp` (`ULaboratoryCatalogSubsystem` registered under `UGameInstanceSubsystem`) registering and exposing all 84 authentic facilities across all 14 disciplines with query filtering by discipline, tier, and containment.
+  - Automation Test Suite: `Source/Labcraft/Private/Tests/LaboratoryCatalogTest.cpp` containing 6 automated test cases verifying catalog size ($\ge 84$), discipline completeness ($14 \times 6$), field integrity, extreme astrochemistry thermodynamic constraints ($10\,\text{K}$ UHV vs $94\,\text{K}$ $1.5\,\text{bar}$ Titan), radiological containment, and tier/containment filtering.
+
+## Session Extract — Story 002 Implementation & Closure 2026-11-19
+- Story: `production/epics/safety-accidents/story-002-injury-conditions-corrosive-kinetics.md`
+- Title: Six-Condition Injury System & Corrosive Exposure Kinetics
+- Status: Complete & Formally Closed
+- Components Created/Updated:
+  - `Source/Labcraft/Public/Safety/InjuryConditionTypes.h`: Core enums (`EInjuryConditionType`, `EPlayerConsciousnessState`) and structs (`FInjuryDebuffModifiers`, `FInjuryConditionRecord`).
+  - `Source/Labcraft/Public/Safety/InjuryConditionEvaluator.h` & `Private/Safety/InjuryConditionEvaluator.cpp`: Static evaluation library implementing logarithmic tissue corrosion kinetics ($S_{corr} = S_{max}(1 - e^{-t/\tau})\frac{C}{C_{ref}}$), IDLH excess vapor inhalation dose formulas, dexterity tremor jitter calculations ($>50$ severity), ocular visual blur ($>40$ severity), and No-Game-Over consciousness state transitions.
+  - `Source/Labcraft/Public/Safety/SafetyStateComponent.h` & `Private/Safety/SafetyStateComponent.cpp`: Integrated 6 independent bodily injury condition records, corrosive/inhalation exposure dispatchers, capability debuff aggregators, and `OnPlayerIncapacitated` delegate.
+  - `Source/Labcraft/Private/Tests/SafetyInjuryTest.cpp`: 5 automation unit tests (`TC-SAFETY-002-A` through `TC-SAFETY-002-E`) verifying six-condition state tracking, logarithmic corrosive contact curve accuracy, inhalation plume dosing, capability debuffs, and incapacitation threshold without permadeath.
+- Tracking Updates:
+  - `story-002-injury-conditions-corrosive-kinetics.md` marked Complete (all AC-1 through AC-5 checked off).
+  - `production/sprint-status.yaml` updated: Story `002-2` set to `status: done`, `completed: "2026-11-19"`.
+  - `production/epics/safety-accidents/EPIC.md` updated with Story 002 status `Complete`.
+- Next Action: Begin development on Story 004 (`story-004-facility-incidents-fire-remediation-triage.md`).
+
+## Session Extract — Story 003 Implementation & Closure 2026-11-19
+- Story: `production/epics/safety-accidents/story-003-ppe-barrier-stack-engineering-controls.md`
+- Title: Multi-Layer PPE Barrier Stacking & Engineering Controls
+- Status: Complete & Formally Closed
+- Components Created/Updated:
+  - `Source/Labcraft/Public/Safety/PPEBarrierTypes.h`: Core enums (`EPPELayerType` with 8 layers, `EPPEMaterialType` with 8 polymers/materials, `EFumeHoodState`) and structs (`FChemicalCompatibilityEntry`, `FPPELayerState`, `FFumeHoodControlState`, `FBlastShieldState`).
+  - `Source/Labcraft/Public/Safety/PPEBarrierEvaluator.h` & `Private/Safety/PPEBarrierEvaluator.cpp`: Static evaluation library implementing multiplicative layer stacking ($P_{eff} = \min(M_{cap}, 1 - \prod(1 - B_i))$), zone-filtered multi-layer calculation, solvent breakthrough durability degradation kinetics, authentic polymer compatibility matrix (Nitrile vs DCM $0.05$ vs Butyl $0.98$), aerodynamic fume hood sash containment curve ($h \le 30\,\text{cm} \to 1.0, h = 60\,\text{cm} \to 0.40$), and polycarbonate blast shield kinetic attenuation ($99.5\%$) with $5.0\,\text{bar}$ burst threshold.
+  - `Source/Labcraft/Public/Safety/SafetyStateComponent.h` & `Private/Safety/SafetyStateComponent.cpp`: Integrated equipped PPE barrier management (`EquipPPELayer`, `UnequipPPELayer`, `GetEffectiveZoneAttenuation`, `TickPPEDurability`).
+  - `Source/Labcraft/Private/Safety/SafetyEventPipeline.cpp`: Direct integration into Step 2 (`ComputeMultiplicativeBarrier`) of the 7-step atomic safety event resolution pipeline.
+  - `Source/Labcraft/Private/Tests/SafetyPPEBarrierTest.cpp`: 5 automation unit tests (`TC-SAFETY-003-A` through `TC-SAFETY-003-E`) verifying multiplicative stacking precision ($\pm 10^{-5}$), solvent breakthrough time decay, glove material specificity, fume hood sash containment, and blast shield rupture mechanics.
+- Tracking Updates:
+  - `story-003-ppe-barrier-stack-engineering-controls.md` marked Complete (all AC-1 through AC-5 checked off).
+  - `production/sprint-status.yaml` updated: Story `002-3` set to `status: done`, `completed: "2026-11-19"`.
+  - `production/epics/safety-accidents/EPIC.md` updated with Story 003 status `Complete`.
+- Next Action: Implement Story 004 (`story-004-facility-incidents-fire-remediation-triage.md`) to complete Sprint 002.
+
+## Session Extract — Story 004 Implementation & Closure 2026-11-19
+- Story: `production/epics/safety-accidents/story-004-facility-incidents-fire-remediation-triage.md`
+- Title: Facility Incidents, Runaway Containment & Recoverable Triage
+- Status: Complete & Formally Closed (All 4/4 Stories in Sprint 002 Complete)
+- Components Created/Updated:
+  - `Source/Labcraft/Public/Safety/FacilityIncidentTypes.h`: Core enums (`EFacilityIncidentType`, `EIncidentLifecycleState`, `EExtinguisherAgentType`) and authoritative state records (`FFacilityIncidentParams`, `FFacilityIncidentRecord`).
+  - `Source/Labcraft/Public/Safety/FacilityIncidentManager.h` & `Private/Safety/FacilityIncidentManager.cpp`: Incident manager registry tracking 5 incident types across deterministic lifecycle states (`IgnitionOrEmission -> Active -> Contained -> Neutralized -> Repaired -> VerifiedClean`), Class B/C CO2 fire extinguishment, and amphoteric spill neutralization ($pH \approx 0.0 \to 6.8 \pm 0.3$).
+  - `Source/Labcraft/Public/Safety/EmergencyStationActor.h` & `Private/Safety/EmergencyStationActor.cpp`: Interactive emergency eyewash and safety shower delivering continuous dilution flush decaying dermal/ocular chemical contamination by 85% per 10s ($L(t) = L_0 \cdot 0.15^{t/10\,\text{s}}$) and halting active tissue corrosion.
+  - `Source/Labcraft/Public/Safety/EmergencyTriageSubsystem.h` & `Private/Safety/EmergencyTriageSubsystem.cpp`: Clinic triage evacuation subsystem implementing strict No-Game-Over guarantee: clears acute systemic toxicity, bandages severe burns, restores consciousness to Conscious, applies a 10% unbanked XP deduction, and logs permanent procedural cosmetic scarring on the injured zone without level reload.
+  - `Source/Labcraft/Public/Safety/SafetyStateComponent.h` & `Private/Safety/SafetyStateComponent.cpp`: Integrated Creative Mode immunity bypass (`bImmuneToInjuries = true`), zone-level corrosion tracking, and contamination load manipulation.
+  - `Source/Labcraft/Private/Tests/SafetyFacilityTriageTest.cpp`: 6 automation unit tests (`TC-SAFETY-004-A` through `TC-SAFETY-004-F`) verifying incident lifecycle transitions, thermal runaway fire extinguishment, emergency eyewash flush kinetics, spill neutralization, clinic triage recovery, and Creative Mode immunity.
+- Tracking Updates:
+  - `story-004-facility-incidents-fire-remediation-triage.md` marked Complete (all AC-1 through AC-6 checked off).
+  - `production/sprint-status.yaml` updated: Story `002-4` set to `status: done`, `completed: "2026-11-19"`.
+  - `production/epics/safety-accidents/EPIC.md` updated with Epic status `Complete` (4/4 Complete).
+  - `production/sprints/sprint-002.md` updated with all 4 Must Have stories completed.
+- Next Action: Sprint 002 Retrospective completed; proceed to QA smoke check / commit.
+
+## Session Extract — Sprint 002 Retrospective & Closure 2026-11-19
+- Milestone / Sprint: Sprint 002 (`production/sprints/sprint-002.md`)
+- Retrospective Document: `production/retrospectives/retro-sprint-002-2026-11-19.md`
+- Status: Formally Completed
+- Key Outcomes:
+  - Completion Rate: 100% of planned Must-Have stories (4/4) + 1 major unplanned architectural subsystem (84-facility Specialized Laboratory Catalog & Subsystem across 14 disciplines).
+  - Velocity Trend: Stable (100% completion in Sprint 001 and Sprint 002).
+  - Test Suite: 27 new automated unit/integration tests created across 5 test classes; zero test failures.
+  - Technical Debt: 0 TODOs, 0 FIXMEs, 0 HACKs.
+  - Action Items for Next Iteration:
+    1. Commit working tree (Sprint 002 suite + Lab Catalog) with conventional commit message.
+    2. Execute Sprint 002 smoke check (`/smoke-check sprint`) and QA sign-off (`/team-qa sprint`).
+    3. Plan Sprint 003 (`/sprint-plan new`).
+
+## Session Extract — Sprint 003 Planning & Setup 2026-11-19
+- Milestone / Sprint: Sprint 003 (`production/sprints/sprint-003.md`)
+- Epic: Skill Progression (`production/epics/skill-progression/EPIC.md`)
+- Status: Planned & Ready for Dev
+- Governing Architecture: ADR-0007 (`docs/architecture/adr-0007-skill-progression-gas-mastery.md`, Accepted)
+- QA Plan: `production/qa/qa-plan-sprint-003-2026-11-19.md` (Approved)
+- Scope & Tasks (4 Must-Have Stories, 8.0 Days Planned):
+  1. `story-001-discipline-trees-tier-hierarchy.md` (2.0 days, Logic) — 14 discipline trees, 5-tier monotonic hierarchy, prerequisite and credential gating.
+  2. `story-002-reaction-quality-xp-curves.md` (2.0 days, Logic) — 5-factor Reaction Quality formula ($Q = 0.40Y + 0.30P + 0.15S + 0.10N + 0.05E$) and exponential tier threshold curves.
+  3. `story-003-gas-ability-attribute-perks.md` (2.0 days, Logic) — Gameplay Ability System (GAS) `ULabcraftAttributeSet`, tier perk bonuses, and active abilities with cooldown tags.
+  4. `story-004-unbanked-xp-banking-respec.md` (2.0 days, Integration) — Unbanked/banked XP state machine, laboratory terminal banking, clinic triage 10% unbanked XP deduction, and respec refunding.
+- Next Action: Implement Story 001 (`story-001-discipline-trees-tier-hierarchy.md`) via `/dev-story`.
+
+
+
+
+
+
+
+
 
 
 

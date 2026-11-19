@@ -1,7 +1,7 @@
 # ADR-0005: Thermodynamics, Phase Equilibrium & Unscripted Reactivity Architecture
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-11-18

@@ -86,24 +86,24 @@ Engine: Unreal Engine 5.4 (target) / 5.8 (reference)
 | TR-character-004 | character-customization.md | §3.2 RuneScape-style Equipment & Inventory Progression (5 tiers) | — | — | — | ❌ NO ADR |
 | TR-character-005 | character-customization.md | §3.3 Honour & Reputation Network (Academic vs Underground) | — | — | — | ❌ NO ADR |
 | TR-character-006 | character-customization.md | §3.4 Creature Summoning & Alchemical Awakening | — | — | — | ❌ NO ADR |
-| TR-safety-001 | safety-accidents.md | §1.1 Contamination Three Categories (chemical, biological, radiological) | — | — | — | ❌ NO ADR |
-| TR-safety-002 | safety-accidents.md | §1.2 Injury All Types (thermal, chemical, inhalation, eye, laceration, systemic) | — | — | — | ❌ NO ADR |
-| TR-safety-003 | safety-accidents.md | §1.3 Facility All Types (equipment, hood, floor, fire, pressure vessel) | — | — | — | ❌ NO ADR |
-| TR-safety-004 | safety-accidents.md | §1.4 Recovery No Game Over (treatment, hospitalisation, scar penalty) | — | — | — | ❌ NO ADR |
-| TR-safety-005 | safety-accidents.md | §1.5 Formula Event Rate | — | — | — | ❌ NO ADR |
-| TR-safety-006 | safety-accidents.md | §1.6 PPE Multiplicative Stack | — | — | — | ❌ NO ADR |
-| TR-safety-007 | safety-accidents.md | §1.7 Formula Prior Severity | — | — | — | ❌ NO ADR |
-| TR-safety-008 | safety-accidents.md | §1.8 Formula Event Duration | — | — | — | ❌ NO ADR |
-| TR-safety-009 | safety-accidents.md | §3.1 Independent State Tracks (contamination, injury, facility) | — | — | — | ❌ NO ADR |
-| TR-safety-010 | safety-accidents.md | §3.2 Safety Event Resolution Order | — | — | — | ❌ NO ADR |
-| TR-safety-011 | safety-accidents.md | §3.3 Contamination tracking per carrier/zone/species | — | — | — | ❌ NO ADR |
-| TR-safety-012 | safety-accidents.md | §3.4 Species-Specific Chemical Exposure | — | — | — | ❌ NO ADR |
-| TR-safety-013 | safety-accidents.md | §3.5 Injury Conditions and Consequences | — | — | — | ❌ NO ADR |
-| TR-safety-014 | safety-accidents.md | §3.6 Corrosive Contact Curve | — | — | — | ❌ NO ADR |
-| TR-safety-015 | safety-accidents.md | §3.7 PPE and Engineering-Control Layers | — | — | — | ❌ NO ADR |
-| TR-safety-016 | safety-accidents.md | §3.8 Facility Damage and Active Incidents | — | — | — | ❌ NO ADR |
-| TR-safety-017 | safety-accidents.md | §3.9 Event Lifecycle and Recovery | — | — | — | ❌ NO ADR |
-| TR-safety-018 | safety-accidents.md | §3.10 No-Game-Over Guarantee and Creative Mode | — | — | — | ❌ NO ADR |
+| TR-safety-001 | safety-accidents.md | §1.1 Contamination Three Categories (chemical, biological, radiological) | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-002 | safety-accidents.md | §1.2 Injury All Types (thermal, chemical, inhalation, eye, laceration, systemic) | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-003 | safety-accidents.md | §1.3 Facility All Types (equipment, hood, floor, fire, pressure vessel) | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-004 | safety-accidents.md | §1.4 Recovery No Game Over (treatment, hospitalisation, scar penalty) | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-005 | safety-accidents.md | §1.5 Formula Event Rate | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-006 | safety-accidents.md | §1.6 PPE Multiplicative Stack | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-007 | safety-accidents.md | §1.7 Formula Prior Severity | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-008 | safety-accidents.md | §1.8 Formula Event Duration | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-009 | safety-accidents.md | §3.1 Independent State Tracks (contamination, injury, facility) | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-010 | safety-accidents.md | §3.2 Safety Event Resolution Order | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-011 | safety-accidents.md | §3.3 Contamination tracking per carrier/zone/species | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-012 | safety-accidents.md | §3.4 Species-Specific Chemical Exposure | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-013 | safety-accidents.md | §3.5 Injury Conditions and Consequences | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-014 | safety-accidents.md | §3.6 Corrosive Contact Curve | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-015 | safety-accidents.md | §3.7 PPE and Engineering-Control Layers | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-016 | safety-accidents.md | §3.8 Facility Damage and Active Incidents | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-017 | safety-accidents.md | §3.9 Event Lifecycle and Recovery | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
+| TR-safety-018 | safety-accidents.md | §3.10 No-Game-Over Guarantee and Creative Mode | ADR-0006 | Three-Track Safety & Incident Resolution | Accepted | ✅ COVERED |
 | TR-open-001 | open-world.md | §1.1 Seamless Transition | — | — | — | ❌ NO ADR |
 | TR-open-002 | open-world.md | §1.2 Facility Persistence | — | — | — | ❌ NO ADR |
 | TR-open-003 | open-world.md | §1.3 Repeated Boundary | — | — | — | ❌ NO ADR |

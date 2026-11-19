@@ -9,27 +9,37 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 1
-goal: "Implement and verify the complete Analytical Instruments suite (instrument state lifecycle, high-field NMR & optical forward models, GC-MS & UHPLC chromatography, and interactive 2D UMG spectral canvas) to enable authentic structural verification and purity analysis."
+sprint: 3
+goal: "Implement and verify the complete Skill Progression & GAS Mastery system (14 discipline skill trees across 5 mastery tiers, 5-factor Reaction Quality evaluation, exponential XP scaling, Gameplay Ability System perk & attribute integration, and risk-reward unbanked/banked XP state machine)."
 start: "2026-11-19"
 end: "2026-12-10"
 generated: "2026-11-19"
 updated: "2026-11-19"
 
 stories:
-  - id: "001-1"
-    name: "Instrument State Machine, Calibration Drift & Sample Prep"
-    file: "production/epics/analytical-instruments/story-001-instrument-state-calibration-prep.md"
+  - id: "003-1"
+    name: "14-Discipline Trees, Mastery Tiers & Prerequisite Hierarchy"
+    file: "production/epics/skill-progression/story-001-discipline-trees-tier-hierarchy.md"
     priority: must-have
     status: done
     owner: "lead-programmer"
-    estimate_days: 1.5
+    estimate_days: 2.0
     blocker: ""
     completed: "2026-11-19"
 
-  - id: "001-2"
-    name: "High-Field NMR & Optical Spectroscopy Forward Simulation"
-    file: "production/epics/analytical-instruments/story-002-nmr-optical-spectroscopy-physics.md"
+  - id: "003-2"
+    name: "Reaction Quality Evaluation Engine & Exponential XP Curves"
+    file: "production/epics/skill-progression/story-002-reaction-quality-xp-curves.md"
+    priority: must-have
+    status: done
+    owner: "systems-designer"
+    estimate_days: 2.0
+    blocker: ""
+    completed: "2026-11-19"
+
+  - id: "003-3"
+    name: "Gameplay Ability System (GAS) Perks, Attributes & Tier Abilities"
+    file: "production/epics/skill-progression/story-003-gas-ability-attribute-perks.md"
     priority: must-have
     status: done
     owner: "gameplay-programmer"
@@ -37,32 +47,12 @@ stories:
     blocker: ""
     completed: "2026-11-19"
 
-  - id: "001-3"
-    name: "Mass Spectrometry, Multi-Dimensional Chromatography & Thermal Analysis"
-    file: "production/epics/analytical-instruments/story-003-mass-spec-chromatography-thermal.md"
+  - id: "003-4"
+    name: "Unbanked XP State Machine, Laboratory Banking & Respec Reallocation"
+    file: "production/epics/skill-progression/story-004-unbanked-xp-banking-respec.md"
     priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 2.0
-    blocker: ""
-    completed: "2026-11-19"
-
-  - id: "001-4"
-    name: "Interactive 2D Spectral Plotting Canvas, Peak Ledger & Synthesis Journal Binding"
-    file: "production/epics/analytical-instruments/story-004-spectral-umg-canvas-journal-binding.md"
-    priority: must-have
-    status: done
-    owner: "ui-programmer"
-    estimate_days: 2.5
-    blocker: ""
-    completed: "2026-11-19"
-
-  - id: "RE-001"
-    name: "Kinetic Solvers & Numerical Integrator Framework Verification"
-    file: "production/epics/reaction-engine/story-001-kinetic-solvers.md"
-    priority: should-have
     status: done
     owner: "lead-programmer"
-    estimate_days: 0.5
+    estimate_days: 2.0
     blocker: ""
     completed: "2026-11-19"

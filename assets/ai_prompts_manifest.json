@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "target_engine": "Unreal Engine 5.4 (Nanite/Lumen)",
+  "art_style": "Dark Academia Scientific Realism with Spagyric Luminescence",
+  "characters": [
+    {
+      "id": "CONSTRUCT-CARRIER-01",
+      "name": "Vitreous Carrier (Beast of Burden)",
+      "asset_type": "3D Creature Concept & Orthographic Sheet",
+      "imagen3_prompt": "Ultra-detailed orthographic model sheet, full-body turnarounds of a Spagyric Vitreous Carrier construct. Quadrupedal clockwork pack beast crafted from hand-blown thick borosilicate glass tubing, polished bronze fittings, and cast iron armature. Internal glowing cyan chemical solution circulating through visible condenser coils and helical flasks. Equipped with brass reagent panniers carrying 30 sealed chemical ampoules and lead pigs. Neutral studio lighting, diffuse shadow, 8k resolution, Unreal Engine 5 Nanite concept art, cinematic realism, octane render.",
+      "veo_cinematic_prompt": "Cinematic 60fps 4k close-up camera tracking shot inside a Victorian alchemical laboratory. A Vitreous Carrier quadruped construct composed of thick borosilicate glassware and polished brass joints steps forward onto stone tile flooring. Inside its glass torso, luminescent blue and amber chemical reagents swirl through condensing coils with microscopic boiling bubbles. Volumetric dust motes float through god rays. Realistic glassware refraction and caustics, cinematic depth of field."
+    },
+    {
+      "id": "CONSTRUCT-CRYO-NIXIE-02",
+      "name": "Cryo-Nixie (Endothermic Heat Sink)",
+      "asset_type": "Elemental Companion Concept",
+      "imagen3_prompt": "High-resolution concept art of a Cryo-Nixie spagyric companion. An ethereal humanoid spirit coalesced from dense liquefied argon, crystalline ice dendrites, and frosted quartz ampoules. Shimmering sub-zero vapor clouds cascading from its floating fingertips. Hovering above a frosty lab bench covered in rime. Photorealistic subsurface scattering on semi-transparent liquid nitrogen body, dark gothic laboratory background, cinematic lighting, 8k.",
+      "veo_cinematic_prompt": "Dramatic slow-motion cinematic video in 4k. A runaway chemical reactor reaches red-hot 900 Kelvin and begins whistling. Suddenly, a Cryo-Nixie construct manifests from a condensing mist flask, enveloping the boiling flask in a vortex of sub-zero liquid nitrogen vapor. Frost instantly creeps across the glass surface, calming the reaction and turning the bubbling liquid into still crystalline glass. Hyper-realistic thermodynamics, thermal camera visual cues, cinematic sound design."
+    },
+    {
+      "id": "CONSTRUCT-SALAMANDER-03",
+      "name": "Pyrosol Salamander (Thermal Incinerator)",
+      "asset_type": "Thermodynamic Companion Concept",
+      "imagen3_prompt": "Orthographic character sheet of a Pyrosol Salamander alchemical construct. An amphibian-shaped creature formed of glowing orange basalt rock, molten borate glass veins, and a ceramic crucible heart burning at 1800 Kelvin. Emitting soft orange thermal caustics. Surrounded by heat shimmer and micro-ember particle embers. Studio render, isolated, 8k PBR material reference.",
+      "veo_cinematic_prompt": "Cinematic macro shot of an alchemical forge. A Pyrosol Salamander emerges from an open muffle furnace, its crystalline basalt skin pulsing with molten internal fire. It exhales a focused plasma torch onto a platinum crucible, rapidly fusing rare earth salts into a scintillating optical bead. Photorealistic flame dynamics, heat distortion, Unreal Engine 5 Lumen lighting."
+    },
+    {
+      "id": "PLAYER-ALCHEMIST-01",
+      "name": "Master Alchemist Practitioner",
+      "asset_type": "Hero Character Model Sheet",
+      "imagen3_prompt": "Full-body orthographic turnaround of an elite chemical researcher and spagyric master. Wearing heavy leather apron with brass reagent racks, reinforced butyl rubber gauntlets, brass-rimmed optical spectroscopy goggles with interchangeable quartz lenses, and a dual-filter particulate respirator mask. Vintage lab coat with subtle acid splash burns and frayed hems. Photorealistic character design, AAA game asset concept art, hyper-detailed textures.",
+      "veo_cinematic_prompt": "Cinematic opening cutscene in 4k. The Master Alchemist adjusts their spectroscopy goggles with gloved hands inside a vast high-vaulted laboratory filled with bubbling fractional distillation columns and glowing Schlenk lines. They carefully withdraw an amber ampoule of sublimated philosophical sulfur, uncapping it with a hiss of escaping inert argon gas. Dramatic rim lighting, cinematic anamorphic lens flare."
+    }
+  ]
+}
