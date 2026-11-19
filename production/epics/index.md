@@ -17,3 +17,4 @@ Engine: Unreal 5.4
 | ChemBox Sandbox | Feature | chembox-sandbox | design/gdd/creative-mode.md | 4 stories | Done |
 | Spagyric Constructs Presentation | Presentation | constructs-vfx-audio | design/gdd/spagyric-summoning-auxiliary-systems.md | 3 stories | Done |
 | Transmutation Endgame | Feature | transmutation-endgame | design/PRD.md | 3 stories | Complete |
+| Construct Fabrication Autonomy | Feature & Pipeline | construct-fabrication-autonomy | design/PRD.md | 3 stories | Ready |

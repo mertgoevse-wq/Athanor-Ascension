@@ -712,6 +712,22 @@
   - Code Review: All public APIs documented, no singletons, headless decoupled verification under `-nullrhi`, 0 memory leaks.
 - Master Roadmap Status: All 8 core development sprints (Sprints 001 - 008) delivered and fully implemented.
 
+---
+
+## Sprint 009: Construct Multi-Stage Fabrication, Dual-Autonomy AI & Production Packaging
+- **Status**: Planned & Ready for Development (Sprint Plan `production/sprints/sprint-009.md`, QA Plan `production/qa/qa-plan-sprint-009-2026-11-19.md`)
+- **Epic**: `construct-fabrication-autonomy` (`production/epics/construct-fabrication-autonomy/EPIC.md`)
+- **Governing Architecture**: ADR-0013 (`docs/architecture/adr-0013-construct-workbench-fabrication-and-dual-autonomy-ai.md` - Accepted)
+- **Technical Requirements**: `TR-construct-005`, `TR-construct-006`, `TR-construct-007` registered in `docs/architecture/tr-registry.yaml`.
+- **Planned Stories**:
+  1. `story-001-construct-workbench-assembly.md` (Ready, Est. 3.0 days): Multi-Stage Construct Workbench Assembly Suite (`ALabWorkstationActor`, `UConstructFabricationSubsystem`).
+  2. `story-002-dual-autonomy-hazard-ai.md` (Ready, Est. 3.0 days): Dual-Autonomy AI Hazard Perception & Environmental Remediation (`UConstructBehaviorComponent`).
+  3. `story-003-production-packaging-pipeline.md` (Ready, Est. 2.0 days): Production Packaging & Headless Automated Test Verification Pipeline (`package-standalone.bat`, PSO Caching).
+- **Quality & Gating**:
+  - QA Plan generated and active at `production/qa/qa-plan-sprint-009-2026-11-19.md`.
+  - Producer feasibility review: Parallel execution strategy adopted to decouple Story 009-2 and frontload packaging validation on Day 1.
+
+
 
 
 

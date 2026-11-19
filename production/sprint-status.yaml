@@ -9,40 +9,40 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 8
-goal: "Deliver the Master World & Transmutation Endgame: Implement the Magnum Opus Transmutation Reactor (stoichiometric Chrysopoeia and Alkahest containment), the Celestial Astrolabe (continuous orbital mechanics and harmonic aspects), and the Principal Investigator Academic Accreditation Defense jury trial, verified by automated tests."
-start: "2026-11-19"
-end: "2026-12-03"
+sprint: 9
+goal: "Deliver the Construct Multi-Stage Fabrication Workbench, Dual-Autonomy AI Hazard Remediation, and Standalone Production Packaging Pipeline with parallel execution across engineering disciplines."
+start: "2026-12-03"
+end: "2026-12-17"
 generated: "2026-11-19"
 updated: "2026-11-19"
 
 stories:
-  - id: "008-1"
-    name: "Magnum Opus Transmutation Reactor & Alkahest Containment"
-    file: "production/epics/transmutation-endgame/story-001-magnum-opus-reactor-chrysopoeia.md"
+  - id: "009-1"
+    name: "Multi-Stage Construct Workbench Assembly Suite"
+    file: "production/epics/construct-fabrication-autonomy/story-001-construct-workbench-assembly.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "lead-programmer"
     estimate_days: 3.0
     blocker: ""
-    completed: "2026-11-19"
+    completed: ""
 
-  - id: "008-2"
-    name: "Celestial Astrolabe Orbital Mechanics & Planetary Influence Modifiers"
-    file: "production/epics/transmutation-endgame/story-002-celestial-astrolabe-harmonics.md"
+  - id: "009-2"
+    name: "Dual-Autonomy AI Hazard Perception & Environmental Remediation"
+    file: "production/epics/construct-fabrication-autonomy/story-002-dual-autonomy-hazard-ai.md"
     priority: must-have
-    status: done
-    owner: "systems-designer"
-    estimate_days: 2.5
+    status: ready-for-dev
+    owner: "ai-programmer"
+    estimate_days: 3.0
     blocker: ""
-    completed: "2026-11-19"
+    completed: ""
 
-  - id: "008-3"
-    name: "Principal Investigator Academic Accreditation Jury Defense"
-    file: "production/epics/transmutation-endgame/story-003-principal-investigator-defense.md"
+  - id: "009-3"
+    name: "Production Packaging & Standalone Automation Verification Pipeline"
+    file: "production/epics/construct-fabrication-autonomy/story-003-production-packaging-pipeline.md"
     priority: must-have
-    status: done
-    owner: "game-designer"
-    estimate_days: 2.5
+    status: ready-for-dev
+    owner: "devops-engineer"
+    estimate_days: 2.0
     blocker: ""
-    completed: "2026-11-19"
+    completed: ""

@@ -1185,3 +1185,28 @@ requirements:
     created: "2026-11-19"
     revised: ""
     status: active
+
+  # construct-fabrication-autonomy (from PRD §4 & spagyric-summoning-auxiliary-systems.md)
+  - id: TR-construct-005
+    system: construct
+    gdd: design/PRD.md
+    requirement: "§4.2 Multi-Stage Chemical Substrate Synthesis & Structural Apparatus Chassis Assembly"
+    created: "2026-11-19"
+    revised: ""
+    status: active
+
+  - id: TR-construct-006
+    system: construct
+    gdd: design/PRD.md
+    requirement: "§4.1 Dual-Autonomy Laboratory Perception & Emergency Hazard Remediation"
+    created: "2026-11-19"
+    revised: ""
+    status: active
+
+  - id: TR-construct-007
+    system: construct
+    gdd: design/PRD.md
+    requirement: "§3.1 Standalone Client Packaging & Headless Automation Test Suite Gating"
+    created: "2026-11-19"
+    revised: ""
+    status: active
