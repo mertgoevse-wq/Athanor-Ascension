@@ -63,22 +63,120 @@ commands:
 
 # Labcraft-specific configuration extensions
 labcraft:
-  lab_types: 14
+  lab_disciplines: 14
+  lab_types: 84
   lab_type_list:
-    - "clandestine"
-    - "genetics"
-    - "radiochemistry"
-    - "nuclear_physics"
-    - "analysis"
-    - "nmr_spectroscopy"
-    - "pharmacology"
-    - "forensics"
-    - "environmental"
-    - "materials_science"
-    - "food_flavor"
-    - "petrochemistry"
-    - "cosmetic_chemistry"
-    - "chemical_biology"
+    # 1. Clandestine Chemistry (6 specialized lab facilities)
+    - "clandestine_forest_bunker"
+    - "clandestine_mobile_cargo_van"
+    - "clandestine_warehouse_reflux_unit"
+    - "clandestine_subterranean_pilot"
+    - "clandestine_shipping_container"
+    - "clandestine_disused_bomb_shelter"
+
+    # 2. Analytical Chemistry (6 specialized lab facilities)
+    - "analytical_academic_teaching"
+    - "analytical_ftir_uvvis_spectrophotometry"
+    - "analytical_high_field_nmr_cryoprobe"
+    - "analytical_chromatography_uhplc_gcms"
+    - "analytical_high_resolution_orbitrap_hrms"
+    - "analytical_cleanroom_trace_heavy_metals"
+
+    # 3. Environmental & Soil Chemistry (6 specialized lab facilities)
+    - "environmental_soil_core_digestion"
+    - "environmental_water_catchment_aquatic"
+    - "environmental_atmospheric_aerosol_impactor"
+    - "environmental_ecotoxicology_aquatic_mesocosm"
+    - "environmental_pesticide_pfas_residue_ms"
+    - "environmental_field_deployable_mobile_van"
+
+    # 4. Materials Science & Metallurgy (6 specialized lab facilities)
+    - "materials_pyrometallurgical_arc_furnace"
+    - "materials_powder_metallurgy_sintering"
+    - "materials_physical_vapor_deposition_sputter"
+    - "materials_crystal_growth_czochralski"
+    - "materials_mechanical_tensile_tribology"
+    - "materials_high_resolution_tem_sem_surface"
+
+    # 5. Forensic Chemistry (6 specialized lab facilities)
+    - "forensic_crime_scene_field_trace"
+    - "forensic_toxicology_fluid_screening"
+    - "forensic_ballistics_gunshot_residue_sem"
+    - "forensic_latent_fingerprint_fluorescence"
+    - "forensic_arson_fire_accelerant_headspace_gc"
+    - "forensic_counterfeit_currency_document_spectral"
+
+    # 6. Radiochemistry & Isotope Separation (6 specialized lab facilities)
+    - "radiochem_alpha_spectrometry_sample_prep"
+    - "radiochem_shielded_glovebox_beta_gamma"
+    - "radiochem_radiopharmaceutical_cyclotron_pet"
+    - "radiochem_heavy_actinide_hotcell_manipulator"
+    - "radiochem_centrifugal_isotope_separation_pilot"
+    - "radiochem_nuclear_waste_vitrification"
+
+    # 7. High-Energy & Particle Physics (6 specialized lab facilities)
+    - "physics_linear_accelerator_beamline_prep"
+    - "physics_cryogenic_superconducting_rf_cavity"
+    - "physics_ultra_high_vacuum_surface_science"
+    - "physics_synchrotron_xray_microdiffraction"
+    - "physics_tokamak_plasma_diagnostics_testbench"
+    - "physics_quantum_matter_dilution_refrigerator"
+
+    # 8. Pharmacology & Neurochemistry (6 specialized lab facilities)
+    - "pharma_receptor_binding_radioligand"
+    - "pharma_electrophysiology_patch_clamp"
+    - "pharma_automated_patch_clamp_hERG_screening"
+    - "pharma_neurotransmitter_microdialysis_hplc"
+    - "pharma_combinatorial_parallel_library"
+    - "pharma_cryo_em_structure_guided_drug_design"
+
+    # 9. Genetics & Molecular Cloning (6 specialized lab facilities)
+    - "genetics_recombinant_dna_pcr_electrophoresis"
+    - "genetics_crispr_cas9_gene_editing_workstation"
+    - "genetics_high_throughput_ngs_illumina_sequencing"
+    - "genetics_mammalian_cell_culture_transfection"
+    - "genetics_automated_colony_picking_pipetting"
+    - "genetics_bsl3_viral_vector_packaging"
+
+    # 10. Chemical Biology & Bio-Fermentation (6 specialized lab facilities)
+    - "chembio_bacterial_benchtop_stirred_bioreactor"
+    - "chembio_continuous_turbidostat_perfusion"
+    - "chembio_downstream_fplc_protein_purification"
+    - "chembio_pilot_scale_500L_bioreactor_suite"
+    - "chembio_anaerobic_metabolic_flux_chemostat"
+    - "chembio_industrial_secondary_metabolite_recovery"
+
+    # 11. Petrochemical & Polymer Engineering (6 specialized lab facilities)
+    - "petrochem_fractional_distillation_packed_column"
+    - "petrochem_fixed_bed_catalytic_microreactor"
+    - "petrochem_gpc_sec_molar_mass_distribution"
+    - "petrochem_high_pressure_autoclave_polymerization"
+    - "petrochem_thermal_rheology_dma_dsc_extrusion"
+    - "petrochem_catalyst_surface_area_bet_chemisorption"
+
+    # 12. Explosives & Energetic Materials (6 specialized lab facilities)
+    - "explosives_nitration_chilled_reaction_bunker"
+    - "explosives_ballistic_mortar_detonation_velocity"
+    - "explosives_friction_impact_sensitivity_fallhammer"
+    - "explosives_vacuum_thermal_stability_manometric"
+    - "explosives_shaped_charge_high_speed_xray"
+    - "explosives_nanostructured_thermite_solgel"
+
+    # 13. Astrochemistry & Planetary Science (6 specialized lab facilities)
+    - "astrochem_interstellar_ice_cryogenic_simulation"
+    - "astrochem_meteorite_carbonaceous_chondrite_prep"
+    - "astrochem_planetary_atmosphere_simulation_cell"
+    - "astrochem_shock_tube_hypervelocity_reentry"
+    - "astrochem_vacuum_uv_photolysis_cryomatrix"
+    - "astrochem_sample_return_curation_ultra_clean"
+
+    # 14. Ancient Alchemy & Hermetic Spagyrics (6 specialized lab facilities)
+    - "alchemy_athanor_calcination_furnace_hearth"
+    - "alchemy_spagyric_hermetic_circulatory_aludel"
+    - "alchemy_quintessence_vacuum_alembic_distillation"
+    - "alchemy_alkahest_universal_solvent_retort"
+    - "alchemy_astral_resonance_chamber_celestial"
+    - "alchemy_magnum_opus_transmutation_sanctum"
 
   skill_trees: 14
   skill_tree_tiers: 5
@@ -102,8 +200,8 @@ labcraft:
     cell_culture: ["Bioreactor_Wave", "Bioreactor_Stirred", "Perfusion_Systems", "Organoids_Organ_Chips", "HTS_Screening", "FACS"]
     process_chem: ["Flow_Reactors_Micro", "Flow_Reactors_CSTR", "Flow_Reactors_PlugFlow", "PAT_Inline_NMR", "PAT_Inline_IR", "PAT_Inline_Raman", "Synthesis_Robots_Chemspeed", "Synthesis_Robots_Symyx"]
 
-  glassware_count: 200
-  chemical_database_target: 50000
+  glassware_count: 1200
+  chemical_database_target: 500000
   chemical_sources: ["PubChem", "ChEMBL", "DrugBank", "NIST_WebBook", "Reaxys", "PiHKAL_TiHKAL_Curated"]
 
   open_world:
@@ -121,12 +219,148 @@ labcraft:
     - "webcam_hand_tracking_ue_builtin"
 
   pihtkal_tihkal:
-    phenethylamines_playable: 50
-    tryptamines_playable: 30
-    total_pathways: 80
     age_gate: 18
     educational_framing: true
     legal_disclaimers: true
+    phenethylamines_count: 75
+    tryptamines_count: 58
+    total_pathways: 133
+    phenethylamines_playable:
+      - "2C-B (4-Bromo-2,5-dimethoxyphenethylamine)"
+      - "2C-C (4-Chloro-2,5-dimethoxyphenethylamine)"
+      - "2C-D (4-Methyl-2,5-dimethoxyphenethylamine)"
+      - "2C-E (4-Ethyl-2,5-dimethoxyphenethylamine)"
+      - "2C-F (4-Fluoro-2,5-dimethoxyphenethylamine)"
+      - "2C-G (3,4-Dimethyl-2,5-dimethoxyphenethylamine)"
+      - "2C-G-3 (3,4-Trimethylene-2,5-dimethoxyphenethylamine)"
+      - "2C-G-5 (3,4-Norbornyl-2,5-dimethoxyphenethylamine)"
+      - "2C-G-N (1,4-Dimethoxynaphthyl-2-ethylamine)"
+      - "2C-H (2,5-Dimethoxyphenethylamine)"
+      - "2C-I (4-Iodo-2,5-dimethoxyphenethylamine)"
+      - "2C-N (4-Nitro-2,5-dimethoxyphenethylamine)"
+      - "2C-O-4 (4-Isopropoxy-2,5-dimethoxyphenethylamine)"
+      - "2C-P (4-Propyl-2,5-dimethoxyphenethylamine)"
+      - "2C-SE (4-Methylseleno-2,5-dimethoxyphenethylamine)"
+      - "2C-T (4-Methylthio-2,5-dimethoxyphenethylamine)"
+      - "2C-T-2 (4-Ethylthio-2,5-dimethoxyphenethylamine)"
+      - "2C-T-4 (4-Isopropylthio-2,5-dimethoxyphenethylamine)"
+      - "2C-T-7 (4-Propylthio-2,5-dimethoxyphenethylamine)"
+      - "2C-T-8 (4-Cyclopropylmethylthio-2,5-dimethoxyphenethylamine)"
+      - "2C-T-9 (4-t-Butylthio-2,5-dimethoxyphenethylamine)"
+      - "2C-T-13 (4-(2-Methoxyethylthio)-2,5-dimethoxyphenethylamine)"
+      - "2C-T-15 (4-Cyclobutylthio-2,5-dimethoxyphenethylamine)"
+      - "2C-T-17 (4-(s-Butylthio)-2,5-dimethoxyphenethylamine)"
+      - "2C-T-21 (4-(2-Fluoroethylthio)-2,5-dimethoxyphenethylamine)"
+      - "2C-TFM (4-Trifluoromethyl-2,5-dimethoxyphenethylamine)"
+      - "DOB (4-Bromo-2,5-dimethoxyamphetamine)"
+      - "DOC (4-Chloro-2,5-dimethoxyamphetamine)"
+      - "DOET (4-Ethyl-2,5-dimethoxyamphetamine)"
+      - "DOI (4-Iodo-2,5-dimethoxyamphetamine)"
+      - "DOM (4-Methyl-2,5-dimethoxyamphetamine / STP)"
+      - "DON (4-Nitro-2,5-dimethoxyamphetamine)"
+      - "DOPR (4-Propyl-2,5-dimethoxyamphetamine)"
+      - "Mescaline (3,4,5-Trimethoxyphenethylamine)"
+      - "Escaline (3,5-Dimethoxy-4-ethoxyphenethylamine)"
+      - "Proscaline (3,5-Dimethoxy-4-propoxyphenethylamine)"
+      - "Isoproscaline (3,5-Dimethoxy-4-isopropoxyphenethylamine)"
+      - "Buscaline (3,5-Dimethoxy-4-butoxyphenethylamine)"
+      - "Allylescaline (4-Allyloxy-3,5-dimethoxyphenethylamine)"
+      - "Methallylescaline (3,5-Dimethoxy-4-methallyloxyphenethylamine)"
+      - "Asymbescaline (3,4-Diethoxy-5-methoxyphenethylamine)"
+      - "Symbescaline (3,5-Diethoxy-4-methoxyphenethylamine)"
+      - "Phenethylamine (PEA)"
+      - "Amphetamine (alpha-Methylphenethylamine)"
+      - "Methamphetamine (N-Methyl-alpha-methylphenethylamine)"
+      - "MDA (3,4-Methylenedioxyamphetamine)"
+      - "MDMA (3,4-Methylenedioxymethamphetamine)"
+      - "MDEA (3,4-Methylenedioxy-N-ethylamphetamine)"
+      - "MDOH (3,4-Methylenedioxy-N-hydroxyamphetamine)"
+      - "MMDA (3-Methoxy-4,5-methylenedioxyamphetamine)"
+      - "MMDA-2 (2-Methoxy-4,5-methylenedioxyamphetamine)"
+      - "TMA (3,4,5-Trimethoxyamphetamine)"
+      - "TMA-2 (2,4,5-Trimethoxyamphetamine)"
+      - "TMA-3 (2,3,4-Trimethoxyamphetamine)"
+      - "TMA-4 (2,3,5-Trimethoxyamphetamine)"
+      - "TMA-5 (2,3,6-Trimethoxyamphetamine)"
+      - "TMA-6 (2,4,6-Trimethoxyamphetamine)"
+      - "3C-E (4-Ethoxy-3,5-dimethoxyamphetamine)"
+      - "3C-P (4-Propoxy-3,5-dimethoxyamphetamine)"
+      - "Aleph (4-Methylthio-2,5-dimethoxyamphetamine)"
+      - "Aleph-2 (4-Ethylthio-2,5-dimethoxyamphetamine)"
+      - "Aleph-4 (4-Isopropylthio-2,5-dimethoxyamphetamine)"
+      - "Aleph-6 (4-Phenylthio-2,5-dimethoxyamphetamine)"
+      - "Aleph-7 (4-Propylthio-2,5-dimethoxyamphetamine)"
+      - "Ariadne (alpha-Ethyl-3,4-methylenedioxyphenethylamine / Dimoxamine)"
+      - "BDB (3,4-Methylenedioxyphenyl-2-butanamine)"
+      - "MBDB (N-Methyl-3,4-methylenedioxyphenyl-2-butanamine / Eden)"
+      - "BOD (4-Methoxy-2,5-dimethoxy-beta-phenethylamine)"
+      - "CPM (4-Cyclopropylmethoxy-3,5-dimethoxyphenethylamine)"
+      - "DMPEA (3,4-Dimethoxyphenethylamine)"
+      - "MEM (2,5-Dimethoxy-4-ethoxyamphetamine)"
+      - "Ephedrine ((1R,2S)-2-(methylamino)-1-phenylpropan-1-ol)"
+      - "Pseudoephedrine ((1S,2S)-2-(methylamino)-1-phenylpropan-1-ol)"
+      - "Cathinone ((S)-2-amino-1-phenylpropan-1-one)"
+      - "Methcathinone (2-(methylamino)-1-phenylpropan-1-one)"
+
+    tryptamines_playable:
+      - "DMT (N,N-Dimethyltryptamine)"
+      - "5-MeO-DMT (5-Methoxy-N,N-dimethyltryptamine)"
+      - "4-HO-DMT (Psilocin / 4-Hydroxy-N,N-dimethyltryptamine)"
+      - "4-PO-DMT (Psilocybin / O-Phosphoryl-4-hydroxy-N,N-dimethyltryptamine)"
+      - "4-AcO-DMT (Psilacetin / O-Acetylpsilocin)"
+      - "5-HO-DMT (Bufotenin / 5-Hydroxy-N,N-dimethyltryptamine)"
+      - "DET (N,N-Diethyltryptamine)"
+      - "4-HO-DET (Ethocin / 4-Hydroxy-N,N-diethyltryptamine)"
+      - "4-AcO-DET (Ethacetin / 4-Acetoxy-N,N-diethyltryptamine)"
+      - "5-MeO-DET (5-Methoxy-N,N-diethyltryptamine)"
+      - "DIPT (N,N-Diisopropyltryptamine)"
+      - "5-MeO-DIPT (Foxy Methoxy / 5-Methoxy-N,N-diisopropyltryptamine)"
+      - "4-HO-DIPT (Iprocin / 4-Hydroxy-N,N-diisopropyltryptamine)"
+      - "4-AcO-DIPT (Ipracetin / 4-Acetoxy-N,N-diisopropyltryptamine)"
+      - "DPT (N,N-Dipropyltryptamine)"
+      - "5-MeO-DPT (5-Methoxy-N,N-dipropyltryptamine)"
+      - "4-HO-DPT (Deprocin / 4-Hydroxy-N,N-dipropyltryptamine)"
+      - "4-AcO-DPT (4-Acetoxy-N,N-dipropyltryptamine)"
+      - "MET (N-Methyl-N-ethyltryptamine)"
+      - "5-MeO-MET (5-Methoxy-N-methyl-N-ethyltryptamine)"
+      - "4-HO-MET (Metocin / 4-Hydroxy-N-methyl-N-ethyltryptamine)"
+      - "4-AcO-MET (Metacetin / 4-Acetoxy-N-methyl-N-ethyltryptamine)"
+      - "MIPT (N-Methyl-N-isopropyltryptamine)"
+      - "5-MeO-MIPT (Moxy / 5-Methoxy-N-methyl-N-isopropyltryptamine)"
+      - "4-HO-MIPT (Miprocina / 4-Hydroxy-N-methyl-N-isopropyltryptamine)"
+      - "4-AcO-MIPT (Mipracetin / 4-Acetoxy-N-methyl-N-isopropyltryptamine)"
+      - "EiPT (N-Ethyl-N-isopropyltryptamine)"
+      - "5-MeO-EiPT (5-Methoxy-N-ethyl-N-isopropyltryptamine)"
+      - "4-HO-EiPT (4-Hydroxy-N-ethyl-N-isopropyltryptamine)"
+      - "AL-LAD (6-Allyl-6-nor-LSD)"
+      - "ETH-LAD (6-Ethyl-6-nor-LSD)"
+      - "PRO-LAD (6-Propyl-6-nor-LSD)"
+      - "1P-LSD (1-Propionyl-LSD)"
+      - "LSZ (Lysergic acid 2,4-dimethylazetidide)"
+      - "LSD-25 (Lysergic acid diethylamide)"
+      - "2-alpha-DMT (2,N,N-Trimethyltryptamine)"
+      - "Alpha-MT (AMT / alpha-Methyltryptamine)"
+      - "Alpha-ET (AET / alpha-Ethyltryptamine)"
+      - "5-MeO-AMT (5-Methoxy-alpha-methyltryptamine)"
+      - "5-MeO-AET (5-Methoxy-alpha-ethyltryptamine)"
+      - "Ibogaine (12-Methoxyibogamine)"
+      - "Harmaline (7-Methoxy-1-methyl-4,9-dihydro-3H-pyrido[3,4-b]indole)"
+      - "Harmine (7-Methoxy-1-methyl-9H-pyrido[3,4-b]indole)"
+      - "Tetrahydroharmine (THH)"
+      - "Melatonin (N-Acetyl-5-methoxytryptamine)"
+      - "Serotonin (5-Hydroxytryptamine)"
+      - "Tryptamine (2-(1H-indol-3-yl)ethanamine)"
+      - "5-Bromo-DMT (Convolutindole A)"
+      - "5-Chloro-DMT"
+      - "Baeocystin (4-Phosphoryloxy-N-methyltryptamine)"
+      - "Norbaeocystin (4-Phosphoryloxytryptamine)"
+      - "Aeruginascin (N,N,N-Trimethyl-4-phosphoryloxytryptamine)"
+      - "NMT (N-Methyltryptamine)"
+      - "6-Fluoro-DMT"
+      - "5-MeO-pyr-T (5-Methoxy-pyrrolidinyltryptamine)"
+      - "Pyr-T (1-(2-(1H-indol-3-yl)ethyl)pyrrolidine)"
+      - "NET (N-Ethyltryptamine)"
+      - "4-MeO-MIPT (4-Methoxy-N-methyl-N-isopropyltryptamine)"
 
   creative_mode:
     available_from_start: true

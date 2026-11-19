@@ -1127,3 +1127,28 @@ requirements:
     created: "2026-11-18"
     revised: ""
     status: active
+
+  # spagyric (from spagyric-summoning-auxiliary-systems.md)
+  - id: TR-spagyric-007
+    system: spagyric
+    gdd: design/gdd/spagyric-summoning-auxiliary-systems.md
+    requirement: "§3.1 Five Primes Niagara Particle Emitters"
+    created: "2026-11-19"
+    revised: ""
+    status: active
+
+  - id: TR-spagyric-008
+    system: spagyric
+    gdd: design/gdd/spagyric-summoning-auxiliary-systems.md
+    requirement: "§8.4 Opalescent Spectral Construct Dissolution Shading"
+    created: "2026-11-19"
+    revised: ""
+    status: active
+
+  - id: TR-spagyric-009
+    system: spagyric
+    gdd: design/gdd/spagyric-summoning-auxiliary-systems.md
+    requirement: "§8.5 Procedural MetaSound Laboratory & Construct Audio"
+    created: "2026-11-19"
+    revised: ""
+    status: active

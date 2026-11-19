@@ -15,3 +15,4 @@ Engine: Unreal 5.4
 | World Chemistry | Feature | world-chemistry | design/gdd/world-chemistry.md | 2 stories | Done |
 | Open World Hubs | Feature | open-world-hubs | design/gdd/open-world.md | 4 stories | Done |
 | ChemBox Sandbox | Feature | chembox-sandbox | design/gdd/creative-mode.md | 4 stories | Done |
+| Spagyric Constructs Presentation | Presentation | constructs-vfx-audio | design/gdd/spagyric-summoning-auxiliary-systems.md | 3 stories | Done |

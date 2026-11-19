@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Mert Cobanoglu. All Rights Reserved.
+// Copyright (c) 2026 Mert Gövse. All Rights Reserved.
 
 #include "Safety/EmergencyStationActor.h"
 

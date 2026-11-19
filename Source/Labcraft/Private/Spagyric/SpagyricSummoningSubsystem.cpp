@@ -1,14 +1,18 @@
+// Copyright (c) 2026 Mert Gövse. All Rights Reserved.
+
 #include "Spagyric/SpagyricSummoningSubsystem.h"
 
 void USpagyricSummoningSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
     Super::Initialize(Collection);
     ActiveConstructs.Empty();
+    ActiveAssemblies.Empty();
 }
 
 void USpagyricSummoningSubsystem::Deinitialize()
 {
     ActiveConstructs.Empty();
+    ActiveAssemblies.Empty();
     Super::Deinitialize();
 }
 
@@ -154,6 +158,9 @@ bool USpagyricSummoningSubsystem::RegisterSummonedConstruct(
     NewState.EffectiveDecayRatePerSecond = InFlask.BaseUpkeepPerSecond * DecayReductionFactor;
     NewState.CurrentOrder = EConstructCommandOrder::FollowAndGuard;
     NewState.bIsDissolving = false;
+    NewState.AutonomyMode = EConstructAutonomyMode::AutonomousAssist;
+    NewState.CurrentAmbientTask = EAmbientAssistTask::IdleWatch;
+    NewState.bIsPerformingAmbientAction = false;
 
     ActiveConstructs.Add(NewState);
     OutConstructGuid = NewState.ConstructGuid;
@@ -245,4 +252,393 @@ bool USpagyricSummoningSubsystem::DissolveConstruct(const FGuid& ConstructGuid)
 TArray<FConstructRuntimeState> USpagyricSummoningSubsystem::GetActiveConstructStates() const
 {
     return ActiveConstructs;
+}
+
+// =============================================================================
+// DUAL AUTONOMY STATE MACHINE & AMBIENT ASSISTANCE
+// =============================================================================
+
+bool USpagyricSummoningSubsystem::SetConstructAutonomyMode(const FGuid& ConstructGuid, EConstructAutonomyMode NewMode)
+{
+    for (FConstructRuntimeState& State : ActiveConstructs)
+    {
+        if (State.ConstructGuid == ConstructGuid)
+        {
+            State.AutonomyMode = NewMode;
+            if (NewMode == EConstructAutonomyMode::CommandDirect)
+            {
+                State.CurrentAmbientTask = EAmbientAssistTask::IdleWatch;
+                State.bIsPerformingAmbientAction = false;
+            }
+            OnConstructAutonomyModeChanged.Broadcast(ConstructGuid, NewMode);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool USpagyricSummoningSubsystem::GetConstructAutonomyMode(const FGuid& ConstructGuid, EConstructAutonomyMode& OutMode) const
+{
+    for (const FConstructRuntimeState& State : ActiveConstructs)
+    {
+        if (State.ConstructGuid == ConstructGuid)
+        {
+            OutMode = State.AutonomyMode;
+            return true;
+        }
+    }
+    return false;
+}
+
+bool USpagyricSummoningSubsystem::EvaluateAmbientLaboratoryAssistance(
+    const FGuid& ConstructGuid,
+    bool bHasSpillHazard,
+    bool bHasExothermHazard,
+    bool bHasToxicVaporHazard,
+    EAmbientAssistTask& OutAssignedTask)
+{
+    for (FConstructRuntimeState& State : ActiveConstructs)
+    {
+        if (State.ConstructGuid == ConstructGuid)
+        {
+            // If in CommandDirect mode, strictly ignore ambient distractions and obey radial wheel orders
+            if (State.AutonomyMode == EConstructAutonomyMode::CommandDirect)
+            {
+                OutAssignedTask = EAmbientAssistTask::IdleWatch;
+                State.CurrentAmbientTask = EAmbientAssistTask::IdleWatch;
+                State.bIsPerformingAmbientAction = false;
+                return false;
+            }
+
+            // In AutonomousAssist mode, evaluate safety priority cascade:
+            // 1. Exotherm runaway hazard (fire/explosion risk)
+            // 2. Toxic airborne vapor hazard (respiratory hazard)
+            // 3. Chemical surface spill hazard (corrosion hazard)
+            // 4. Normal idle observation
+            if (bHasExothermHazard)
+            {
+                OutAssignedTask = EAmbientAssistTask::ExtinguishExotherm;
+            }
+            else if (bHasToxicVaporHazard)
+            {
+                OutAssignedTask = EAmbientAssistTask::RegulateAtmosphere;
+            }
+            else if (bHasSpillHazard)
+            {
+                OutAssignedTask = EAmbientAssistTask::NeutralizeSpill;
+            }
+            else
+            {
+                OutAssignedTask = EAmbientAssistTask::IdleWatch;
+            }
+
+            State.CurrentAmbientTask = OutAssignedTask;
+            State.bIsPerformingAmbientAction = (OutAssignedTask != EAmbientAssistTask::IdleWatch);
+            OnConstructAmbientTaskChanged.Broadcast(ConstructGuid, OutAssignedTask);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool USpagyricSummoningSubsystem::SetConstructAmbientTask(const FGuid& ConstructGuid, EAmbientAssistTask NewTask)
+{
+    for (FConstructRuntimeState& State : ActiveConstructs)
+    {
+        if (State.ConstructGuid == ConstructGuid)
+        {
+            State.CurrentAmbientTask = NewTask;
+            State.bIsPerformingAmbientAction = (NewTask != EAmbientAssistTask::IdleWatch);
+            OnConstructAmbientTaskChanged.Broadcast(ConstructGuid, NewTask);
+            return true;
+        }
+    }
+    return false;
+}
+
+// =============================================================================
+// MULTI-STAGE SCIENTIFIC CONSTRUCT ASSEMBLY & WORKBENCH FABRICATION
+// =============================================================================
+
+FConstructSynthesisRecipe USpagyricSummoningSubsystem::GetSynthesisRecipeForClass(EAnimaConstructClass ConstructClass)
+{
+    FConstructSynthesisRecipe Recipe;
+    Recipe.TargetClass = ConstructClass;
+
+    switch (ConstructClass)
+    {
+    case EAnimaConstructClass::VitreousGlasswareCarrier:
+        Recipe.RequiredChemicalSubstrates = {
+            FName("ConductivePolyanilinePolymer"),
+            FName("PiezoelectricQuartzResonator")
+        };
+        Recipe.RequiredApparatusComponents = {
+            FName("BorosilicateChassis_24_40"),
+            FName("PrecisionPTFESolenoidValve"),
+            FName("QuartzReactionCuvette")
+        };
+        Recipe.RequiredPrimes.AstralesVitriolsalzMoles = 2.0f;
+        Recipe.RequiredPrimes.RotesQuecksilberMoles = 1.0f;
+        Recipe.RequiredWorkstationType = FName("Lab.AnalyticalTeaching");
+        Recipe.CalibrationDurationSeconds = 10.0f;
+        break;
+
+    case EAnimaConstructClass::CryoNixieCondenser:
+        Recipe.RequiredChemicalSubstrates = {
+            FName("MetalOrganicFramework_MOF808"),
+            FName("GalliumIndiumLiquidMetalTrace")
+        };
+        Recipe.RequiredApparatusComponents = {
+            FName("VacuumJacketedDewarColumn"),
+            FName("CryogenicColdFingerCondenser"),
+            FName("PTFEGasManifold")
+        };
+        Recipe.RequiredPrimes.AetherischerAzothMoles = 2.0f;
+        Recipe.RequiredPrimes.RotesQuecksilberMoles = 1.5f;
+        Recipe.RequiredWorkstationType = FName("Lab.CryoRefrigeration");
+        Recipe.CalibrationDurationSeconds = 15.0f;
+        break;
+
+    case EAnimaConstructClass::PyrosolSalamander:
+        Recipe.RequiredChemicalSubstrates = {
+            FName("SiliconCarbideRefractoryMatrix"),
+            FName("CeramicThermistorComposite")
+        };
+        Recipe.RequiredApparatusComponents = {
+            FName("FusedQuartzCombustionTube"),
+            FName("HighTempCeramicNozzle"),
+            FName("TitaniumExoskeletonFrame")
+        };
+        Recipe.RequiredPrimes.AzurschwefelMoles = 3.0f;
+        Recipe.RequiredPrimes.RotesQuecksilberMoles = 1.0f;
+        Recipe.RequiredWorkstationType = FName("Lab.MaterialsSciencePyrometallurgy");
+        Recipe.CalibrationDurationSeconds = 18.0f;
+        break;
+
+    case EAnimaConstructClass::GalvanicClockworkGolem:
+        Recipe.RequiredChemicalSubstrates = {
+            FName("FerriticStainlessCore"),
+            FName("NeodymiumAlnicoMagneticArray")
+        };
+        Recipe.RequiredApparatusComponents = {
+            FName("PrecisionEscapementGearTrain"),
+            FName("SchlenkVacuumJunction_3Way"),
+            FName("316SteelStructuralGimbal")
+        };
+        Recipe.RequiredPrimes.TerraDamnataMoles = 3.0f;
+        Recipe.RequiredPrimes.AstralesVitriolsalzMoles = 2.0f;
+        Recipe.RequiredWorkstationType = FName("Lab.HighPrecisionMachining");
+        Recipe.CalibrationDurationSeconds = 25.0f;
+        break;
+
+    case EAnimaConstructClass::AlkahestEtchSwarm:
+        Recipe.RequiredChemicalSubstrates = {
+            FName("FluoropolymerPTFEMembrane"),
+            FName("MesoporousSilicaMicrocapsules")
+        };
+        Recipe.RequiredApparatusComponents = {
+            FName("BorosilicateMicrocapillaryArray"),
+            FName("UltrasonicNebulizerHorn")
+        };
+        Recipe.RequiredPrimes.AetherischerAzothMoles = 2.5f;
+        Recipe.RequiredPrimes.AzurschwefelMoles = 2.0f;
+        Recipe.RequiredWorkstationType = FName("Lab.MaterialsSciencePVD");
+        Recipe.CalibrationDurationSeconds = 20.0f;
+        break;
+
+    default:
+        Recipe.RequiredChemicalSubstrates = {
+            FName("StandardPolymerSubstrate"),
+            FName("QuartzResonator")
+        };
+        Recipe.RequiredApparatusComponents = {
+            FName("BorosilicateChassis_24_40"),
+            FName("PrecisionSolenoidValve")
+        };
+        Recipe.RequiredPrimes.AzurschwefelMoles = 2.0f;
+        Recipe.RequiredPrimes.RotesQuecksilberMoles = 2.0f;
+        Recipe.RequiredWorkstationType = FName("Lab.AdvancedSynthesisBench");
+        Recipe.CalibrationDurationSeconds = 15.0f;
+        break;
+    }
+
+    return Recipe;
+}
+
+bool USpagyricSummoningSubsystem::BeginConstructAssembly(EAnimaConstructClass TargetClass, FGuid& OutAssemblyGuid)
+{
+    FConstructAssemblyProgress Progress;
+    Progress.AssemblyGuid = FGuid::NewGuid();
+    Progress.TargetClass = TargetClass;
+    Progress.CurrentStage = EConstructSynthesisStage::SubstrateChemicalSynthesis;
+    Progress.StageProgressNormalized = 0.0f;
+    Progress.bHasSubstratesSupplied = false;
+    Progress.bHasApparatusAssembled = false;
+    Progress.bHasAnimaInfused = false;
+    Progress.AssembledResonanceMax = GetBaseCapacityForClass(TargetClass);
+
+    ActiveAssemblies.Add(Progress.AssemblyGuid, Progress);
+    OutAssemblyGuid = Progress.AssemblyGuid;
+
+    OnConstructAssemblyStageAdvanced.Broadcast(Progress.AssemblyGuid, Progress.CurrentStage);
+    return true;
+}
+
+bool USpagyricSummoningSubsystem::SupplyChemicalSubstrates(
+    const FGuid& AssemblyGuid,
+    const TArray<FName>& SuppliedSubstrates,
+    FString& OutErrorMessage)
+{
+    FConstructAssemblyProgress* Found = ActiveAssemblies.Find(AssemblyGuid);
+    if (!Found)
+    {
+        OutErrorMessage = TEXT("Assembly session not found.");
+        return false;
+    }
+
+    if (Found->CurrentStage != EConstructSynthesisStage::SubstrateChemicalSynthesis)
+    {
+        OutErrorMessage = TEXT("Assembly is not in Chemical Substrate Synthesis stage.");
+        return false;
+    }
+
+    const FConstructSynthesisRecipe Recipe = GetSynthesisRecipeForClass(Found->TargetClass);
+
+    for (const FName& ReqSubstrate : Recipe.RequiredChemicalSubstrates)
+    {
+        if (!SuppliedSubstrates.Contains(ReqSubstrate))
+        {
+            OutErrorMessage = FString::Printf(TEXT("Missing required chemical substrate: %s"), *ReqSubstrate.ToString());
+            return false;
+        }
+    }
+
+    Found->bHasSubstratesSupplied = true;
+    Found->CurrentStage = EConstructSynthesisStage::StructuralApparatusAssembly;
+    Found->StageProgressNormalized = 0.33f;
+
+    OnConstructAssemblyStageAdvanced.Broadcast(AssemblyGuid, Found->CurrentStage);
+    return true;
+}
+
+bool USpagyricSummoningSubsystem::AssembleApparatusComponents(
+    const FGuid& AssemblyGuid,
+    const TArray<FName>& SuppliedComponents,
+    FString& OutErrorMessage)
+{
+    FConstructAssemblyProgress* Found = ActiveAssemblies.Find(AssemblyGuid);
+    if (!Found)
+    {
+        OutErrorMessage = TEXT("Assembly session not found.");
+        return false;
+    }
+
+    if (Found->CurrentStage != EConstructSynthesisStage::StructuralApparatusAssembly)
+    {
+        OutErrorMessage = TEXT("Assembly is not in Structural Apparatus Assembly stage.");
+        return false;
+    }
+
+    const FConstructSynthesisRecipe Recipe = GetSynthesisRecipeForClass(Found->TargetClass);
+
+    for (const FName& ReqComp : Recipe.RequiredApparatusComponents)
+    {
+        if (!SuppliedComponents.Contains(ReqComp))
+        {
+            OutErrorMessage = FString::Printf(TEXT("Missing required apparatus component: %s"), *ReqComp.ToString());
+            return false;
+        }
+    }
+
+    Found->bHasApparatusAssembled = true;
+    Found->CurrentStage = EConstructSynthesisStage::SpagyricAnimaInfusion;
+    Found->StageProgressNormalized = 0.66f;
+
+    OnConstructAssemblyStageAdvanced.Broadcast(AssemblyGuid, Found->CurrentStage);
+    return true;
+}
+
+bool USpagyricSummoningSubsystem::InfuseSpagyricAnima(
+    const FGuid& AssemblyGuid,
+    const FAnimaMatrixFlask& Flask,
+    FString& OutErrorMessage)
+{
+    FConstructAssemblyProgress* Found = ActiveAssemblies.Find(AssemblyGuid);
+    if (!Found)
+    {
+        OutErrorMessage = TEXT("Assembly session not found.");
+        return false;
+    }
+
+    if (Found->CurrentStage != EConstructSynthesisStage::SpagyricAnimaInfusion)
+    {
+        OutErrorMessage = TEXT("Assembly is not in Spagyric Anima Infusion stage.");
+        return false;
+    }
+
+    if (Flask.TargetClass != Found->TargetClass)
+    {
+        OutErrorMessage = TEXT("Matrix flask class mismatch for target construct assembly.");
+        return false;
+    }
+
+    if (!Flask.bIsSealed || Flask.CurrentResonance <= 0.0f)
+    {
+        OutErrorMessage = TEXT("Anima Matrix Flask is unsealed or depleted.");
+        return false;
+    }
+
+    Found->bHasAnimaInfused = true;
+    Found->AssembledResonanceMax = Flask.MaxResonance;
+    Found->CurrentStage = EConstructSynthesisStage::WorkbenchCalibration;
+    Found->StageProgressNormalized = 0.85f;
+
+    OnConstructAssemblyStageAdvanced.Broadcast(AssemblyGuid, Found->CurrentStage);
+    return true;
+}
+
+bool USpagyricSummoningSubsystem::CalibrateAndCompleteAssembly(
+    const FGuid& AssemblyGuid,
+    float DurationWorkedSeconds,
+    bool& bOutComplete,
+    FString& OutErrorMessage)
+{
+    bOutComplete = false;
+    FConstructAssemblyProgress* Found = ActiveAssemblies.Find(AssemblyGuid);
+    if (!Found)
+    {
+        OutErrorMessage = TEXT("Assembly session not found.");
+        return false;
+    }
+
+    if (Found->CurrentStage != EConstructSynthesisStage::WorkbenchCalibration)
+    {
+        OutErrorMessage = TEXT("Assembly is not in Workbench Calibration stage.");
+        return false;
+    }
+
+    const FConstructSynthesisRecipe Recipe = GetSynthesisRecipeForClass(Found->TargetClass);
+    if (DurationWorkedSeconds < Recipe.CalibrationDurationSeconds)
+    {
+        Found->StageProgressNormalized = 0.85f + (0.15f * (DurationWorkedSeconds / Recipe.CalibrationDurationSeconds));
+        OutErrorMessage = FString::Printf(TEXT("Calibration in progress (%.1f / %.1f s)."), DurationWorkedSeconds, Recipe.CalibrationDurationSeconds);
+        return false;
+    }
+
+    Found->CurrentStage = EConstructSynthesisStage::Complete;
+    Found->StageProgressNormalized = 1.0f;
+    bOutComplete = true;
+
+    OnConstructAssemblyStageAdvanced.Broadcast(AssemblyGuid, Found->CurrentStage);
+    return true;
+}
+
+bool USpagyricSummoningSubsystem::GetAssemblyProgress(const FGuid& AssemblyGuid, FConstructAssemblyProgress& OutProgress) const
+{
+    if (const FConstructAssemblyProgress* Found = ActiveAssemblies.Find(AssemblyGuid))
+    {
+        OutProgress = *Found;
+        return true;
+    }
+    return false;
 }

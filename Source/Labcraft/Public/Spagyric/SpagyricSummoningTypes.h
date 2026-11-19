@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Mert Gövse. All Rights Reserved.
+
 #pragma once
 
 #include "CoreMinimal.h"
@@ -43,6 +45,46 @@ enum class EConstructCommandOrder : uint8
     AssistChemicalReaction  UMETA(DisplayName = "Assist Chemical Reaction"),
     TransportApparatus      UMETA(DisplayName = "Transport Apparatus"),
     DissolveAndCondense     UMETA(DisplayName = "Dissolve & Condense")
+};
+
+/**
+ * Operational autonomy level of alchemical companion constructs.
+ * Governs whether the construct acts independently to assist laboratory safety and workflow,
+ * or strictly stands by and awaits player orders via the tactical command wheel.
+ */
+UENUM(BlueprintType)
+enum class EConstructAutonomyMode : uint8
+{
+    AutonomousAssist UMETA(DisplayName = "Autonomous Assist (Ambient & Safety Support)"),
+    CommandDirect    UMETA(DisplayName = "Command Direct (Strict Wheel Orders Only)")
+};
+
+/**
+ * Autonomous ambient assistance tasks performed when in AutonomousAssist mode.
+ */
+UENUM(BlueprintType)
+enum class EAmbientAssistTask : uint8
+{
+    IdleWatch          UMETA(DisplayName = "Idle / Watchful Standby"),
+    NeutralizeSpill    UMETA(DisplayName = "Neutralizing Hazardous Spill"),
+    ExtinguishExotherm UMETA(DisplayName = "Supplying Cryogenics / Exotherm Control"),
+    RegulateAtmosphere UMETA(DisplayName = "Scrubbing Toxic Vapors / Atmosphere"),
+    MaintainApparatus  UMETA(DisplayName = "Stabilizing Vibration / Refilling Reagents")
+};
+
+/**
+ * Multi-stage construct synthesis progression step.
+ * Bridges authentic laboratory chemistry/apparatus with alchemical animation.
+ */
+UENUM(BlueprintType)
+enum class EConstructSynthesisStage : uint8
+{
+    Unstarted                   UMETA(DisplayName = "0. Not Started"),
+    SubstrateChemicalSynthesis  UMETA(DisplayName = "1. Chemical Substrate Synthesis (Polymer/Crystal/MOF)"),
+    StructuralApparatusAssembly UMETA(DisplayName = "2. Apparatus & Frame Assembly (Glassware/Valves/Joints)"),
+    SpagyricAnimaInfusion       UMETA(DisplayName = "3. Spagyric Anima Infusion (Prime Matrix Infusion)"),
+    WorkbenchCalibration        UMETA(DisplayName = "4. Workbench Calibration & Spectrophotometric Alignment"),
+    Complete                    UMETA(DisplayName = "5. Complete & Ready for Summoning")
 };
 
 /**
@@ -108,6 +150,71 @@ struct FAnimaMatrixFlask
 };
 
 /**
+ * Reagent and apparatus component requirements for multi-stage construct creation.
+ */
+USTRUCT(BlueprintType)
+struct FConstructSynthesisRecipe
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    EAnimaConstructClass TargetClass = EAnimaConstructClass::VitreousGlasswareCarrier;
+
+    // Stage 1: Chemical synthetic substrates (e.g. Conductive PEDOT:PSS, Piezoelectric Quartz)
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    TArray<FName> RequiredChemicalSubstrates;
+
+    // Stage 2: Hardware laboratory apparatus components (e.g. Borosilicate 24/40 chassis, PTFE Solenoid Valve)
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    TArray<FName> RequiredApparatusComponents;
+
+    // Stage 3: Required Spagyric Prime stoichiometry
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    FSpagyricPrimeConcentration RequiredPrimes;
+
+    // Required laboratory workstation classification
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    FName RequiredWorkstationType = FName("Lab.AdvancedSynthesisBench");
+
+    // Synthesis calibration duration in seconds
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    float CalibrationDurationSeconds = 15.0f;
+};
+
+/**
+ * Live synthesis workbench assembly state.
+ */
+USTRUCT(BlueprintType)
+struct FConstructAssemblyProgress
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    FGuid AssemblyGuid;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    EAnimaConstructClass TargetClass = EAnimaConstructClass::VitreousGlasswareCarrier;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    EConstructSynthesisStage CurrentStage = EConstructSynthesisStage::Unstarted;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    float StageProgressNormalized = 0.0f; // [0.0, 1.0]
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    bool bHasSubstratesSupplied = false;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    bool bHasApparatusAssembled = false;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    bool bHasAnimaInfused = false;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Synthesis")
+    float AssembledResonanceMax = 1000.0f;
+};
+
+/**
  * Live runtime state of an active construct entity.
  */
 USTRUCT(BlueprintType)
@@ -135,4 +242,13 @@ struct FConstructRuntimeState
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric")
     bool bIsDissolving = false;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Autonomy")
+    EConstructAutonomyMode AutonomyMode = EConstructAutonomyMode::AutonomousAssist;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Autonomy")
+    EAmbientAssistTask CurrentAmbientTask = EAmbientAssistTask::IdleWatch;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spagyric|Autonomy")
+    bool bIsPerformingAmbientAction = false;
 };

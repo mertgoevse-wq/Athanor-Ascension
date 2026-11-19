@@ -11,12 +11,13 @@
 - Safety & Accidents Simulation Suite (Sprint 002, 4/4 stories + 84 Lab Catalog)
 - Skill Progression & GAS Mastery (Sprint 003, 4/4 stories)
 - Spagyric Summoning & Auxiliary Systems (Sprint 004, 4/4 stories Complete)
-- ChemBox Universal Sandbox Simulator (Complete)
+- ChemBox Universal Sandbox Simulator & 4-Tier AI Grounding Cascade (Sprint 006 Complete, 4/4 Stories)
 - 8-Axis Circular Psychometric Radar & Character Customization (Complete)
 - Open World Municipal Banking & Psychometric Merchant Guilds (Sprint 005 Complete)
-- Master Development Roadmap (Sprints 005 - 008 Planned, Sprint 005 Delivered)
-**Current Frontier:** Sprint 006 ChemBox Sandbox Mode & Multi-Tier AI Grounding (Roadmap Stories 006-1 to 006-4)
-**Current GDD:** design/gdd/spagyric-summoning-auxiliary-systems.md, design/gdd/specialized-laboratories-catalog.md, design/gdd/skill-progression.md, design/gdd/world-chemistry.md
+- Spagyric Constructs Presentation Layer (Sprint 007 Complete: Stories 007-1, 007-2, 007-3 Delivered)
+- Master Development Roadmap (Sprints 005 - 008 Planned, Sprints 005, 006, 007 Delivered)
+**Current Frontier:** Sprint 008 Master World & Transmutation Endgame
+**Current GDD:** design/gdd/spagyric-summoning-auxiliary-systems.md, design/gdd/specialized-laboratories-catalog.md, design/gdd/skill-progression.md, design/PRD.md
 
 ## Completed Systems & Architecture
 
@@ -640,6 +641,41 @@
   - Automated Tests: 16 new automated tests in `Source/Labcraft/Private/Tests/` (total 185 tests in project).
   - Code Review: All public APIs documented, no singletons, dependency injection for mock transports, 0 memory leaks.
 - Status: Sprint 006 Complete, all 4 stories delivered and ready for formal sign-off.
+
+## Session Extract — Sprint 007: Spagyric Constructs Presentation — Niagara VFX, Spectral Shading & MetaSound Audio (2026-11-19)
+- Milestone / Sprint: Sprint 007 (`production/sprints/sprint-007.md`)
+- Epic: Spagyric Constructs Presentation Layer (`production/epics/constructs-vfx-audio/EPIC.md`)
+- Status: Complete (3/3 Must-Have Stories Delivered & Verified)
+- Governing Architecture: ADR-0011 (`docs/architecture/adr-0011-niagara-vfx-spectral-shaders-and-metasound-audio.md`, Accepted)
+- QA Plan: `production/qa/qa-plan-sprint-007-2026-11-19.md` (Approved)
+- Delivered Implementations:
+  1. `story-001-five-primes-niagara-emitters.md` (Complete):
+     - `Source/Labcraft/Public/VFX/NiagaraConstructVFXTypes.h` & `Private/VFX/NiagaraConstructVFXComponent.cpp`
+     - `Source/Labcraft/Public/VFX/NiagaraConstructVFXComponent.h`
+     - Niagara GPU emitter profile suite for the 5 Primes: Vulkanischer Azurschwefel (2200K blue vortex, 12k max), Rotes Quecksilber (ferrofluidic droplets, 8k max), Astrales Vitriolsalz (hexagonal crystals, 6k max), Ätherischer Azoth (quantum aurora ribbons, 10k max), Terra Damnata (gravitational slag, 8k max).
+     - Global particle clamp limit enforced across multiple constructs ($\le 50,000$ particles globally).
+     - Distance-based LOD culling (full quality <= 25m, 50% reduction 25-50m, 15% billboard > 50m).
+     - Automation Tests: `FNiagaraVFXDescriptorValidationTest`, `FNiagaraParticleBudgetScalingTest`.
+  2. `story-002-construct-spectral-dissolution-shading.md` (Complete):
+     - `Source/Labcraft/Public/VFX/ConstructSpectralDissolutionTypes.h` & `Private/VFX/ConstructSpectralDissolutionComponent.cpp`
+     - `Source/Labcraft/Public/VFX/ConstructSpectralDissolutionComponent.h`
+     - Optical thin-film spectral interference parameters and wavelength phase shifting.
+     - 3D procedural temporal dither dissolution state machine with smoothstep progression ($3t^2 - 2t^3$).
+     - 1.5-second automated dissolution upon Anima Resonance ($R_A \le 0$) expiration with $5000\,\text{cd/m}^2$ emissive burn fringe.
+     - `FConstructMaterialPool` pre-allocated Dynamic Material Instance pooling avoiding runtime heap GC allocations.
+     - Automation Tests: `FConstructDissolutionTimelineTest`, `FConstructMaterialPoolAllocationTest`.
+  3. `story-003-metasound-procedural-audio-suite.md` (Complete):
+     - `Source/Labcraft/Public/Audio/LabAcousticsMetaSoundTypes.h` & `Private/Audio/LabAcousticsMetaSoundSubsystem.cpp`
+     - `Source/Labcraft/Public/Audio/LabAcousticsMetaSoundSubsystem.h`
+     - Procedural modal resonance frequency calculation ($f(V) = f_{\text{dry}}(1.0 - 0.6833x + 0.20x^2)$) calibrated to ASTM borosilicate flasks (1200 Hz dry -> 850 Hz half -> 620 Hz full).
+     - Kinetic bubbling rate synthesis driven by gas evolution rate ($\dot{n}_{\text{gas}}$) and reaction temperature ($T$).
+     - `FMetaSoundLabAcoustics` voice concurrency clamp strictly enforcing 32 active physical DSP voices with distance-based virtualization.
+     - Automation Tests: `FGlasswareResonanceFrequencyTest`, `FMetaSoundVoiceConcurrencyClampTest`.
+- Quality & Verification:
+  - Automation Tests: 6 new tests in `Source/Labcraft/Private/Tests/ConstructsVFXAndAudioTest.cpp` (total 191 automated tests in project).
+  - Code Review: All public APIs documented, no singletons, headless decoupled verification under `-nullrhi`, 0 memory leaks.
+- Author Copyright Normalized: 22 safety and laboratory C++ files normalized to Mert Gövse.
+- Database & Catalog Expanded: 84 specialized laboratory types across 14 disciplines, 1,200 glassware items, 500,000 compound target, 133 PiHKAL & TiHKAL enumerated pathways in `project.yaml`.
 
 
 
