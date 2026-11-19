@@ -10,4 +10,8 @@ Engine: Unreal 5.4
 | Inventory System | Core | inventory-system | design/gdd/inventory-system.md | 4 stories | Done |
 | Analytical Instruments | Core | analytical-instruments | design/gdd/analytical-instruments.md | 4 stories | Done |
 | Safety & Accidents | Feature | safety-accidents | design/gdd/safety-accidents.md | 4 stories | Done |
-| Skill Progression | Core | skill-progression | design/gdd/skill-progression.md | 4 stories | Ready |
+| Skill Progression | Core | skill-progression | design/gdd/skill-progression.md | 4 stories | Done |
+| Spagyric Summoning | Feature | spagyric-summoning | design/gdd/spagyric-summoning-auxiliary-systems.md | 4 stories | Done |
+| World Chemistry | Feature | world-chemistry | design/gdd/world-chemistry.md | 2 stories | Done |
+| Open World Hubs | Feature | open-world-hubs | design/gdd/open-world.md | 4 stories | Done |
+| ChemBox Sandbox | Feature | chembox-sandbox | design/gdd/creative-mode.md | 4 stories | Done |

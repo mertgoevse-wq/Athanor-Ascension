@@ -593,6 +593,38 @@ requirements:
     revised: ""
     status: active
 
+  - id: TR-creative-005
+    system: creative
+    gdd: design/gdd/creative-mode.md
+    requirement: "§3.2 Reagent & Equipment Access (Universal Reagent Dispenser, 50,000+ catalog search)"
+    created: "2026-11-19"
+    revised: ""
+    status: active
+
+  - id: TR-creative-006
+    system: creative
+    gdd: design/gdd/creative-mode.md
+    requirement: "§3.4 God Mode & Safety Controls (Hazard Clear Tool instant environmental remediation)"
+    created: "2026-11-19"
+    revised: ""
+    status: active
+
+  - id: TR-creative-007
+    system: creative
+    gdd: design/gdd/creative-mode.md
+    requirement: "§4.2 Parameter Extrapolation Scale & Arrhenius kinetics real-time graphing"
+    created: "2026-11-19"
+    revised: ""
+    status: active
+
+  - id: TR-creative-008
+    system: creative
+    gdd: design/gdd/creative-mode.md
+    requirement: "§3.5 Multi-Tier AI Grounding & Streaming Inferenz Node"
+    created: "2026-11-19"
+    revised: ""
+    status: active
+
   # character-customization (from character-customization.md)
   - id: TR-character-001
     system: character

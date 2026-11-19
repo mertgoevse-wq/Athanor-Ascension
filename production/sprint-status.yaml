@@ -9,27 +9,27 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 5
-goal: "Establish the open-world district architecture for the Academic City of Athanor: implement World Partition streaming across three nested metropolitan content hubs, integrate transient physical bank vault terminals and merchant stalls with persistent GameInstanceSubsystems, and deploy dynamic psychometric bounty boards."
+sprint: 6
+goal: "Deliver the ChemBox Sandbox Mode: an unconstrained universal chemical simulation laboratory with 50,000+ compound search, unbounded thermodynamics, God Mode hazard immunity, real-time Arrhenius kinetics graphing, and a 4-tier AI grounding cascade (Local DB → ChemLLM-7B → Google AI Pro → Heuristic Fallback) for novel synthesis prediction."
 start: "2026-11-19"
-end: "2026-12-10"
+end: "2026-12-03"
 generated: "2026-11-19"
 updated: "2026-11-19"
 
 stories:
-  - id: "005-1"
-    name: "World Partition Districts & Environmental Atmosphere"
-    file: "production/epics/open-world-hubs/story-001-world-partition-districts.md"
+  - id: "006-1"
+    name: "Interactive 3D Periodic Table & Compound Palette Widget"
+    file: "production/epics/chembox-sandbox/story-001-3d-periodic-table-palette.md"
     priority: must-have
     status: done
-    owner: "lead-programmer"
+    owner: "ui-programmer"
     estimate_days: 2.0
     blocker: ""
     completed: "2026-11-19"
 
-  - id: "005-2"
-    name: "Municipal Bank Vault Physical Terminals"
-    file: "production/epics/open-world-hubs/story-002-bank-vault-terminals.md"
+  - id: "006-2"
+    name: "Universal Reaction Chamber with Live Kinetics Graphing"
+    file: "production/epics/chembox-sandbox/story-002-universal-reaction-chamber.md"
     priority: must-have
     status: done
     owner: "gameplay-programmer"
@@ -37,22 +37,22 @@ stories:
     blocker: ""
     completed: "2026-11-19"
 
-  - id: "005-3"
-    name: "Interactive Merchant Stalls & Psychometric Dialogue"
-    file: "production/epics/open-world-hubs/story-003-merchant-stall-guilds.md"
+  - id: "006-3"
+    name: "Local ChemLLM-7B Inferenz Node Integration"
+    file: "production/epics/chembox-sandbox/story-003-local-chemllm-node.md"
     priority: must-have
     status: done
-    owner: "gameplay-programmer"
+    owner: "ai-programmer"
     estimate_days: 2.0
     blocker: ""
     completed: "2026-11-19"
 
-  - id: "005-4"
-    name: "Dynamic Quest Boards & Reagent Bounty System"
-    file: "production/epics/open-world-hubs/story-004-dynamic-bounty-boards.md"
+  - id: "006-4"
+    name: "Google AI Pro Cloud Grounding Bridge & Multi-Tier Failover"
+    file: "production/epics/chembox-sandbox/story-004-google-ai-pro-cloud-bridge.md"
     priority: must-have
     status: done
-    owner: "systems-designer"
+    owner: "ai-programmer"
     estimate_days: 2.0
     blocker: ""
     completed: "2026-11-19"
