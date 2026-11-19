@@ -21,11 +21,11 @@ stories:
     name: "Starter Lab Level & GameDefaultMap"
     file: "production/epics/starter-experience/story-001-starter-lab-level.md"
     priority: must-have
-    status: in-progress
+    status: done
     owner: "level-designer"
     estimate_days: 2.5
     blocker: ""
-    completed: ""
+    completed: "2026-11-19"
 
   - id: "010-2"
     name: "GameMode + Player Character + Controller"
@@ -51,38 +51,38 @@ stories:
     name: "Basic Lab Workbench Interaction (Blueprint)"
     file: "production/epics/starter-experience/story-004-workbench-interaction.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "ue-blueprint-specialist"
     estimate_days: 1.5
-    blocker: "Depends on 010-1 (Level) and 010-2 (Character)"
-    completed: ""
+    blocker: ""
+    completed: "2026-11-19"
 
   - id: "010-5"
     name: "Cross-System Integration & Playtest"
     file: "production/epics/starter-experience/story-005-integration-playtest.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "lead-programmer"
     estimate_days: 1.0
-    blocker: "Depends on 010-1, 010-2, 010-3, 010-4"
-    completed: ""
+    blocker: ""
+    completed: "2026-11-19"
 
   - id: "010-6"
     name: "Starter Lab Visual Polish"
     file: "production/epics/starter-experience/story-006-visual-polish.md"
     priority: should-have
-    status: backlog
+    status: ready-for-dev
     owner: "art-director"
     estimate_days: 1.0
-    blocker: "Depends on 010-1 (Level)"
+    blocker: ""
     completed: ""
 
   - id: "010-7"
     name: "Creative Mode Toggle in Pause Menu"
     file: "production/epics/starter-experience/story-007-creative-mode-toggle.md"
     priority: nice-to-have
-    status: backlog
+    status: ready-for-dev
     owner: "ui-programmer"
     estimate_days: 0.5
-    blocker: "Depends on 010-3 (Input/Controller)"
+    blocker: ""
     completed: ""

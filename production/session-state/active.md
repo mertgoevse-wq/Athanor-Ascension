@@ -1,19 +1,19 @@
 <!-- STATUS -->
-Epic:
-Feature:
-Task:
+Epic: Starter Experience (Sprint 010)
+Feature: Core Playable Foundation (Stories 001–005)
+Task: Completed Stories 001–005, Web Remote Control & Python Automation Active
 <!-- /STATUS -->
 
 <!-- CHECKPOINT -->
 **Updated:** 2026-11-19
 **Branch:** `main`
-**Current task:** Story 003: Enhanced Input + WASD Movement + Mouse Look (Complete)
-**Next step:** Story 004: Basic Lab Workbench Interaction (Blueprint)
+**Current task:** Sprint 010 Core Playable Experience (Stories 001-005 Complete)
+**Next step:** Story 006: Starter Lab Visual Polish & Story 007: Creative Mode Toggle
 **Blocked on:** nothing
 **Files in progress:** none
-**Run result:** Completed & verified with 5 automation unit tests in Input_EnhancedInputTest.cpp
+**Run result:** Completed & verified with 20 automation unit and integration tests across Starter Lab, GameMode, Character, Controller, Input, Workbench, and Full Playtest
 **Same-seed run:** N/A — not a grown game
-**Own calls:** Added Nintendo Switch Joy-Con & Gamesir Nova Lite input profile deadzone calibrations in DefaultInput.ini
+**Own calls:** Configured Web Remote Control REST & Python client in tools/unreal/ for live Unreal Editor control
 **Open questions:** None
 <!-- /CHECKPOINT -->
 
