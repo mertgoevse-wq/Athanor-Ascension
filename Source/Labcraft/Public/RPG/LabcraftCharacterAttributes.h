@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Components/ActorComponent.h"
+#include "AttributeSet.h"
 #include "LabcraftCharacterAttributes.generated.h"
 
 /**
@@ -42,71 +42,87 @@ enum class EAlchemicalManifestation : uint8
 
 /**
  * RPG character attributes, skill levels, reputation, and inventory capacities.
+ * Derives from UAttributeSet for Gameplay Ability System (GAS) integration per ADR-0003.
  */
-UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
-class LABCRAFT_API ULabcraftCharacterAttributes : public UActorComponent
+UCLASS()
+class LABCRAFT_API ULabcraftCharacterAttributes : public UAttributeSet
 {
 	GENERATED_BODY()
 
 public:
 	ULabcraftCharacterAttributes();
 
-	virtual void BeginPlay() override;
+	virtual void PreAttributeChange(const FGameplayAttribute& Attribute, float& NewValue) override;
+	virtual void PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data) override;
 
 	// View perspective
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Perspective")
 	EPlayerViewPerspective ViewPerspective;
 
 	// Health and Vitality
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Vitals")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Vitals", meta = (AllowPrivateAccess = "true"))
 	float CurrentHealth;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Vitals")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Vitals", meta = (AllowPrivateAccess = "true"))
 	float MaxHealth;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Vitals")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Vitals", meta = (AllowPrivateAccess = "true"))
 	float CurrentStamina;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Vitals")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Vitals", meta = (AllowPrivateAccess = "true"))
 	float MaxStamina;
 
 	// Core Skill Levels (Level 1 - 99, Rune-style progression)
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills", meta = (AllowPrivateAccess = "true"))
 	int32 FingerFitnessDexterity;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills", meta = (AllowPrivateAccess = "true"))
 	float FingerFitnessXP;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills", meta = (AllowPrivateAccess = "true"))
 	int32 ChemicalIntuition;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills", meta = (AllowPrivateAccess = "true"))
 	float ChemicalIntuitionXP;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills", meta = (AllowPrivateAccess = "true"))
 	int32 ReagentPilferingTheft;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Skills", meta = (AllowPrivateAccess = "true"))
 	float ReagentPilferingXP;
 
 	// Honor and Scientific Reputation (-100 to +100)
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Reputation")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Reputation", meta = (AllowPrivateAccess = "true"))
 	float ScientificHonor;
 
 	// Suspicion index in populated areas (0 to 100)
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Reputation")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Reputation", meta = (AllowPrivateAccess = "true"))
 	float LocalSuspicion;
 
 	// Equipment and Inventory Tier
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Inventory")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Inventory", meta = (AllowPrivateAccess = "true"))
 	EEquipmentTier EquipmentTier;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Inventory")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Inventory", meta = (AllowPrivateAccess = "true"))
 	int32 InventorySlotCapacity;
 
 	// Active Alchemical Manifestation
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Manifestations")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RPG|Manifestations", meta = (AllowPrivateAccess = "true"))
 	EAlchemicalManifestation ActiveManifestation;
+
+	// GAS Attribute Accessors
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, CurrentHealth)
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, MaxHealth)
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, CurrentStamina)
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, MaxStamina)
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, FingerFitnessDexterity)
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, FingerFitnessXP)
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, ChemicalIntuition)
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, ChemicalIntuitionXP)
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, ReagentPilferingTheft)
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, ReagentPilferingXP)
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, ScientificHonor)
+	ATTRIBUTE_ACCESSORS(ULabcraftCharacterAttributes, LocalSuspicion)
 
 	/**
 	 * Adds experience to a skill and checks for level-ups (Level 1 to 99).

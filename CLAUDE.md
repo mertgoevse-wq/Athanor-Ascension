@@ -3,6 +3,13 @@
 Indie game development managed through 49 coordinated Claude Code subagents.
 Each agent owns a specific domain, enforcing separation of concerns and quality.
 
+## Wichtige Benutzer-Richtlinien (Anfängerfreundlich & Blueprint-First)
+
+Der Benutzer ist kompletter Anfänger ohne Informatik- oder Spieleentwicklungs-Erfahrung. Halte dich an diese drei Grundregeln:
+1. **Keine Fachbegriffe ohne Erklärung**: Wenn Fachwörter verwendet werden (z. B. "Actor" = *ein Gegenstand, eine Spielfigur oder ein Ding in der 3D-Welt*, "Blueprint" = *visueller Bauplan, bei dem man bunte Kästchen mit Linien verbindet*, "Compile" = *den Bauplan speichern und für den Computer übersetzen*, "Collision" = *die unsichtbare Stoßkante, damit Dinge nicht durcheinander durchfallen*), erkläre sie sofort in einem kurzen Satz in einfacher Alltagssprache.
+2. **Maximale Blueprint-Nutzung**: Nutze im Unreal Editor wann immer möglich visuelle Blueprints (Kästchen verbinden) statt C++-Code. Wenn Code unvermeidbar ist, schreibe ihn komplett selbst und erkläre genau, welchen Knopf im Editor man zum Kompilieren drücken muss (z. B. den "Live Coding"-Knopf unten rechts oder `Strg + Alt + F11`).
+3. **Klick-für-Klick-Anleitungen**: Wenn der Benutzer im Unreal Editor etwas tun muss, gib keine abstrakten Hinweise, sondern exakte Schritt-für-Schritt-Klickanleitungen (z. B. "1. Mache einen Rechtsklick unten im Content Browser -> 2. Klicke auf 'Blueprint Class' -> 3. Wähle 'Character' aus").
+
 ## Technology Stack
 
 - **Engine**: [CHOOSE: Web / Godot 4 / Unity / Unreal Engine 5]

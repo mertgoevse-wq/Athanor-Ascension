@@ -1,3 +1,22 @@
+<!-- STATUS -->
+Epic:
+Feature:
+Task:
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-11-19
+**Branch:** `main`
+**Current task:** Story 003: Enhanced Input + WASD Movement + Mouse Look (Complete)
+**Next step:** Story 004: Basic Lab Workbench Interaction (Blueprint)
+**Blocked on:** nothing
+**Files in progress:** none
+**Run result:** Completed & verified with 5 automation unit tests in Input_EnhancedInputTest.cpp
+**Same-seed run:** N/A — not a grown game
+**Own calls:** Added Nintendo Switch Joy-Con & Gamesir Nova Lite input profile deadzone calibrations in DefaultInput.ini
+**Open questions:** None
+<!-- /CHECKPOINT -->
+
 # Active Session State
 
 **Project:** Athanor Ascension: Labcraft

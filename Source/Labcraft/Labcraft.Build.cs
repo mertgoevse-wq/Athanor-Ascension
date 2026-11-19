@@ -34,8 +34,8 @@ public class Labcraft : ModuleRules
 			"SlateCore"
 		});
 
-		// Enable C++17 features
-		CppStandard = CppStandardVersion.Cpp17;
+		// Enable C++20 features (ADR-0001)
+		CppStandard = CppStandardVersion.Cpp20;
 
 		// Enable modules
 		bUseUnity = true;

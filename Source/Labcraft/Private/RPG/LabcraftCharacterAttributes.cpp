@@ -1,6 +1,8 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "RPG/LabcraftCharacterAttributes.h"
+#include "GameplayEffectExtension.h"
+#include "GameplayEffect.h"
 
 ULabcraftCharacterAttributes::ULabcraftCharacterAttributes()
 	: ViewPerspective(EPlayerViewPerspective::FirstPersonImmersion)
@@ -22,9 +24,50 @@ ULabcraftCharacterAttributes::ULabcraftCharacterAttributes()
 {
 }
 
-void ULabcraftCharacterAttributes::BeginPlay()
+void ULabcraftCharacterAttributes::PreAttributeChange(const FGameplayAttribute& Attribute, float& NewValue)
 {
-	Super::BeginPlay();
+	Super::PreAttributeChange(Attribute, NewValue);
+
+	// Clamp health and stamina to their max values
+	if (Attribute == GetCurrentHealthAttribute())
+	{
+		NewValue = FMath::Clamp(NewValue, 0.0f, MaxHealth);
+	}
+	else if (Attribute == GetCurrentStaminaAttribute())
+	{
+		NewValue = FMath::Clamp(NewValue, 0.0f, MaxStamina);
+	}
+	else if (Attribute == GetMaxHealthAttribute())
+	{
+		// Ensure current health doesn't exceed new max
+		if (CurrentHealth > NewValue)
+		{
+			CurrentHealth = NewValue;
+		}
+	}
+	else if (Attribute == GetMaxStaminaAttribute())
+	{
+		if (CurrentStamina > NewValue)
+		{
+			CurrentStamina = NewValue;
+		}
+	}
+	else if (Attribute == GetScientificHonorAttribute())
+	{
+		NewValue = FMath::Clamp(NewValue, -100.0f, 100.0f);
+	}
+	else if (Attribute == GetLocalSuspicionAttribute())
+	{
+		NewValue = FMath::Clamp(NewValue, 0.0f, 100.0f);
+	}
+}
+
+void ULabcraftCharacterAttributes::PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data)
+{
+	Super::PostGameplayEffectExecute(Data);
+
+	// Handle attribute changes from gameplay effects if needed
+	const FGameplayAttribute ChangedAttribute = Data.EvaluatedData.Attribute;
 }
 
 float ULabcraftCharacterAttributes::CalculateXPForLevel(int32 TargetLevel)

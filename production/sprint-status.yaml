@@ -9,40 +9,80 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 9
-goal: "Deliver the Construct Multi-Stage Fabrication Workbench, Dual-Autonomy AI Hazard Remediation, and Standalone Production Packaging Pipeline with parallel execution across engineering disciplines."
-start: "2026-12-03"
-end: "2026-12-17"
+sprint: 10
+goal: "Create the first playable experience — starter lab level (GameDefaultMap), C++ GameMode/Character/Controller, Enhanced Input WASD+Mouse, Blueprint workbench interaction, and cross-system integration playtest."
+start: "2026-12-18"
+end: "2027-01-01"
 generated: "2026-11-19"
 updated: "2026-11-19"
 
 stories:
-  - id: "009-1"
-    name: "Multi-Stage Construct Workbench Assembly Suite"
-    file: "production/epics/construct-fabrication-autonomy/story-001-construct-workbench-assembly.md"
+  - id: "010-1"
+    name: "Starter Lab Level & GameDefaultMap"
+    file: "production/epics/starter-experience/story-001-starter-lab-level.md"
+    priority: must-have
+    status: in-progress
+    owner: "level-designer"
+    estimate_days: 2.5
+    blocker: ""
+    completed: ""
+
+  - id: "010-2"
+    name: "GameMode + Player Character + Controller"
+    file: "production/epics/starter-experience/story-002-gamemode-character-controller.md"
     priority: must-have
     status: done
     owner: "lead-programmer"
-    estimate_days: 3.0
+    estimate_days: 2.5
     blocker: ""
     completed: "2026-11-19"
 
-  - id: "009-2"
-    name: "Dual-Autonomy AI Hazard Perception & Environmental Remediation"
-    file: "production/epics/construct-fabrication-autonomy/story-002-dual-autonomy-hazard-ai.md"
+  - id: "010-3"
+    name: "Enhanced Input + WASD Movement + Mouse Look"
+    file: "production/epics/starter-experience/story-003-enhanced-input-movement.md"
     priority: must-have
     status: done
-    owner: "ai-programmer"
-    estimate_days: 3.0
+    owner: "gameplay-programmer"
+    estimate_days: 1.5
     blocker: ""
     completed: "2026-11-19"
 
-  - id: "009-3"
-    name: "Production Packaging & Standalone Automation Verification Pipeline"
-    file: "production/epics/construct-fabrication-autonomy/story-003-production-packaging-pipeline.md"
+  - id: "010-4"
+    name: "Basic Lab Workbench Interaction (Blueprint)"
+    file: "production/epics/starter-experience/story-004-workbench-interaction.md"
     priority: must-have
-    status: done
-    owner: "devops-engineer"
-    estimate_days: 2.0
-    blocker: ""
-    completed: "2026-11-19"
+    status: ready-for-dev
+    owner: "ue-blueprint-specialist"
+    estimate_days: 1.5
+    blocker: "Depends on 010-1 (Level) and 010-2 (Character)"
+    completed: ""
+
+  - id: "010-5"
+    name: "Cross-System Integration & Playtest"
+    file: "production/epics/starter-experience/story-005-integration-playtest.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "lead-programmer"
+    estimate_days: 1.0
+    blocker: "Depends on 010-1, 010-2, 010-3, 010-4"
+    completed: ""
+
+  - id: "010-6"
+    name: "Starter Lab Visual Polish"
+    file: "production/epics/starter-experience/story-006-visual-polish.md"
+    priority: should-have
+    status: backlog
+    owner: "art-director"
+    estimate_days: 1.0
+    blocker: "Depends on 010-1 (Level)"
+    completed: ""
+
+  - id: "010-7"
+    name: "Creative Mode Toggle in Pause Menu"
+    file: "production/epics/starter-experience/story-007-creative-mode-toggle.md"
+    priority: nice-to-have
+    status: backlog
+    owner: "ui-programmer"
+    estimate_days: 0.5
+    blocker: "Depends on 010-3 (Input/Controller)"
+    completed: ""
