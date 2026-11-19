@@ -1152,3 +1152,36 @@ requirements:
     created: "2026-11-19"
     revised: ""
     status: active
+
+  # transmutation (from transmutation-endgame)
+  - id: TR-transmute-001
+    system: transmutation
+    gdd: design/PRD.md
+    requirement: "§2.14 Magnum Opus Transmutation Reactor & Stoichiometric Chrysopoeia"
+    created: "2026-11-19"
+    revised: ""
+    status: active
+
+  - id: TR-transmute-002
+    system: transmutation
+    gdd: design/PRD.md
+    requirement: "§2.14 Alkahest Universal Solvent Kinetics & Dissolution Containment"
+    created: "2026-11-19"
+    revised: ""
+    status: active
+
+  - id: TR-transmute-003
+    system: transmutation
+    gdd: design/PRD.md
+    requirement: "§2.14 Celestial Astrolabe Orbital Mechanics & Planetary Influence Modifiers"
+    created: "2026-11-19"
+    revised: ""
+    status: active
+
+  - id: TR-transmute-004
+    system: transmutation
+    gdd: design/PRD.md
+    requirement: "§1.4 Principal Investigator Defense & Academic Accreditation Jury Challenge"
+    created: "2026-11-19"
+    revised: ""
+    status: active

@@ -9,40 +9,40 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 7
-goal: "Deliver the Presentation Layer for Spagyric Constructs and Laboratory Acoustics: Five Alchemical Primes Niagara GPU particle systems (< 50,000 particles, < 1.2 ms GPU), opalescent spectral construct shading with 1.5-second dithered dissolution upon Anima Resonance ($R_A$) expiration, and procedural MetaSound synthesis for glassware physical resonance and dynamic reaction bubbling."
+sprint: 8
+goal: "Deliver the Master World & Transmutation Endgame: Implement the Magnum Opus Transmutation Reactor (stoichiometric Chrysopoeia and Alkahest containment), the Celestial Astrolabe (continuous orbital mechanics and harmonic aspects), and the Principal Investigator Academic Accreditation Defense jury trial, verified by automated tests."
 start: "2026-11-19"
 end: "2026-12-03"
 generated: "2026-11-19"
 updated: "2026-11-19"
 
 stories:
-  - id: "007-1"
-    name: "Five Alchemical Primes Niagara GPU Particle Emitters"
-    file: "production/epics/constructs-vfx-audio/story-001-five-primes-niagara-emitters.md"
+  - id: "008-1"
+    name: "Magnum Opus Transmutation Reactor & Alkahest Containment"
+    file: "production/epics/transmutation-endgame/story-001-magnum-opus-reactor-chrysopoeia.md"
     priority: must-have
     status: done
-    owner: "technical-artist"
-    estimate_days: 2.5
-    blocker: ""
-    completed: "2026-11-19"
-
-  - id: "007-2"
-    name: "Opalescent Spectral Shading & Dithered Construct Dissolution Pipeline"
-    file: "production/epics/constructs-vfx-audio/story-002-construct-spectral-dissolution-shading.md"
-    priority: must-have
-    status: done
-    owner: "technical-artist"
-    estimate_days: 2.5
-    blocker: ""
-    completed: "2026-11-19"
-
-  - id: "007-3"
-    name: "Procedural MetaSound Laboratory Acoustics & Construct Synthesizer"
-    file: "production/epics/constructs-vfx-audio/story-003-metasound-procedural-audio-suite.md"
-    priority: must-have
-    status: done
-    owner: "audio-director"
+    owner: "lead-programmer"
     estimate_days: 3.0
+    blocker: ""
+    completed: "2026-11-19"
+
+  - id: "008-2"
+    name: "Celestial Astrolabe Orbital Mechanics & Planetary Influence Modifiers"
+    file: "production/epics/transmutation-endgame/story-002-celestial-astrolabe-harmonics.md"
+    priority: must-have
+    status: done
+    owner: "systems-designer"
+    estimate_days: 2.5
+    blocker: ""
+    completed: "2026-11-19"
+
+  - id: "008-3"
+    name: "Principal Investigator Academic Accreditation Jury Defense"
+    file: "production/epics/transmutation-endgame/story-003-principal-investigator-defense.md"
+    priority: must-have
+    status: done
+    owner: "game-designer"
+    estimate_days: 2.5
     blocker: ""
     completed: "2026-11-19"
