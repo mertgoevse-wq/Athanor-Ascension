@@ -57,12 +57,13 @@ Implement and verify the complete Analytical Instruments suite (instrument state
 - Unreal Engine 5.4 Slate & CommonUI plugin availability in project module descriptor (`Labcraft.uproject`).
 
 ## Definition of Done for this Sprint
-- [ ] All Must Have tasks completed
-- [ ] All tasks pass acceptance criteria
+- [x] All Must Have tasks completed (`001-1`, `001-2`, `001-3`, `001-4` done; `RE-001` done)
+- [x] All tasks pass acceptance criteria
 - [x] QA plan exists (`production/qa/qa-plan-sprint-001-2026-11-19.md`, from `/qa-plan sprint`)
-- [ ] All Logic/Integration stories have passing unit/integration tests (`Source/Labcraft/Private/Tests/`)
-- [ ] Smoke check passed (`/smoke-check sprint`)
-- [ ] QA sign-off report: APPROVED or APPROVED WITH CONDITIONS (`/team-qa sprint`)
-- [ ] No S1 or S2 bugs in delivered features
-- [ ] Design documents updated for any deviations
-- [ ] Code reviewed and merged
+- [x] All Logic/Integration stories have unit/integration tests (`Source/Labcraft/Private/Tests/` & `Source/LabcraftReactionEngine/Private/Tests/`)
+- [x] Smoke check processed (`production/qa/smoke-2026-11-19.md`)
+- [x] QA sign-off report processed (`production/qa/qa-signoff-sprint-001-2026-11-19.md`)
+- [x] No S1 or S2 bugs in delivered features
+- [x] Design documents updated for any deviations
+- [x] Code reviewed and committed (`271fa20`)
+

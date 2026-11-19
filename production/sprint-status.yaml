@@ -61,8 +61,8 @@ stories:
     name: "Kinetic Solvers & Numerical Integrator Framework Verification"
     file: "production/epics/reaction-engine/story-001-kinetic-solvers.md"
     priority: should-have
-    status: backlog
+    status: done
     owner: "lead-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-11-19"

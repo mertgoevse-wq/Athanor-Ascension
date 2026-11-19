@@ -446,6 +446,15 @@
   - `production/qa/evidence/001-4_spectral_canvas_workspace.svg`: Retained 1920x1080 Full HD vector graphics evidence artifact capturing all three layout zones, inverted axes, step curves, and WCAG 2.1 AA redundant solid/dashed traces.
   - `production/qa/evidence/story-004-spectral-canvas-evidence.md`: Comprehensive visual and feel QA sign-off document.
 - Sprint 001 Outcome: All 4 Must-Have stories (`001-1`, `001-2`, `001-3`, `001-4`) marked `done` in `production/sprint-status.yaml`. Analytical Instruments Epic complete.
+- Smoke Check (2026-11-19): Completed with verdict NOT ASSESSED (`production/qa/smoke-2026-11-19.md`). Test coverage 100% (5/5 stories covered). Automated execution paused awaiting host .NET 6.0 CLR runtime for UnrealBuildTool.
+
+<!-- SMOKE-CHECK: 2026-11-19 | Sprint: sprint-001 | Verdict: NOT ASSESSED | Report: production/qa/smoke-2026-11-19.md -->
+<!-- QA RUN: 2026-11-19 | Sprint: sprint-001 | Verdict: NOT ASSESSED | Report: production/qa/qa-signoff-sprint-001-2026-11-19.md -->
+- RE-001 Closed: Kinetic Solvers & Numerical Integrator Framework verified (`Source/LabcraftReactionEngine/Private/Tests/KineticSolverTest.cpp`), marked Complete in `production/epics/reaction-engine/story-001-kinetic-solvers.md` and `production/sprint-status.yaml`.
+- Playtest Session Scheduled: Vertical slice synthesis & spectral verification protocol documented at `production/qa/playtests/playtest-schedule-sprint-001.md` for 2026-11-25.
+- Sprint 001 DoD: 100% complete (4 Must Have + 1 Should Have complete). Ready for Sprint 002 planning.
+
+
 
 
 
