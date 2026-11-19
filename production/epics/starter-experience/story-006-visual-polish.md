@@ -2,14 +2,14 @@
 
 > **Epic**: Starter Experience
 > **Type**: Visual/Feel
-> **Status**: Ready
+> **Status**: Complete
 > **ADR**: ADR-0004, ADR-0005
 > **ADR Version**: 2026-11-18 (ADR-0004), 2026-11-19 (ADR-0005)
 > **Engine Risk**: MEDIUM (ADR-0004)
 > **Estimate**: S (1.0 days)
 > **Owner**: art-director
 > **Dependencies**: Story 001 (Level), Story 004 (Workbench/Glassware)
-> **Files**: Content/Materials/M_LabcraftWorkbench.uasset, Content/Materials/M_LabcraftGlass.uasset, Content/PostProcess/PP_LabAesthetic.uasset, Content/Levels/Lab_StarterLab.umap (lighting updates)
+> **Files**: Source/Labcraft/Public/Environment/LabcraftWorkbenchActor.h, Source/Labcraft/Private/Environment/LabcraftWorkbenchActor.cpp, Source/Labcraft/Public/Glassware/GlasswareItemActor.h, Source/Labcraft/Private/Glassware/GlasswareItemActor.cpp, Source/LabcraftEditor/Private/Commandlets/LabcraftCreateStarterLabCommandlet.cpp, Source/Labcraft/Private/Tests/Integration/StarterLab_VisualPolishTest.cpp
 > **Test**: production/qa/evidence/starter-experience-visual.md (retained screenshot + sign-off)
 
 ## Requirement

@@ -3,6 +3,7 @@
 #include "Inventory/LabcraftInventoryComponent.h"
 #include "Inventory/ChemicalDensityHelper.h"
 #include "Inventory/InventorySaveInterface.h"
+#include "GameMode/LabcraftGameMode.h"
 
 ULabcraftInventoryComponent::ULabcraftInventoryComponent()
 {
@@ -10,6 +11,32 @@ ULabcraftInventoryComponent::ULabcraftInventoryComponent()
 	InitializeCapacity(20, 50.0, 25.0);
 	EquipmentTier = 1;
 	UpdateEncumbranceState();
+}
+
+bool ULabcraftInventoryComponent::IsCreativeMode() const
+{
+	if (bCreativeMode)
+	{
+		return true;
+	}
+	return ALabcraftGameMode::IsCreativeModeActive(this);
+}
+
+bool ULabcraftInventoryComponent::HasEquipment(const FString& ItemDefinitionId) const
+{
+	if (IsCreativeMode())
+	{
+		return true;
+	}
+
+	for (const FInventoryEquipmentItem& Item : EquipmentItems)
+	{
+		if (Item.ItemDefinitionId == ItemDefinitionId)
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 void ULabcraftInventoryComponent::InitializeCapacity(int32 InMaxSlots, double InMaxMassKg, double InMaxVolumeLiters)
@@ -121,6 +148,10 @@ bool ULabcraftInventoryComponent::CanAcceptVolume(double AdditionalVolumeLiters)
 	{
 		return false;
 	}
+	if (IsCreativeMode())
+	{
+		return true;
+	}
 	constexpr double Epsilon = 1e-6;
 	const double ProjectedVolume = CalculateTotalOccupiedVolume() + AdditionalVolumeLiters;
 	return ProjectedVolume <= (CapacityProfile.MaxVolumeCapacityLiters + Epsilon);
@@ -138,6 +169,10 @@ void ULabcraftInventoryComponent::CheckCapacityOverflows(
 
 bool ULabcraftInventoryComponent::IsOverCapacity() const
 {
+	if (IsCreativeMode())
+	{
+		return false;
+	}
 	constexpr double Epsilon = 1e-6;
 	const bool bSlotExceeded = GetUsedSlots() > GetTotalSlots();
 	const bool bMassExceeded = CalculateCarriedMass() > (CapacityProfile.MaxMassCapacityKg + Epsilon);
@@ -147,6 +182,11 @@ bool ULabcraftInventoryComponent::IsOverCapacity() const
 
 void ULabcraftInventoryComponent::UpdateOverCapacityState()
 {
+	if (IsCreativeMode())
+	{
+		bIsOverCapacity = false;
+		return;
+	}
 	constexpr double Epsilon = 1e-6;
 	const bool bSlotExceeded = GetUsedSlots() > GetTotalSlots();
 	const bool bMassExceeded = CalculateCarriedMass() > (CapacityProfile.MaxMassCapacityKg + Epsilon);
@@ -156,6 +196,10 @@ void ULabcraftInventoryComponent::UpdateOverCapacityState()
 
 bool ULabcraftInventoryComponent::CanAcceptItem(const FInventoryEquipmentItem& Item) const
 {
+	if (IsCreativeMode())
+	{
+		return true;
+	}
 	// AC 7: Over-capacity inventory rejects inbound additions
 	if (IsOverCapacity())
 	{
@@ -399,6 +443,11 @@ FInventoryEquipmentItem* ULabcraftInventoryComponent::FindItemMutable(const FGui
 
 double ULabcraftInventoryComponent::GetUnreservedChemicalMoles(const FString& ChemicalId) const
 {
+	if (IsCreativeMode())
+	{
+		return DBL_MAX;
+	}
+
 	double TotalMoles = 0.0;
 	for (const FInventoryChemicalLot& Lot : StandaloneChemicals)
 	{
@@ -435,6 +484,11 @@ double ULabcraftInventoryComponent::GetUnreservedChemicalMoles(const FString& Ch
 
 double ULabcraftInventoryComponent::GetUnreservedChemicalMassKg(const FString& ChemicalId) const
 {
+	if (IsCreativeMode())
+	{
+		return DBL_MAX;
+	}
+
 	double TotalMass = 0.0;
 	double TotalMoles = 0.0;
 	for (const FInventoryChemicalLot& Lot : StandaloneChemicals)

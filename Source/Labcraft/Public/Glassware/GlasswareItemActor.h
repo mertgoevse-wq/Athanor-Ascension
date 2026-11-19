@@ -5,12 +5,14 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Physics/GlasswarePhysicsComponent.h"
+#include "Rendering/GlassMaterialParameters.h"
 #include "GlasswareItemActor.generated.h"
 
 class UStaticMeshComponent;
 class UNiagaraComponent;
 class UAudioComponent;
 class UTorricelliOutflowComponent;
+class UMaterialInstanceDynamic;
 
 /**
  * Standard ground-glass taper joint sizes used in laboratory glassware.
@@ -264,10 +266,29 @@ public:
 	TObjectPtr<UStaticMeshComponent> GlasswareMesh;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Glassware|Components")
+	TObjectPtr<UStaticMeshComponent> LiquidMesh;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Glassware|Components")
 	TObjectPtr<UGlasswarePhysicsComponent> PhysicsComponent;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Glassware|Components")
 	TObjectPtr<UTorricelliOutflowComponent> OutflowComponent;
+
+	/** Calibrated borosilicate 3.3 optical parameters (ADR-0004) */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Glassware|Optics")
+	FGlassMaterialParameters GlassOpticsParameters;
+
+	/** Dynamic material instance for glassware outer vessel */
+	UPROPERTY(Transient, BlueprintReadOnly, Category = "Glassware|Optics")
+	TObjectPtr<UMaterialInstanceDynamic> GlassMaterialInstance;
+
+	/** Dynamic material instance for inner liquid mesh */
+	UPROPERTY(Transient, BlueprintReadOnly, Category = "Glassware|Optics")
+	TObjectPtr<UMaterialInstanceDynamic> LiquidMaterialInstance;
+
+	/** Applies optical constants to glassware dynamic material instances */
+	UFUNCTION(BlueprintCallable, Category = "Glassware|Optics")
+	void ApplyGlassOptics();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Glassware|Properties")
 	EGlasswareType GlasswareType;

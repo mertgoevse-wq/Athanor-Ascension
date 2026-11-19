@@ -9,11 +9,12 @@
 
 class UInputMappingContext;
 class UInputAction;
+class ULabcraftPauseMenuWidget;
 
 /**
  * ALabcraftPlayerController - Player controller for Labcraft
  * Uses Enhanced Input system for WASD movement, mouse look, gamepad support,
- * and runtime accessibility input remapping (TR-webcam-003, ADR-0005).
+ * pause menu management, and runtime accessibility input remapping (TR-webcam-003, ADR-0005).
  */
 UCLASS()
 class LABCRAFT_API ALabcraftPlayerController : public APlayerController
@@ -34,6 +35,42 @@ public:
     /** Get all keys currently mapped to a given action */
     UFUNCTION(BlueprintPure, Category = "Input|Remapping")
     TArray<FKey> GetMappedKeysForAction(const UInputAction* Action) const;
+
+    /** Toggle the in-game pause menu (Story 007) */
+    UFUNCTION(BlueprintCallable, Category = "UI|PauseMenu")
+    void TogglePauseMenu();
+
+    /** Open the pause menu */
+    UFUNCTION(BlueprintCallable, Category = "UI|PauseMenu")
+    void OpenPauseMenu();
+
+    /** Close the pause menu */
+    UFUNCTION(BlueprintCallable, Category = "UI|PauseMenu")
+    void ClosePauseMenu();
+
+    /** Check if the pause menu is currently open */
+    UFUNCTION(BlueprintPure, Category = "UI|PauseMenu")
+    bool IsPauseMenuOpen() const;
+
+    /** Get the pause input action */
+    UFUNCTION(BlueprintPure, Category = "Input")
+    UInputAction* GetPauseAction() const { return PauseAction; }
+
+    /** Set the pause input action */
+    UFUNCTION(BlueprintCallable, Category = "Input")
+    void SetPauseAction(UInputAction* Action) { PauseAction = Action; }
+
+    /** Get the pause menu widget class */
+    UFUNCTION(BlueprintPure, Category = "UI|PauseMenu")
+    TSubclassOf<ULabcraftPauseMenuWidget> GetPauseMenuWidgetClass() const { return PauseMenuWidgetClass; }
+
+    /** Set the pause menu widget class */
+    UFUNCTION(BlueprintCallable, Category = "UI|PauseMenu")
+    void SetPauseMenuWidgetClass(TSubclassOf<ULabcraftPauseMenuWidget> InClass) { PauseMenuWidgetClass = InClass; }
+
+    /** Get the active pause menu widget instance */
+    UFUNCTION(BlueprintPure, Category = "UI|PauseMenu")
+    ULabcraftPauseMenuWidget* GetPauseMenuWidgetInstance() const { return PauseMenuWidgetInstance; }
 
     /** Get the primary Input Mapping Context */
     UFUNCTION(BlueprintPure, Category = "Input")
@@ -122,6 +159,18 @@ protected:
     /** Look 2D input action (Mouse / Right Stick - 2D Vector) */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input", meta = (AllowPrivateAccess = "true"))
     TObjectPtr<UInputAction> LookAction = nullptr;
+
+    /** Pause Menu toggle input action (Escape / Joy-Con Plus/Minus / Gamepad Start) */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UInputAction> PauseAction = nullptr;
+
+    /** Widget Blueprint class to instantiate for the pause menu */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI|PauseMenu", meta = (AllowPrivateAccess = "true"))
+    TSubclassOf<ULabcraftPauseMenuWidget> PauseMenuWidgetClass = nullptr;
+
+    /** Active instance of the pause menu widget */
+    UPROPERTY(Transient, BlueprintReadOnly, Category = "UI|PauseMenu", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<ULabcraftPauseMenuWidget> PauseMenuWidgetInstance = nullptr;
 
 private:
     /** Called to move using 2D vector (WASD / Gamepad Left Stick) */

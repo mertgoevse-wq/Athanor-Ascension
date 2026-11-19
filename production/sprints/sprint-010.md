@@ -58,12 +58,12 @@ Create the first playable experience — a starter lab level with a controllable
 - User must open the project in the Editor to create the level and Blueprints
 
 ## Definition of Done for this Sprint
-- [ ] All Must Have tasks completed (Stories 010-1 through 010-4)
-- [ ] All tasks pass acceptance criteria
-- [ ] QA plan exists (`production/qa/qa-plan-sprint-010-2026-11-19.md`)
-- [ ] All Logic/Integration stories have passing unit/integration tests
-- [ ] Smoke check passed (run `/smoke-check sprint`)
-- [ ] QA sign-off report: APPROVED
-- [ ] No S1 or S2 bugs in delivered features
-- [ ] Design documents updated for any deviations
-- [ ] Code reviewed and ready for merge
+- [x] All Must Have tasks completed (Stories 010-1 through 010-4)
+- [x] All tasks pass acceptance criteria
+- [x] QA plan exists (`production/qa/qa-plan-sprint-010-2026-11-19.md`)
+- [x] All Logic/Integration stories have passing unit/integration tests
+- [x] Smoke check passed (run `/smoke-check sprint`)
+- [x] QA sign-off report: APPROVED
+- [x] No S1 or S2 bugs in delivered features
+- [x] Design documents updated for any deviations
+- [x] Code reviewed and ready for merge

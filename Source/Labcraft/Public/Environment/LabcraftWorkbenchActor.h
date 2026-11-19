@@ -49,6 +49,22 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Workbench|Placement", meta = (ClampMin = "0.0", ClampMax = "100.0"))
     float GlasswarePlacementHeightOffset;
 
+    /** Chemical-resistant lab bench surface metallic factor (0.85 = passivated stainless/resin) */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Workbench|Material", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+    float SurfaceMetallic;
+
+    /** Chemical-resistant lab bench surface roughness (0.25 = satin finish) */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Workbench|Material", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+    float SurfaceRoughness;
+
+    /** Chemical-resistant lab bench albedo base color (dark charcoal chemical-resistant epoxy) */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Workbench|Material")
+    FLinearColor SurfaceAlbedo;
+
+    /** Applies PBR material parameters to the TableMesh dynamic material instance */
+    UFUNCTION(BlueprintCallable, Category = "Workbench|Material")
+    void ApplyWorkbenchMaterialParameters();
+
     /** Event fired when glassware is spawned/placed on the workbench */
     UPROPERTY(BlueprintAssignable, Category = "Workbench|Events")
     FOnGlasswarePlacedOnWorkbench OnGlasswarePlaced;

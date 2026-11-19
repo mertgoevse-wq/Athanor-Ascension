@@ -21,6 +21,7 @@
 #include "UObject/Package.h"
 #include "UObject/UObjectIterator.h"
 #include "GameFramework/WorldSettings.h"
+#include "Environment/LabcraftWorkbenchActor.h"
 #include "Glassware/GlasswareItemActor.h"
 #include "Glassware/GlasswarePhysicsComponent.h"
 #include "PhysicsEngine/BodySetup.h"
@@ -137,19 +138,24 @@ int32 ULabcraftCreateStarterLabCommandlet::Main(const FString& Params)
 
 	// 4. Create workbench surface (table in center)
 	UStaticMesh* TableMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+	ALabcraftWorkbenchActor* Workbench = nullptr;
 	if (TableMesh)
 	{
-		AStaticMeshActor* Workbench = NewLevel->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FVector(0.0f, 0.0f, 90.0f), FRotator::ZeroRotator);
+		Workbench = NewLevel->SpawnActor<ALabcraftWorkbenchActor>(ALabcraftWorkbenchActor::StaticClass(), FVector(0.0f, 0.0f, 90.0f), FRotator::ZeroRotator);
 		if (Workbench)
 		{
-			Workbench->GetStaticMeshComponent()->SetStaticMesh(TableMesh);
-			Workbench->GetStaticMeshComponent()->SetWorldScale3D(FVector(4.0f, 2.0f, 0.1f)); // 4x2m table, 10cm thick
+			Workbench->TableMesh->SetStaticMesh(TableMesh);
+			Workbench->TableMesh->SetWorldScale3D(FVector(4.0f, 2.0f, 0.1f)); // 4x2m table, 10cm thick
 			Workbench->SetActorLabel(TEXT("LabWorkbench"));
-			Workbench->GetStaticMeshComponent()->SetMobility(EComponentMobility::Static);
-			Workbench->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
-			Workbench->GetStaticMeshComponent()->SetCollisionObjectType(ECC_WorldStatic);
-			Workbench->GetStaticMeshComponent()->SetCollisionResponseToAllChannels(ECR_Block);
-			UE_LOG(LogLabcraftStarterLab, Display, TEXT("Created workbench"));
+			Workbench->TableMesh->SetMobility(EComponentMobility::Static);
+			Workbench->TableMesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+			Workbench->TableMesh->SetCollisionObjectType(ECC_WorldStatic);
+			Workbench->TableMesh->SetCollisionResponseToAllChannels(ECR_Block);
+			Workbench->SurfaceMetallic = 0.85f;
+			Workbench->SurfaceRoughness = 0.25f;
+			Workbench->SurfaceAlbedo = FLinearColor(0.18f, 0.20f, 0.22f, 1.0f);
+			Workbench->ApplyWorkbenchMaterialParameters();
+			UE_LOG(LogLabcraftStarterLab, Display, TEXT("Created ALabcraftWorkbenchActor with chemical-resistant PBR surface"));
 		}
 	}
 
@@ -190,7 +196,7 @@ int32 ULabcraftCreateStarterLabCommandlet::Main(const FString& Params)
 		UE_LOG(LogLabcraftStarterLab, Display, TEXT("Created sky light"));
 	}
 
-	// 6. Post-process volume for lab aesthetic
+	// 6. Post-process volume for lab aesthetic (ADR-0004, Story 006)
 	APostProcessVolume* PostProcess = NewLevel->SpawnActor<APostProcessVolume>(APostProcessVolume::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator);
 	if (PostProcess)
 	{
@@ -201,13 +207,20 @@ int32 ULabcraftCreateStarterLabCommandlet::Main(const FString& Params)
 		PostProcess->Settings.AutoExposureMinBrightness = 0.03f;
 		PostProcess->Settings.bOverride_AutoExposureMaxBrightness = true;
 		PostProcess->Settings.AutoExposureMaxBrightness = 10.0f;
+		PostProcess->Settings.bOverride_WhiteTemp = true;
+		PostProcess->Settings.WhiteTemp = 6200.0f; // Cool clean lab illumination
+		PostProcess->Settings.bOverride_ColorSaturation = true;
+		PostProcess->Settings.ColorSaturation = FVector4(1.05f, 1.05f, 1.05f, 1.0f);
+		PostProcess->Settings.bOverride_ColorContrast = true;
+		PostProcess->Settings.ColorContrast = FVector4(1.02f, 1.02f, 1.02f, 1.0f);
+		PostProcess->Settings.bOverride_VignetteIntensity = true;
+		PostProcess->Settings.VignetteIntensity = 0.15f;
 		PostProcess->Settings.bUnbound = true;
 		PostProcess->Settings.Priority = 10.0f;
-		UE_LOG(LogLabcraftStarterLab, Display, TEXT("Created post-process volume"));
+		UE_LOG(LogLabcraftStarterLab, Display, TEXT("Created post-process volume with 6200K lab white balance and 0.15 bloom"));
 	}
 
-	// 7. Place glassware actor on workbench (Center-of-Mass terrain placement - TR-glassware-003)
-	// We need to create a GlasswareItemActor. Since it requires a mesh, we'll use a basic shape.
+	// 7. Place glassware actor on workbench (Center-of-Mass terrain placement - TR-glassware-003, ADR-0004)
 	UStaticMesh* BeakerMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
 	if (BeakerMesh)
 	{
@@ -219,9 +232,19 @@ int32 ULabcraftCreateStarterLabCommandlet::Main(const FString& Params)
 			Glassware->GlasswareMesh->SetMobility(EComponentMobility::Movable);
 			Glassware->GlasswareMesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 			Glassware->GlasswareMesh->SetCollisionObjectType(ECC_PhysicsBody);
-			Glassware->GlasswareMesh()->SetSimulatePhysics(true);
-			Glassware->GlasswareMesh()->SetEnableGravity(true);
-			Glassware->GlasswareMesh()->SetMassOverrideInKg(NAME_None, 0.5f, true);
+			Glassware->GlasswareMesh->SetSimulatePhysics(true);
+			Glassware->GlasswareMesh->SetEnableGravity(true);
+			Glassware->GlasswareMesh->SetMassOverrideInKg(NAME_None, 0.5f, true);
+
+			// TranslucencySortPriority: liquid mesh = 10, glassware = 5 (ADR-0004)
+			Glassware->GlasswareMesh->SetTranslucentSortPriority(5);
+			if (Glassware->LiquidMesh)
+			{
+				Glassware->LiquidMesh->SetStaticMesh(BeakerMesh);
+				Glassware->LiquidMesh->SetWorldScale3D(FVector(0.14f, 0.14f, 0.20f));
+				Glassware->LiquidMesh->SetTranslucentSortPriority(10);
+			}
+			Glassware->ApplyGlassOptics();
 
 			Glassware->GlasswareType = EGlasswareType::Beaker;
 			Glassware->MainJointSize = EJointTaperSize::Joint_24_40;

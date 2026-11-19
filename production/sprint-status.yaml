@@ -71,18 +71,18 @@ stories:
     name: "Starter Lab Visual Polish"
     file: "production/epics/starter-experience/story-006-visual-polish.md"
     priority: should-have
-    status: ready-for-dev
+    status: done
     owner: "art-director"
     estimate_days: 1.0
     blocker: ""
-    completed: ""
+    completed: "2026-11-20"
 
   - id: "010-7"
     name: "Creative Mode Toggle in Pause Menu"
     file: "production/epics/starter-experience/story-007-creative-mode-toggle.md"
     priority: nice-to-have
-    status: ready-for-dev
+    status: done
     owner: "ui-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-11-20"

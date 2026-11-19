@@ -6,6 +6,8 @@
 #include "InputMappingContext.h"
 #include "InputAction.h"
 #include "Character/LabcraftCharacter.h"
+#include "UI/LabcraftPauseMenuWidget.h"
+#include "Blueprint/UserWidget.h"
 
 ALabcraftPlayerController::ALabcraftPlayerController()
 {
@@ -77,6 +79,12 @@ void ALabcraftPlayerController::SetupInputComponent()
     if (LookRightAction)
     {
         EnhancedInput->BindAction(LookRightAction, ETriggerEvent::Triggered, this, &ALabcraftPlayerController::LookRight);
+    }
+
+    // Bind Pause Menu Action (Escape / Joy-Con Plus/Minus / Gamepad Start - Story 007)
+    if (PauseAction)
+    {
+        EnhancedInput->BindAction(PauseAction, ETriggerEvent::Started, this, &ALabcraftPlayerController::TogglePauseMenu);
     }
 }
 
@@ -252,3 +260,46 @@ TArray<FKey> ALabcraftPlayerController::GetMappedKeysForAction(const UInputActio
 
     return Result;
 }
+
+void ALabcraftPlayerController::TogglePauseMenu()
+{
+    if (IsPauseMenuOpen())
+    {
+        ClosePauseMenu();
+    }
+    else
+    {
+        OpenPauseMenu();
+    }
+}
+
+void ALabcraftPlayerController::OpenPauseMenu()
+{
+    if (!PauseMenuWidgetInstance)
+    {
+        UClass* WidgetClassToUse = PauseMenuWidgetClass ? PauseMenuWidgetClass.Get() : ULabcraftPauseMenuWidget::StaticClass();
+        if (WidgetClassToUse)
+        {
+            PauseMenuWidgetInstance = CreateWidget<ULabcraftPauseMenuWidget>(this, WidgetClassToUse);
+        }
+    }
+
+    if (PauseMenuWidgetInstance)
+    {
+        PauseMenuWidgetInstance->OpenMenu();
+    }
+}
+
+void ALabcraftPlayerController::ClosePauseMenu()
+{
+    if (PauseMenuWidgetInstance)
+    {
+        PauseMenuWidgetInstance->CloseMenu();
+    }
+}
+
+bool ALabcraftPlayerController::IsPauseMenuOpen() const
+{
+    return PauseMenuWidgetInstance != nullptr && PauseMenuWidgetInstance->IsInViewport();
+}
+

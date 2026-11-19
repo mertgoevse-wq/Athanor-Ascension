@@ -5,6 +5,7 @@
 #include "Glassware/ApparatusAssemblyActor.h"
 #include "Environment/SurfaceSpillActor.h"
 #include "Components/StaticMeshComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Engine/World.h"
 #include "DrawDebugHelpers.h"
@@ -41,6 +42,12 @@ AGlasswareItemActor::AGlasswareItemActor()
 	RootComponent = GlasswareMesh;
 	GlasswareMesh->SetCollisionProfileName(TEXT("PhysicsActor"));
 	GlasswareMesh->SetSimulatePhysics(false);
+	GlasswareMesh->SetTranslucentSortPriority(5); // ADR-0004: Container glassware sort priority = 5
+
+	LiquidMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("LiquidMesh"));
+	LiquidMesh->SetupAttachment(GlasswareMesh);
+	LiquidMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	LiquidMesh->SetTranslucentSortPriority(10); // ADR-0004: Inner liquid sort priority = 10 (higher than outer vessel 5)
 
 	PhysicsComponent = CreateDefaultSubobject<UGlasswarePhysicsComponent>(TEXT("PhysicsComponent"));
 	OutflowComponent = CreateDefaultSubobject<UTorricelliOutflowComponent>(TEXT("OutflowComponent"));
@@ -49,6 +56,31 @@ AGlasswareItemActor::AGlasswareItemActor()
 void AGlasswareItemActor::BeginPlay()
 {
 	Super::BeginPlay();
+
+	ApplyGlassOptics();
+}
+
+void AGlasswareItemActor::ApplyGlassOptics()
+{
+	if (GlasswareMesh)
+	{
+		GlassMaterialInstance = GlasswareMesh->CreateAndSetMaterialInstanceDynamic(0);
+		if (GlassMaterialInstance)
+		{
+			GlassOpticsParameters.ApplyToMaterialInstance(GlassMaterialInstance);
+		}
+	}
+
+	if (LiquidMesh)
+	{
+		LiquidMaterialInstance = LiquidMesh->CreateAndSetMaterialInstanceDynamic(0);
+		if (LiquidMaterialInstance)
+		{
+			LiquidMaterialInstance->SetScalarParameterValue(TEXT("RefractiveIndex"), 1.333f);
+			LiquidMaterialInstance->SetScalarParameterValue(TEXT("ContactAngleDeg"), GlassOpticsParameters.ContactAngleDeg);
+			LiquidMaterialInstance->SetScalarParameterValue(TEXT("CapillaryLengthMm"), GlassOpticsParameters.CapillaryLengthMm);
+		}
+	}
 }
 
 void AGlasswareItemActor::Tick(float DeltaTime)

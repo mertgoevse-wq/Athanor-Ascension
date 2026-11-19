@@ -3,6 +3,7 @@
 #include "Environment/LabcraftWorkbenchActor.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/BoxComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 
@@ -33,6 +34,9 @@ ALabcraftWorkbenchActor::ALabcraftWorkbenchActor()
     DefaultGlasswareClass = AGlasswareItemActor::StaticClass();
     InteractionPromptText = FText::FromString(TEXT("Press E to Place Glassware"));
     GlasswarePlacementHeightOffset = 5.0f;
+    SurfaceMetallic = 0.85f;
+    SurfaceRoughness = 0.25f;
+    SurfaceAlbedo = FLinearColor(0.18f, 0.20f, 0.22f, 1.0f);
     bPlayerInInteractionZone = false;
 }
 
@@ -40,11 +44,28 @@ void ALabcraftWorkbenchActor::BeginPlay()
 {
     Super::BeginPlay();
 
+    // Apply chemical-resistant workbench surface material parameters
+    ApplyWorkbenchMaterialParameters();
+
     // Bind overlap events
     if (InteractionVolume)
     {
         InteractionVolume->OnComponentBeginOverlap.AddDynamic(this, &ALabcraftWorkbenchActor::OnInteractionOverlapBegin);
         InteractionVolume->OnComponentEndOverlap.AddDynamic(this, &ALabcraftWorkbenchActor::OnInteractionOverlapEnd);
+    }
+}
+
+void ALabcraftWorkbenchActor::ApplyWorkbenchMaterialParameters()
+{
+    if (TableMesh)
+    {
+        UMaterialInstanceDynamic* DynMat = TableMesh->CreateAndSetMaterialInstanceDynamic(0);
+        if (DynMat)
+        {
+            DynMat->SetScalarParameterValue(TEXT("Metallic"), SurfaceMetallic);
+            DynMat->SetScalarParameterValue(TEXT("Roughness"), SurfaceRoughness);
+            DynMat->SetVectorParameterValue(TEXT("BaseColor"), SurfaceAlbedo);
+        }
     }
 }
 

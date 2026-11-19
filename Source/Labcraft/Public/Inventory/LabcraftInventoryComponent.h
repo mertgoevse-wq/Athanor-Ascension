@@ -210,6 +210,20 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Inventory|Capacity")
 	void InitializeCapacity(int32 InMaxSlots, double InMaxMassKg = 50.0, double InMaxVolumeLiters = 25.0);
 
+	/** Creative / Sandbox Mode override (Story 007, ADR-0003, ADR-0006) */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Inventory|CreativeMode")
+	bool bCreativeMode = false;
+
+	UFUNCTION(BlueprintCallable, Category = "Inventory|CreativeMode")
+	void SetCreativeMode(bool bEnable) { bCreativeMode = bEnable; }
+
+	UFUNCTION(BlueprintPure, Category = "Inventory|CreativeMode")
+	bool IsCreativeMode() const;
+
+	/** Query whether inventory has access to an equipment item (always true in Creative Mode) */
+	UFUNCTION(BlueprintPure, Category = "Inventory|Equipment")
+	bool HasEquipment(const FString& ItemDefinitionId) const;
+
 	/** Sets full capacity profile */
 	UFUNCTION(BlueprintCallable, Category = "Inventory|Capacity")
 	void SetCapacityProfile(const FCapacityProfile& NewProfile);
