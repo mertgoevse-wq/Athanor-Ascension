@@ -10,13 +10,12 @@
 - Analytical Instruments Suite (Sprint 001, 4/4 stories)
 - Safety & Accidents Simulation Suite (Sprint 002, 4/4 stories + 84 Lab Catalog)
 - Skill Progression & GAS Mastery (Sprint 003, 4/4 stories)
-- Spagyric Summoning & Auxiliary Systems (Sprint 004 Planned, Core Implemented)
-- ChemBox Universal Sandbox Simulator (Core Implemented)
-- 8-Axis Circular Psychometric Radar & Character Customization (Core Implemented)
-- Full 84-Laboratory Apparatus & Workstations (Infrastructure Complete)
-- World Chemistry & Environmental Reactions (Complete)
-- Character RPG Mechanics & Physical Dexterity (Complete)
-**Current Frontier:** Sprint 004 Spagyric Summoning & ChemBox Sandbox Integration
+- Spagyric Summoning & Auxiliary Systems (Sprint 004, 4/4 stories Complete)
+- ChemBox Universal Sandbox Simulator (Complete)
+- 8-Axis Circular Psychometric Radar & Character Customization (Complete)
+- Open World Municipal Banking & Psychometric Merchant Guilds (Complete)
+- Master Development Roadmap (Sprints 005 - 008 Planned)
+**Current Frontier:** Sprint 005 Open World Hubs, Municipal Banks & Barter Guilds
 **Current GDD:** design/gdd/spagyric-summoning-auxiliary-systems.md, design/gdd/specialized-laboratories-catalog.md, design/gdd/skill-progression.md, design/gdd/world-chemistry.md
 
 ## Completed Systems & Architecture

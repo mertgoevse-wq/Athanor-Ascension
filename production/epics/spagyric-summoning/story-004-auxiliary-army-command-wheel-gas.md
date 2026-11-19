@@ -1,7 +1,7 @@
 # Story 004: Auxiliary Army Scaling & Tactical Command Wheel
 
 > **Epic**: Spagyric Summoning & Auxiliary Systems
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: 2.0 days

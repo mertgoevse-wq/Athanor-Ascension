@@ -1,7 +1,7 @@
 # Story 002: Eight Construct Archetypes & Spatial Summoning
 
 > **Epic**: Spagyric Summoning & Auxiliary Systems
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: 2.0 days

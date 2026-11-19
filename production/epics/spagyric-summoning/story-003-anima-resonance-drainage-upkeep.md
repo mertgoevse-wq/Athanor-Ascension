@@ -1,7 +1,7 @@
 # Story 003: Anima Resonance ($R_A$) Dissipation & Upkeep Physics
 
 > **Epic**: Spagyric Summoning & Auxiliary Systems
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: 2.0 days

@@ -55,7 +55,7 @@ Implement and verify the complete Spagyric Summoning & Auxiliary Systems suite (
 | Multi-Construct Upkeep Performance Overhead | Low | Low | Upkeep equation is pure analytical ODE, cached across 6 entities in < 0.02 ms. |
 
 ## Definition of Done for this Sprint
-- [ ] All Must Have tasks completed
-- [ ] All tasks pass acceptance criteria
-- [ ] Automated unit and integration tests passing in `Source/Labcraft/Private/Tests/`
-- [ ] Zero regression against Reaction Engine, Inventory, or Skill Progression
+- [x] All Must Have tasks completed
+- [x] All tasks pass acceptance criteria
+- [x] Automated unit and integration tests passing in `Source/Labcraft/Private/Tests/`
+- [x] Zero regression against Reaction Engine, Inventory, or Skill Progression
