@@ -83,10 +83,6 @@
     {
       "Name": "GeometryCollectionPlugin",
       "Enabled": true
-    },
-    {
-      "Name": "FieldSystemEngine",
-      "Enabled": true
     }
   ],
   "TargetPlatforms": [

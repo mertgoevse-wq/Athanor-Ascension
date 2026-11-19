@@ -9,17 +9,17 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 4
-goal: "Implement and verify the complete Spagyric Summoning & Auxiliary Systems suite (The Five Alchemical Primes, sealed Anima Matrix Flask synthesis, 8 specialized construct archetypes, continuous Anima Resonance ($R_A$) dissipation and titration recharge, and the 5-mode tactical command wheel with level-gated army scaling up to 6 entities)."
+sprint: 5
+goal: "Establish the open-world district architecture for the Academic City of Athanor: implement World Partition streaming across three nested metropolitan content hubs, integrate transient physical bank vault terminals and merchant stalls with persistent GameInstanceSubsystems, and deploy dynamic psychometric bounty boards."
 start: "2026-11-19"
 end: "2026-12-10"
 generated: "2026-11-19"
 updated: "2026-11-19"
 
 stories:
-  - id: "004-1"
-    name: "Five Primes & Anima Matrix Flask Synthesis"
-    file: "production/epics/spagyric-summoning/story-001-five-primes-matrix-synthesis.md"
+  - id: "005-1"
+    name: "World Partition Districts & Environmental Atmosphere"
+    file: "production/epics/open-world-hubs/story-001-world-partition-districts.md"
     priority: must-have
     status: done
     owner: "lead-programmer"
@@ -27,9 +27,9 @@ stories:
     blocker: ""
     completed: "2026-11-19"
 
-  - id: "004-2"
-    name: "Eight Construct Archetypes & Spatial Summoning"
-    file: "production/epics/spagyric-summoning/story-002-eight-construct-archetypes-spawning.md"
+  - id: "005-2"
+    name: "Municipal Bank Vault Physical Terminals"
+    file: "production/epics/open-world-hubs/story-002-bank-vault-terminals.md"
     priority: must-have
     status: done
     owner: "gameplay-programmer"
@@ -37,22 +37,22 @@ stories:
     blocker: ""
     completed: "2026-11-19"
 
-  - id: "004-3"
-    name: "Anima Resonance (R_A) Dissipation & Upkeep Physics"
-    file: "production/epics/spagyric-summoning/story-003-anima-resonance-drainage-upkeep.md"
+  - id: "005-3"
+    name: "Interactive Merchant Stalls & Psychometric Dialogue"
+    file: "production/epics/open-world-hubs/story-003-merchant-stall-guilds.md"
     priority: must-have
     status: done
-    owner: "systems-designer"
+    owner: "gameplay-programmer"
     estimate_days: 2.0
     blocker: ""
     completed: "2026-11-19"
 
-  - id: "004-4"
-    name: "Auxiliary Army Scaling & Tactical Command Wheel"
-    file: "production/epics/spagyric-summoning/story-004-auxiliary-army-command-wheel-gas.md"
+  - id: "005-4"
+    name: "Dynamic Quest Boards & Reagent Bounty System"
+    file: "production/epics/open-world-hubs/story-004-dynamic-bounty-boards.md"
     priority: must-have
     status: done
-    owner: "ue-gas-specialist"
+    owner: "systems-designer"
     estimate_days: 2.0
     blocker: ""
     completed: "2026-11-19"

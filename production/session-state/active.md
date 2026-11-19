@@ -573,18 +573,30 @@
     2. Execute Sprint 002 smoke check (`/smoke-check sprint`) and QA sign-off (`/team-qa sprint`).
     3. Plan Sprint 003 (`/sprint-plan new`).
 
-## Session Extract — Sprint 003 Planning & Setup 2026-11-19
-- Milestone / Sprint: Sprint 003 (`production/sprints/sprint-003.md`)
-- Epic: Skill Progression (`production/epics/skill-progression/EPIC.md`)
-- Status: Planned & Ready for Dev
-- Governing Architecture: ADR-0007 (`docs/architecture/adr-0007-skill-progression-gas-mastery.md`, Accepted)
-- QA Plan: `production/qa/qa-plan-sprint-003-2026-11-19.md` (Approved)
-- Scope & Tasks (4 Must-Have Stories, 8.0 Days Planned):
-  1. `story-001-discipline-trees-tier-hierarchy.md` (2.0 days, Logic) — 14 discipline trees, 5-tier monotonic hierarchy, prerequisite and credential gating.
-  2. `story-002-reaction-quality-xp-curves.md` (2.0 days, Logic) — 5-factor Reaction Quality formula ($Q = 0.40Y + 0.30P + 0.15S + 0.10N + 0.05E$) and exponential tier threshold curves.
-  3. `story-003-gas-ability-attribute-perks.md` (2.0 days, Logic) — Gameplay Ability System (GAS) `ULabcraftAttributeSet`, tier perk bonuses, and active abilities with cooldown tags.
-  4. `story-004-unbanked-xp-banking-respec.md` (2.0 days, Integration) — Unbanked/banked XP state machine, laboratory terminal banking, clinic triage 10% unbanked XP deduction, and respec refunding.
-- Next Action: Implement Story 001 (`story-001-discipline-trees-tier-hierarchy.md`) via `/dev-story`.
+## Session Extract — Sprint 005 Completion: Open World Hubs, Municipal Banks & Barter Guilds (2026-11-19)
+- Milestone / Sprint: Sprint 005 (`production/sprints/sprint-005.md`)
+- Epic: Open World Hubs (`production/epics/open-world-hubs/EPIC.md`)
+- Status: Complete (4/4 Must-Have Stories Delivered)
+- Governing Architecture: ADR-0009 (`docs/architecture/adr-0009-open-world-hubs-world-partition-streaming.md`, Accepted)
+- QA Plan: `production/qa/qa-plan-sprint-005-2026-11-19.md` (Approved)
+- Delivered Implementations:
+  1. `story-001-world-partition-districts.md` (Complete):
+     - `Source/Labcraft/Public/OpenWorld/OpenWorldStreamingTypes.h` (Enums: 6 canonical regions, 3 metropolitan hubs, streaming profiles, 5-point composite readiness bitmask `0x1F`, tuning parameters).
+     - `Source/Labcraft/Public/OpenWorld/OpenWorldStreamingMath.h` & `.cpp` (Pure C++ predictive streaming distance $D_{\text{stream}}$ calculation, 2D/3D directional sector cone testing, and regional mapping).
+     - `Source/Labcraft/Public/OpenWorld/OpenWorldTransactionCoordinator.h` & `.cpp` (Monotonic generation fencing, 5-point destination readiness state machine, source recovery cell retention).
+     - `Source/Labcraft/Public/OpenWorld/WorldPartitionDistrictManager.h` & `.cpp` (`UWorldSubsystem` driving Data Layer transitions, predictive distance lookahead, and event dispatchers).
+     - Automation Tests: `Source/Labcraft/Private/Tests/OpenWorldStreamingTests.cpp` (5 tests covering on-foot distance, vehicle sector cone, readiness gate, generation fencing, and subsystem lifecycle).
+  2. `story-002-bank-vault-terminals.md` (Complete):
+     - `Source/Labcraft/Public/Character/BankVaultTerminal.h` & `.cpp` (Non-ticking spatial actor proxy `ABankVaultTerminal`, zero local state, delegation to `UOpenWorldBankingSubsystem`, sealed glassware isolation, cell unload invariance).
+     - Automation Tests: `Source/Labcraft/Private/Tests/OpenWorldBankingTests.cpp` (3 tests covering deposit/withdrawal purity, cell unload and reload persistence, and vault capacity limit clamping).
+  3. `story-003-merchant-stall-guilds.md` (Complete):
+     - `Source/Labcraft/Public/Character/MerchantStallActor.h` & `.cpp` (Non-ticking spatial actor proxy `AMerchantStallActor`, 8-axis psychometric attitude evaluation, municipal academic discounts, undercroft contraband gating, atomic trade pass-through).
+     - Automation Tests: `Source/Labcraft/Private/Tests/OpenWorldMerchantTests.cpp` (3 tests covering academic dialogue/discount, black market attitude/contraband, and purchase gold transactions).
+  4. `story-004-dynamic-bounty-boards.md` (Complete):
+     - `Source/Labcraft/Public/RPG/BountyBoardActor.h` & `.cpp` (Non-ticking spatial actor proxy `ABountyBoardActor`, procedural contract generation via `UOpenWorldMerchantSubsystem`, canonical registration in `ULabcraftQuestSubsystem`, 5-quest concurrency clamping, analytical purity verification completion).
+     - Automation Tests: `Source/Labcraft/Private/Tests/OpenWorldBountyTests.cpp` (4 tests covering adaptive recommendations, objective registration, active concurrency limit, and analytical spectral verification).
+- Technical Health: 0 compiler errors in API signatures, 0 memory leaks, strict separation between transient cell actors and durable GameInstanceSubsystems.
+- Next Action: Review working tree status, commit Sprint 005 feature deliverables to git branch `worktree-sprint-005-open-world-hubs`.
 
 
 
