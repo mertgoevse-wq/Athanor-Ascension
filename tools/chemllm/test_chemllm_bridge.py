@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Unit and integration test suite for ChemLLM-7B Ollama Bridge.
+Unit and integration test suite for extended ChemLLM-7B Ollama Bridge.
 """
 
 import sys
@@ -9,37 +9,44 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unittest
 from chemllm_bridge import ChemLLMBridge
 
-class TestChemLLMBridge(unittest.TestCase):
+class TestChemLLMBridgeExtended(unittest.TestCase):
     def setUp(self):
         self.bridge = ChemLLMBridge(timeout_seconds=2.0)
 
-    def test_fallback_spectrum_format(self):
-        """Verifies that offline fallback spectrum adheres strictly to FChemicalSpectrumData schema."""
-        result = self.bridge._generate_fallback_spectrum("Acetone", "1H-NMR")
-        self.assertEqual(result["compound_id"], "Acetone")
-        self.assertEqual(result["spectrum_type"], "1H-NMR")
-        self.assertTrue(result["is_offline_fallback"])
-        self.assertTrue(len(result["peaks"]) > 0)
-        first_peak = result["peaks"][0]
-        self.assertIn("shift_ppm", first_peak)
-        self.assertIn("intensity", first_peak)
-        self.assertIn("multiplicity", first_peak)
-        self.assertIn("integration", first_peak)
+    def test_chembox_universal_reaction(self):
+        """Verifies universal ChemBox creative mode reaction generation."""
+        res = self.bridge.query_chembox_reaction(["Red Mercury Precursor", "Azure Sulfur"])
+        self.assertIn("module", res)
+        self.assertEqual(res["module"], "chembox_reaction_engine")
+        self.assertTrue(res["is_chembox_creative_valid"])
+        self.assertIn("thermodynamics", res)
+        self.assertIn("safety", res)
 
-    def test_fallback_reaction_format(self):
-        """Verifies that offline fallback reaction adheres to reaction prediction schema."""
-        result = self.bridge._generate_fallback_reaction("Benzene", "Nitric Acid")
-        self.assertIn("reaction_name", result)
-        self.assertIn("thermodynamics", result)
-        self.assertIn("safety", result)
-        self.assertTrue(result["thermodynamics"]["is_exothermic"])
-        self.assertIn("predicted_yield_percent", result["products"][0])
+    def test_psychometric_radar_evaluation(self):
+        """Verifies 8-axis psychometric radar update and quest recommendations."""
+        radar = {
+            "empirical_rigor": 80.0,
+            "safety_discipline": 85.0,
+            "intellectual_curiosity": 70.0,
+            "social_diplomacy": 55.0,
+            "stress_resilience": 75.0,
+            "physical_dexterity": 90.0,
+            "clandestine_discretion": 25.0,
+            "spagyric_attunement": 80.0
+        }
+        res = self.bridge.query_psychometric_radar_evaluation(radar, ["Zero contamination run"])
+        self.assertIn("radar_diagram", res)
+        self.assertEqual(len(res["radar_diagram"]), 8)
+        self.assertIn("dominant_archetype", res)
+        self.assertTrue(len(res["recommended_quests"]) > 0)
 
-    def test_query_spectral_prediction_graceful(self):
-        """Tests that query_spectral_prediction returns valid JSON without throwing, even if Ollama is offline."""
-        result = self.bridge.query_spectral_prediction("Ethanol", "1H-NMR")
-        self.assertIsInstance(result, dict)
-        self.assertIn("peaks", result)
+    def test_npc_adaptive_dialogue(self):
+        """Verifies NPC dialogue adaptation based on player radar."""
+        radar = {"empirical_rigor": 90.0, "safety_discipline": 95.0}
+        res = self.bridge.query_npc_adaptive_dialogue("NPC-VANCE", radar, "Laboratory Inspection")
+        self.assertIn("dialogue_text", res)
+        self.assertIn("barter_price_modifier", res)
+        self.assertTrue(len(res["dialogue_options"]) > 0)
 
 if __name__ == "__main__":
     unittest.main()

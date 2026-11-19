@@ -9,6 +9,8 @@ ULabcraftAttributeSet::ULabcraftAttributeSet()
 	, YieldRetentionBonus(0.0f)
 	, PipettingPrecisionModifier(1.0f)
 	, SafetyReactionWindowModifier(1.0f)
+	, AethericResonance(1000.0f)
+	, MaxAethericResonance(1000.0f)
 {
 }
 
@@ -36,6 +38,14 @@ void ULabcraftAttributeSet::PreAttributeChange(const FGameplayAttribute& Attribu
 	{
 		NewValue = FMath::Clamp(NewValue, 1.0f, 2.5f);
 	}
+	else if (Attribute == GetMaxAethericResonanceAttribute())
+	{
+		NewValue = FMath::Clamp(NewValue, 100.0f, 10000.0f);
+	}
+	else if (Attribute == GetAethericResonanceAttribute())
+	{
+		NewValue = FMath::Clamp(NewValue, 0.0f, GetMaxAethericResonance());
+	}
 }
 
 void ULabcraftAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data)
@@ -61,5 +71,17 @@ void ULabcraftAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCa
 	else if (Data.EvaluatedData.Attribute == GetSafetyReactionWindowModifierAttribute())
 	{
 		SetSafetyReactionWindowModifier(FMath::Clamp(GetSafetyReactionWindowModifier(), 1.0f, 2.5f));
+	}
+	else if (Data.EvaluatedData.Attribute == GetMaxAethericResonanceAttribute())
+	{
+		SetMaxAethericResonance(FMath::Clamp(GetMaxAethericResonance(), 100.0f, 10000.0f));
+		if (GetAethericResonance() > GetMaxAethericResonance())
+		{
+			SetAethericResonance(GetMaxAethericResonance());
+		}
+	}
+	else if (Data.EvaluatedData.Attribute == GetAethericResonanceAttribute())
+	{
+		SetAethericResonance(FMath::Clamp(GetAethericResonance(), 0.0f, GetMaxAethericResonance()));
 	}
 }

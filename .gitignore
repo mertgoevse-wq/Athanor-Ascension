@@ -139,7 +139,9 @@ node_modules/
 *.pem
 *.key
 credentials.json
+*credentials*.json
 secrets.json
+*secrets*.json
 
 # === Large Binary Assets (use Git LFS instead) ===
 # Uncomment and configure with Git LFS for your project:

@@ -52,4 +52,14 @@ public:
 	UPROPERTY(BlueprintReadOnly, Category = "Attributes|Safety")
 	FGameplayAttributeData SafetyReactionWindowModifier;
 	ATTRIBUTE_ACCESSORS(ULabcraftAttributeSet, SafetyReactionWindowModifier)
+
+	/** Current Aetheric Anima Resonance reserve powering spagyric constructs [0.0, MaxAethericResonance] */
+	UPROPERTY(BlueprintReadOnly, Category = "Attributes|Spagyric")
+	FGameplayAttributeData AethericResonance;
+	ATTRIBUTE_ACCESSORS(ULabcraftAttributeSet, AethericResonance)
+
+	/** Maximum Aetheric Anima Resonance pool capacity [100.0, 10000.0] */
+	UPROPERTY(BlueprintReadOnly, Category = "Attributes|Spagyric")
+	FGameplayAttributeData MaxAethericResonance;
+	ATTRIBUTE_ACCESSORS(ULabcraftAttributeSet, MaxAethericResonance)
 };
