@@ -126,7 +126,7 @@ struct LABCRAFT_API FOpenWorldTransactionState
     GENERATED_BODY()
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Streaming Transaction")
-    uint64 GenerationID = 0;
+    int32 GenerationID = 0;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Streaming Transaction")
     uint8 ReadinessMask = 0;

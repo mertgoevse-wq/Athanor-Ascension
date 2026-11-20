@@ -293,9 +293,9 @@ FVector2D SKineticsGraphSlate::DataToScreen(const FVector2D& DataPoint, const FG
 
     if (bLogarithmicYAxis && ConcentrationMin > 0)
     {
-        float LogMin = FMath::Log10(ConcentrationMin);
-        float LogMax = FMath::Log10(ConcentrationMax);
-        float LogVal = FMath::Log10(FMath::Max(DataPoint.Y, ConcentrationMin));
+        float LogMin = log10f(ConcentrationMin);
+        float LogMax = log10f(ConcentrationMax);
+        float LogVal = log10f(FMath::Max(DataPoint.Y, ConcentrationMin));
         NormalizedConc = (LogMax - LogMin) > 0 ? (LogVal - LogMin) / (LogMax - LogMin) : 0.5f;
     }
     else
@@ -331,8 +331,8 @@ FVector2D SKineticsGraphSlate::ScreenToData(const FVector2D& ScreenPoint, const 
 
     if (bLogarithmicYAxis && ConcentrationMin > 0)
     {
-        float LogMin = FMath::Log10(ConcentrationMin);
-        float LogMax = FMath::Log10(ConcentrationMax);
+        float LogMin = log10f(ConcentrationMin);
+        float LogMax = log10f(ConcentrationMax);
         float LogVal = LogMin + NormalizedConc * (LogMax - LogMin);
         Concentration = FMath::Pow(10.0f, LogVal);
     }
@@ -464,8 +464,8 @@ void SKineticsGraphSlate::DrawGrid(const FGeometry& Geometry, FSlateWindowElemen
 
         if (bLogarithmicYAxis && ConcentrationMin > 0)
         {
-            float LogMin = FMath::Log10(ConcentrationMin);
-            float LogMax = FMath::Log10(ConcentrationMax);
+            float LogMin = log10f(ConcentrationMin);
+            float LogMax = log10f(ConcentrationMax);
             float LogVal = LogMin + Alpha * (LogMax - LogMin);
             float Conc = FMath::Pow(10.0f, LogVal);
             float ConcRange = ConcentrationMax - ConcentrationMin;

@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "ChemBox/ChemBoxReactionChamberActor.generated.h"
+#include "ChemBoxReactionChamberActor.generated.h"
 
 class UReagentContainerComponent;
 class UReactionKineticsComponent;
@@ -15,9 +15,40 @@ class UChemBoxKineticsGraphWidget;
 struct FChemboxMoleculeData;
 struct FChemboxReactionPrediction;
 
+/**
+ * Internal simulation state for background thread execution.
+ * Complete type required for TUniquePtr destruction.
+ */
+struct FReactionSimulationState
+{
+    TArray<FChemboxReactionComponent> Reactants;
+    float TemperatureKelvin = 298.15f;
+    float PressureBar = 1.0f;
+    float VolumeLiters = 1.0f;
+    bool bGodModeEnabled = true;
+    bool bShouldStop = false;
+    TFunction<void(const FChemboxReactionPrediction&)> CompletionCallback;
+    TFunction<void(float, const TMap<FString, double>&)> ProgressCallback;
+};
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnReactionComplete, const FChemboxReactionPrediction&, Prediction);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnReactionProgress, float, ElapsedTime, const TArray<FChemboxReactionComponent>&, SpeciesConcentrations);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnVesselFracture, const FVector&, ImpactLocation);
+
+/**
+ * Species concentration history entry for Blueprint-compatible return.
+ */
+USTRUCT(BlueprintType)
+struct FChemboxSpeciesHistory
+{
+    GENERATED_BODY()
+
+    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|Chamber")
+    FString SpeciesName;
+
+    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|Chamber")
+    TArray<float> ConcentrationHistory;
+};
 
 /**
  * Universal Reaction Chamber for Creative Mode ChemBox Sandbox.
@@ -69,9 +100,9 @@ public:
     UFUNCTION(BlueprintCallable, Category = "ChemBox|Chamber")
     void SetPressure(float PressureBar);
 
-    /** Get current species concentration history for kinetics graph */
+    /** Get current species concentration history for kinetics graph (Blueprint-compatible) */
     UFUNCTION(BlueprintCallable, Category = "ChemBox|Chamber")
-    TMap<FString, TArray<float>> GetSpeciesConcentrationHistory() const;
+    TArray<FChemboxSpeciesHistory> GetSpeciesConcentrationHistory() const;
 
     /** Get time samples for kinetics graph */
     UFUNCTION(BlueprintCallable, Category = "ChemBox|Chamber")

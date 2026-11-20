@@ -1,7 +1,7 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "ChemBox/ChemBoxPaletteWidget.h"
-#include "Misc/PlatformTime.h"
+#include "HAL/PlatformTime.h"
 #include "HAL/CriticalSection.h"
 #include "HAL/PlatformProcess.h"
 #include "Widgets/Views/SListView.h"
@@ -418,10 +418,10 @@ TSharedRef<SWidget> UChemBoxPaletteWidget::RebuildWidget()
     ];
 }
 
-void UChemBoxPaletteWidget::Initialize(const TArray<FCompoundCatalogEntry>& InCatalog, AChemBoxReactionChamberActor* InReactionChamber)
+void UChemBoxPaletteWidget::InitializePalette(const TArray<FCompoundCatalogEntry>& InCatalog, AChemBoxReactionChamberActor* InReactionChamber)
 {
     FullCatalog = InCatalog;
-    ReactionChamber = InReactionChamber;
+    ReactionChamber = MakeWeakObjectPtr(InReactionChamber);
     SearchIndex->BuildIndex(FullCatalog);
     bIndexReady = true;
 
@@ -544,7 +544,7 @@ void UChemBoxPaletteWidget::BuildCompoundCatalog()
         Water.ContainedElements = {1, 8}; // H, O
         DefaultCatalog.Add(Water);
 
-        Initialize(DefaultCatalog, nullptr);
+        InitializePalette(DefaultCatalog, nullptr);
     }
 }
 

@@ -4,11 +4,43 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
-#include "ChemBox/ChemLLMInferenceSubsystem.generated.h"
+#include "Templates/SharedPointer.h"
+#include "ChemInferenceTransport.h"
+#include "ChemLLMInferenceSubsystem.generated.h"
 
 class FHttpRequest;
 class FHttpResponse;
-struct FChemInferencePayload;
+
+// Payload struct must be defined BEFORE delegates that use it
+USTRUCT(BlueprintType)
+struct FChemInferencePayload
+{
+    GENERATED_BODY()
+
+    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
+    TArray<FString> PredictedProductSMILES;
+
+    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
+    TMap<FString, FString> Conditions; // Temperature, Pressure, Catalyst, Solvent, etc.
+
+    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
+    float EnthalpyDeltaKJPerMol = 0.0f;
+
+    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
+    float RateConstantK = 0.0f;
+
+    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
+    float ConfidenceScore = 0.0f;
+
+    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
+    FString SourceTier = TEXT("Tier2_ChemLLM");
+
+    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
+    bool bValid = false;
+
+    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
+    FString ErrorMessage;
+};
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChemLLMInferenceComplete, const FChemInferencePayload&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChemLLMInferenceError, const FString&, ErrorMessage);
@@ -47,7 +79,7 @@ public:
 
     /** Set mock transport for headless testing (injects deterministic responses) */
     UFUNCTION(BlueprintCallable, Category = "ChemBox|AI|ChemLLM")
-    void SetMockTransport(TSharedPtr<class IChemInferenceTransport> MockTransport);
+    void SetMockTransport(TScriptInterface<IChemInferenceTransport> MockTransport);
 
     // Configuration
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ChemBox|AI|ChemLLM|Config", meta = (DisplayName = "Ollama Base URL"))
@@ -89,18 +121,7 @@ public:
     int32 TokensReceived = 0;
 
 protected:
-    // Internal HTTP transport interface for mockability
-    class IChemInferenceTransport
-    {
-    public:
-        virtual ~IChemInferenceTransport() = default;
-        virtual void SendRequest(const FString& URL, const FString& Verb, const FString& Content, TFunction<void(int32, const FString&, bool)> OnComplete) = 0;
-        virtual void SendStreamingRequest(const FString& URL, const FString& Verb, const FString& Content,
-            TFunction<void(const FString&)> OnChunk, TFunction<void(int32, const FString&, bool)> OnComplete) = 0;
-        virtual void Cancel() = 0;
-    };
-
-    // Real HTTP transport implementation
+    // Real HTTP transport implementation (implements shared IChemInferenceTransport interface)
     class FHttpTransport : public IChemInferenceTransport
     {
     public:
@@ -121,35 +142,4 @@ protected:
     bool ParseNDJSONResponse(const FString& FullResponse, FChemInferencePayload& OutPayload) const;
     FString BuildRequestBody(const TArray<FString>& ReactantSMILES, float TemperatureKelvin, float PressureBar, const FString& SolventSMILES) const;
     void TriggerFailover(const FString& Reason);
-};
-
-// Forward declaration for payload struct
-USTRUCT(BlueprintType)
-struct FChemInferencePayload
-{
-    GENERATED_BODY()
-
-    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
-    TArray<FString> PredictedProductSMILES;
-
-    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
-    TMap<FString, FString> Conditions; // Temperature, Pressure, Catalyst, Solvent, etc.
-
-    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
-    float EnthalpyDeltaKJPerMol = 0.0f;
-
-    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
-    float RateConstantK = 0.0f;
-
-    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
-    float ConfidenceScore = 0.0f;
-
-    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
-    FString SourceTier = TEXT("Tier2_ChemLLM");
-
-    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
-    bool bValid = false;
-
-    UPROPERTY(BlueprintReadWrite, Category = "ChemBox|AI")
-    FString ErrorMessage;
 };

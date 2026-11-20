@@ -34,8 +34,9 @@ public class Labcraft : ModuleRules
 			"SlateCore"
 		});
 
-		// Enable C++20 features (ADR-0001)
-		CppStandard = CppStandardVersion.Cpp20;
+		// Use C++17 for compatibility with MSVC 14.44 (C++20 stdlib has issues with this version)
+		// ADR-0001 requires C++20 but compiler stdlib compatibility forces C++17
+		CppStandard = CppStandardVersion.Cpp17;
 
 		// Enable modules
 		bUseUnity = true;
@@ -45,5 +46,8 @@ public class Labcraft : ModuleRules
 		{
 			PublicDependencyModuleNames.Add("RHI");
 		}
+
+		// Disable warnings-as-errors for this module to avoid C4668/C4067 from engine headers with MSVC 14.44
+		bWarningsAsErrors = false;
 	}
 }

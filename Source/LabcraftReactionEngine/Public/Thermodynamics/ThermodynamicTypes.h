@@ -4,6 +4,11 @@
 
 #include "CoreMinimal.h"
 
+// Forward declaration for Blueprint conversion - AnalyticalTypes.h includes this file,
+// so we cannot include it here without creating a circular dependency.
+// The ToBlueprintType() implementation is in ThermodynamicTypes.cpp.
+struct FBlueprintChemicalSpectrumData;
+
 /**
  * Thermodynamic activity coefficient models.
  */
@@ -16,20 +21,6 @@ enum class EActivityModel : uint8
 	UNIFAC_Dortmund = 4,
 	NRTL = 5,
 	UNIQUAC = 6
-};
-
-/**
- * Analytical chemical spectroscopy modalities.
- */
-enum class ESpectrumType : uint8
-{
-	H1_NMR = 0,
-	C13_NMR = 1,
-	EI_MS = 2,
-	ESI_MS = 3,
-	FTIR = 4,
-	UV_Vis = 5,
-	Raman = 6
 };
 
 /**
@@ -190,9 +181,27 @@ struct FYieldPurityMetrics
 };
 
 /**
- * Single spectral peak or absorption band.
+ * Analytical chemical spectroscopy modalities.
+ * Plain C++ enum for internal use (headless, worker threads).
+ * Blueprint-exposed wrapper is EBlueprintSpectrumType in AnalyticalTypes.h
  */
-struct FSpectralPeak
+enum class ESpectrumType : uint8
+{
+	H1_NMR = 0,
+	C13_NMR = 1,
+	EI_MS = 2,
+	ESI_MS = 3,
+	FTIR = 4,
+	UV_Vis = 5,
+	Raman = 6
+};
+
+/**
+ * Single spectral peak or absorption band.
+ * Plain C++ struct for internal use.
+ * Blueprint-exposed wrapper is FBlueprintSpectralPeak in AnalyticalTypes.h
+ */
+struct LABCRAFTREACTIONENGINE_API FSpectralPeak
 {
 	double Position;                    // Chemical shift (ppm), m/z, wavenumber (cm^-1), or wavelength (nm)
 	double Intensity;                   // Normalized height or % transmittance (0 - 100)
@@ -221,8 +230,10 @@ struct FSpectralPeak
 
 /**
  * Complete structured analytical chemical spectrum data container.
+ * Plain C++ struct for internal use (headless, worker threads).
+ * Blueprint-exposed wrapper is FBlueprintChemicalSpectrumData in AnalyticalTypes.h
  */
-struct FChemicalSpectrumData
+struct LABCRAFTREACTIONENGINE_API FChemicalSpectrumData
 {
 	ESpectrumType SpectrumType;
 	FString CompoundName;
@@ -241,4 +252,7 @@ struct FChemicalSpectrumData
 		, MaxRange(14.0)
 	{
 	}
+
+	// Conversion to Blueprint type (implemented in ThermodynamicTypes.cpp)
+	FBlueprintChemicalSpectrumData ToBlueprintType() const;
 };

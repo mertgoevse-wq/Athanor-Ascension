@@ -121,9 +121,11 @@ void UAIBridgeSubsystem::Deinitialize()
 	Super::Deinitialize();
 }
 
-FChemicalSpectrumData UAIBridgeSubsystem::RequestSpectrumImmediate(const FString& CompoundId, ESpectrumType SpectrumType)
+FBlueprintChemicalSpectrumData UAIBridgeSubsystem::RequestSpectrumImmediate(const FString& CompoundId, EBlueprintSpectrumType SpectrumType)
 {
-	return BridgeCore.GetImmediateHeuristic(CompoundId, SpectrumType);
+	ESpectrumType PlainSpectrumType = static_cast<ESpectrumType>(static_cast<uint8>(SpectrumType));
+	const FChemicalSpectrumData PlainSpectrum = BridgeCore.GetImmediateHeuristic(CompoundId, PlainSpectrumType);
+	return PlainSpectrum.ToBlueprintType();
 }
 
 bool UAIBridgeSubsystem::IsInOfflineMode() const

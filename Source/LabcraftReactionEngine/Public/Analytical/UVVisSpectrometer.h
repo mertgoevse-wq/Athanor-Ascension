@@ -2,7 +2,7 @@
 
 #pragma once
 
-#include "Analytical/AnalyticalInstrumentBase.h"
+#include "Analytical/AnalyticalInstrumentTypes.h"
 
 /**
  * UV-Vis Spectrometer: Simulates electronic transitions of conjugated systems in 200-800 nm range.
@@ -33,7 +33,17 @@ private:
 	 * Derives UV-Vis absorption parameters (wavelength nm + molar absorptivity) from
 	 * functional-group heuristics when no explicit data is available.
 	 */
-	void DeriveAbsorptionParameters(const FString& CompoundId, double& OutLambdaMaxNm, double& OutEpsilonMolarPerCm);
+	double DeriveAbsorptionParameters(const FString& CompoundId, double& OutLambdaMaxNm, double& OutEpsilonMolarPerCm);
+
+	/**
+	 * Counts aromatic rings in compound name (heuristic).
+	 */
+	int32 CountAromaticRings(const FString& CompoundId);
+
+	/**
+	 * Counts conjugated double bonds in compound name (heuristic).
+	 */
+	int32 CountConjugatedDoubleBonds(const FString& CompoundId);
 
 	/**
 	 * Simulates detector noise as a small deterministic perturbation of the measured absorbance.

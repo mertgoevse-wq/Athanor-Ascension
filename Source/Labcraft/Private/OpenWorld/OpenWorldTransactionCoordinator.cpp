@@ -8,7 +8,7 @@ FOpenWorldTransactionCoordinator::FOpenWorldTransactionCoordinator()
 {
 }
 
-uint64 FOpenWorldTransactionCoordinator::BeginTransaction(
+int32 FOpenWorldTransactionCoordinator::BeginTransaction(
     EOpenWorldDistrictHub DestinationHub,
     const TArray<FName>& CurrentCells)
 {
@@ -25,7 +25,7 @@ uint64 FOpenWorldTransactionCoordinator::BeginTransaction(
 }
 
 bool FOpenWorldTransactionCoordinator::UpdateReadiness(
-    uint64 InGenerationID,
+    int32 InGenerationID,
     EOpenWorldReadinessFlag Flag,
     bool bValue)
 {
@@ -47,7 +47,7 @@ bool FOpenWorldTransactionCoordinator::UpdateReadiness(
     return true;
 }
 
-bool FOpenWorldTransactionCoordinator::IsDestinationReady(uint64 InGenerationID) const
+bool FOpenWorldTransactionCoordinator::IsDestinationReady(int32 InGenerationID) const
 {
     if (!IsGenerationValid(InGenerationID))
     {
@@ -58,7 +58,7 @@ bool FOpenWorldTransactionCoordinator::IsDestinationReady(uint64 InGenerationID)
     return (ActiveTransaction.ReadinessMask & TargetMask) == TargetMask;
 }
 
-bool FOpenWorldTransactionCoordinator::CommitTransaction(uint64 InGenerationID)
+bool FOpenWorldTransactionCoordinator::CommitTransaction(int32 InGenerationID)
 {
     if (!IsGenerationValid(InGenerationID))
     {
@@ -76,7 +76,7 @@ bool FOpenWorldTransactionCoordinator::CommitTransaction(uint64 InGenerationID)
     return true;
 }
 
-bool FOpenWorldTransactionCoordinator::IsGenerationValid(uint64 InGenerationID) const
+bool FOpenWorldTransactionCoordinator::IsGenerationValid(int32 InGenerationID) const
 {
     return InGenerationID != 0 && InGenerationID == CurrentGenerationID;
 }

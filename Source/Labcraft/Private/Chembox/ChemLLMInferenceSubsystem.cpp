@@ -38,7 +38,7 @@ void UChemLLMInferenceSubsystem::Deinitialize()
     Super::Deinitialize();
 }
 
-void UChemLLMInferenceSubsystem::SetMockTransport(TSharedPtr<IChemInferenceTransport> MockTransport)
+void UChemLLMInferenceSubsystem::SetMockTransport(IChemInferenceTransport* MockTransport)
 {
     Transport = MockTransport;
 }

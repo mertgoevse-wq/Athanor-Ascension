@@ -1,6 +1,7 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Bridge/ChemicalValidationFilter.h"
+#include "Thermodynamics/ThermodynamicTypes.h"
 
 FValidationResult FChemicalValidationFilter::ValidateH1NMRShift(double ShiftPpm, const FString& ProtonAssignment)
 {

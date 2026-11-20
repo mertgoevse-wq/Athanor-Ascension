@@ -4,7 +4,9 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
-#include "ChemBox/GoogleAIProBridgeSubsystem.generated.h"
+#include "Templates/SharedPointer.h"
+#include "ChemInferenceTransport.h"
+#include "GoogleAIProBridgeSubsystem.generated.h"
 
 class FHttpRequest;
 class FHttpResponse;
@@ -53,7 +55,7 @@ public:
 
     /** Set mock transport for headless testing */
     UFUNCTION(BlueprintCallable, Category = "ChemBox|AI|GoogleAIPro")
-    void SetMockTransport(TSharedPtr<class IChemInferenceTransport> MockTransport);
+    void SetMockTransport(TScriptInterface<IChemInferenceTransport> MockTransport);
 
     // Configuration
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ChemBox|AI|GoogleAIPro|Config", meta = (DisplayName = "Gemini API Base URL"))
@@ -101,24 +103,28 @@ public:
     bool bFailoverTriggered = false;
 
 protected:
-    // Internal HTTP transport interface (same as ChemLLM for consistency)
-    class IChemInferenceTransport
-    {
-    public:
-        virtual ~IChemInferenceTransport() = default;
-        virtual void SendRequest(const FString& URL, const FString& Verb, const FString& Content,
-            const TMap<FString, FString>& Headers,
-            TFunction<void(int32, const FString&, const TMap<FString, FString>&, bool)> OnComplete) = 0;
-        virtual void Cancel() = 0;
-    };
-
+    // Real HTTP transport implementation (implements shared IChemInferenceTransport interface with extended SendRequestWithHeaders)
     class FHttpTransport : public IChemInferenceTransport
     {
     public:
         virtual void SendRequest(const FString& URL, const FString& Verb, const FString& Content,
+            TFunction<void(int32, const FString&, bool)> OnComplete) override
+        {
+            // Default implementation - unused for Google AI Pro
+            OnComplete(0, TEXT(""), false);
+        }
+        virtual void SendStreamingRequest(const FString& URL, const FString& Verb, const FString& Content,
+            TFunction<void(const FString&)> OnChunk, TFunction<void(int32, const FString&, bool)> OnComplete) override
+        {
+            // Not used for Google AI Pro
+            OnComplete(0, TEXT(""), false);
+        }
+        virtual void Cancel() override {}
+
+        // Google AI Pro specific method with headers
+        virtual void SendRequestWithHeaders(const FString& URL, const FString& Verb, const FString& Content,
             const TMap<FString, FString>& Headers,
-            TFunction<void(int32, const FString&, const TMap<FString, FString>&, bool)> OnComplete) override;
-        virtual void Cancel() override;
+            TFunction<void(int32, const FString&, const TMap<FString, FString>&, bool)> OnComplete) = 0;
     };
 
     // Retry state

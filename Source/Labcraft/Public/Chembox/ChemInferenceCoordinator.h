@@ -4,7 +4,10 @@
 
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "ChemBox/ChemInferenceCoordinator.generated.h"
+#include "Templates/SharedPointer.h"
+#include "ChemInferenceTransport.h"
+#include "ChemLLMInferenceSubsystem.h"
+#include "ChemInferenceCoordinator.generated.h"
 
 class UChemLLMInferenceSubsystem;
 class UGoogleAIProBridgeSubsystem;
@@ -126,11 +129,11 @@ public:
 
     /** Set mock transport for Tier 2 (ChemLLM) */
     UFUNCTION(BlueprintCallable, Category = "ChemBox|AI|Cascade")
-    void SetTier2MockTransport(TSharedPtr<class UChemLLMInferenceSubsystem::IChemInferenceTransport> MockTransport);
+    void SetTier2MockTransport(TScriptInterface<IChemInferenceTransport> MockTransport);
 
     /** Set mock transport for Tier 3 (Google AI Pro) */
     UFUNCTION(BlueprintCallable, Category = "ChemBox|AI|Cascade")
-    void SetTier3MockTransport(TSharedPtr<class UGoogleAIProBridgeSubsystem::IChemInferenceTransport> MockTransport);
+    void SetTier3MockTransport(TScriptInterface<IChemInferenceTransport> MockTransport);
 
     // Configuration
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ChemBox|AI|Cascade|Config")
@@ -198,6 +201,25 @@ protected:
 
     // Tier 4: Mayr-Patz Heuristic Solver (pure C++)
     bool SolveWithMayrPatzHeuristic(const FChemInferenceRequest& Request, FChemInferenceResult& OutResult) const;
+
+    // Helper to convert subsystem payload to coordinator result
+    FChemInferenceResult ConvertPayloadToResult(const FChemInferencePayload& Payload, EChemInferenceTier SourceTier) const;
+
+    // Get confidence threshold for a tier
+    float GetThresholdForTier(EChemInferenceTier Tier) const;
+
+    // Delegate handlers for subsystem callbacks
+    UFUNCTION()
+    void OnChemLLMComplete(const FChemInferencePayload& Payload);
+
+    UFUNCTION()
+    void OnChemLLMError(const FString& Error);
+
+    UFUNCTION()
+    void OnGoogleAIProComplete(const FChemInferencePayload& Payload);
+
+    UFUNCTION()
+    void OnGoogleAIProError(const FString& Error);
 };
 
 /**

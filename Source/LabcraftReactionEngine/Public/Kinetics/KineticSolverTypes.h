@@ -93,7 +93,7 @@ struct FArrheniusParameters
 
 	double CalculateRateConstant(double TemperatureK) const
 	{
-		constexpr double R = 8.31446261815324; // Universal gas constant J/(mol*K)
+		const double R = 8.31446261815324; // Universal gas constant J/(mol*K)
 		if (TemperatureK <= 0.0)
 		{
 			return 0.0;
@@ -131,6 +131,12 @@ struct FMarcusParameters
 	double ElectronicCouplingHAB;      // H_AB in electron-volts [eV]
 	double TemperatureK;                // T in Kelvin
 
+	// Physical constants in eV and SI (static to avoid C2106 with MSVC in const methods)
+	// PI renamed to MarcusPI to avoid conflict with engine macro
+	static constexpr double hbar_eV_s = 6.582119569e-16; // reduced Planck constant in eV*s
+	static constexpr double kB_eV_K = 8.617333262145e-5; // Boltzmann constant in eV/K
+	static constexpr double MarcusPI = 3.14159265358979323846;
+
 	FMarcusParameters()
 		: ReorganizationEnergyLambda(1.2)
 		, StandardGibbsFreeEnergy(-0.8)
@@ -149,19 +155,14 @@ struct FMarcusParameters
 
 	double CalculateRateConstant() const
 	{
-		// Physical constants in eV and SI
-		constexpr double hbar_eV_s = 6.582119569e-16; // reduced Planck constant in eV*s
-		constexpr double kB_eV_K = 8.617333262145e-5; // Boltzmann constant in eV/K
-		constexpr double PI = 3.14159265358979323846;
-
 		if (ReorganizationEnergyLambda <= 0.0 || TemperatureK <= 0.0)
 		{
 			return 0.0;
 		}
 
-		const double PreFactor = (2.0 * PI / hbar_eV_s) * (ElectronicCouplingHAB * ElectronicCouplingHAB);
+		const double PreFactor = (2.0 * MarcusPI / hbar_eV_s) * (ElectronicCouplingHAB * ElectronicCouplingHAB);
 		const double Variance = 4.0 * ReorganizationEnergyLambda * kB_eV_K * TemperatureK;
-		const double SqrtDenom = FMath::Sqrt(PI * Variance);
+		const double SqrtDenom = FMath::Sqrt(MarcusPI * Variance);
 
 		const double ActivationBarrier = (StandardGibbsFreeEnergy + ReorganizationEnergyLambda);
 		const double ExpArg = -(ActivationBarrier * ActivationBarrier) / Variance;

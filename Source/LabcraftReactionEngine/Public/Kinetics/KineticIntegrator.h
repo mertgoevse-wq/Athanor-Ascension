@@ -10,7 +10,7 @@
  * Can be run in headless test environments, Unreal background worker threads,
  * or invoked synchronously on the Game Thread.
  */
-class LABRAFTREACTIONENGINE_API FKineticIntegrator
+class LABCRAFTREACTIONENGINE_API FKineticIntegrator
 {
 public:
 	FKineticIntegrator();

@@ -5,12 +5,13 @@
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "Thermodynamics/ThermodynamicTypes.h"
+#include "Thermodynamics/AnalyticalTypes.h"
 #include "Bridge/ChemicalValidationFilter.h"
 #include "AIBridgeSubsystem.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnAIBridgeHallucinationEvent, const FString&, CompoundId, const FString&, Reason);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnAIBridgeOfflineTransitionEvent, bool, bIsOffline);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnAIBridgePredictionReadyEvent, const FString&, CompoundId, const FChemicalSpectrumData&, Spectrum);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnAIBridgePredictionReadyEvent, const FString&, CompoundId, const FBlueprintChemicalSpectrumData&, Spectrum);
 
 /**
  * Pure C++ Core AI inference bridge engine for headless testing and background execution.
@@ -83,7 +84,7 @@ public:
 	FOnAIBridgePredictionReadyEvent OnPredictionReady;
 
 	UFUNCTION(BlueprintCallable, Category = "Labcraft AI Bridge")
-	FChemicalSpectrumData RequestSpectrumImmediate(const FString& CompoundId, ESpectrumType SpectrumType);
+	FBlueprintChemicalSpectrumData RequestSpectrumImmediate(const FString& CompoundId, EBlueprintSpectrumType SpectrumType);
 
 	UFUNCTION(BlueprintCallable, Category = "Labcraft AI Bridge")
 	bool IsInOfflineMode() const;

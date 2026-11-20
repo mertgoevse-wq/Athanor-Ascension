@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "ChemBox/ChemBoxRemediationToolComponent.generated.h"
+#include "ChemBoxRemediationToolComponent.generated.h"
 
 class AActor;
 class UWorld;

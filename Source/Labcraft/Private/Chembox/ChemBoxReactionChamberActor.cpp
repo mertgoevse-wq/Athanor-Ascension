@@ -5,21 +5,13 @@
 #include "Components/PrimitiveComponent.h"
 #include "Engine/World.h"
 #include "Async/Async.h"
-#include "Misc/PlatformTime.h"
+#include "HAL/PlatformTime.h"
 
-// Forward declaration for simulation state
-class FReactionSimulationState
-{
-public:
-    TArray<FChemboxReactionComponent> Reactants;
-    float TemperatureKelvin = 298.15f;
-    float PressureBar = 1.0f;
-    float VolumeLiters = 1.0f;
-    bool bGodModeEnabled = true;
-    bool bShouldStop = false;
-    TFunction<void(const FChemboxReactionPrediction&)> CompletionCallback;
-    TFunction<void(float, const TArray<FChemboxReactionComponent>&)> ProgressCallback;
-};
+// Include LabcraftReactionEngine types for the kinetics solver
+#include "Kinetics/KineticSolverTypes.h"
+#include "Kinetics/KineticIntegrator.h"
+#include "Kinetics/ReactionKineticsSolver.h"
+
 
 AChemBoxReactionChamberActor::AChemBoxReactionChamberActor(const FObjectInitializer& ObjectInitializer)
     : Super(ObjectInitializer)
@@ -27,7 +19,7 @@ AChemBoxReactionChamberActor::AChemBoxReactionChamberActor(const FObjectInitiali
     PrimaryActorTick.bCanEverTick = false; // Non-ticking actor - simulation runs on background thread
 
     RootSceneComponent = CreateDefaultSubobject<USceneComponent>(TEXT("RootSceneComponent"));
-    RootComponent = RootSceneComponent;
+    RootComponent = RootSceneComponent.Get();
 
     VesselComponent = CreateDefaultSubobject<UGlasswareVesselComponent>(TEXT("VesselComponent"));
     VesselComponent->SetupAttachment(RootComponent);
@@ -142,12 +134,23 @@ void AChemBoxReactionChamberActor::StartReaction()
     SimulationState->bGodModeEnabled = bGodModeEnabled;
     SimulationState->bShouldStop = false;
 
-    SimulationState->ProgressCallback = [this](float ElapsedTime, const TArray<FChemboxReactionComponent>& SpeciesConcentrations)
+    SimulationState->ProgressCallback = [this](float ElapsedTime, const TMap<FString, double>& SpeciesConcentrations)
     {
-        // Called on background thread - marshal to game thread
-        AsyncTask(ENamedThreads::GameThread, [this, ElapsedTime, SpeciesConcentrations]()
+        // Convert TMap to TArray for Blueprint compatibility
+        TArray<FChemboxReactionComponent> BlueprintConcentrations;
+        for (const auto& Pair : SpeciesConcentrations)
         {
-            OnReactionProgressUpdate(ElapsedTime, SpeciesConcentrations);
+            FChemboxReactionComponent Comp;
+            Comp.MoleculeName = Pair.Key;
+            Comp.StoichiometricMoles = Pair.Value; // Using concentration as display proxy
+            Comp.Purity = 100.0f;
+            BlueprintConcentrations.Add(Comp);
+        }
+
+        // Called on background thread - marshal to game thread
+        AsyncTask(ENamedThreads::GameThread, [this, ElapsedTime, BlueprintConcentrations]()
+        {
+            OnReactionProgressUpdate(ElapsedTime, BlueprintConcentrations);
         });
     };
 
@@ -173,20 +176,56 @@ void AChemBoxReactionChamberActor::RunSimulationAsync()
         return;
     }
 
+    // Convert Labcraft types to LabcraftReactionEngine simple types
+    TArray<FReactionKineticsSolver::FSimpleReactant> SimpleReactants;
+    for (const FChemboxReactionComponent& Reactant : SimulationState->Reactants)
+    {
+        FReactionKineticsSolver::FSimpleReactant SimpleReactant;
+        SimpleReactant.Name = Reactant.MoleculeName;
+        SimpleReactant.Moles = Reactant.StoichiometricMoles;
+        SimpleReactant.MolecularWeight = 18.015; // Default, would be looked up
+        SimpleReactant.EnthalpyOfFormation = -285.83; // Default
+        SimpleReactant.Entropy = 69.91; // Default
+        SimpleReactants.Add(SimpleReactant);
+    }
+
     // Delegate to pure C++ FReactionKineticsSolver (ADR-0001)
     // This is the unbounded thermodynamics + Arrhenius/Eyring kinetics solver
-    FChemboxReactionPrediction Prediction = FReactionKineticsSolver::RunSimulation(
-        SimulationState->Reactants,
+    FReactionKineticsSolver::FSimplePrediction Prediction = FReactionKineticsSolver::RunSimulation(
+        SimpleReactants,
         SimulationState->TemperatureKelvin,
         SimulationState->PressureBar,
         SimulationState->VolumeLiters,
-        SimulationState->bGodModeEnabled,
         SimulationState->ProgressCallback
     );
 
     if (SimulationState.IsValid() && !SimulationState->bShouldStop)
     {
-        SimulationState->CompletionCallback.ExecuteIfBound(Prediction);
+        // Convert simple prediction back to Labcraft prediction format
+        FChemboxReactionPrediction LabcraftPrediction;
+        LabcraftPrediction.ReactionTitle = TEXT("Simulated Chemical Reaction");
+        LabcraftPrediction.bIsValidReaction = Prediction.bConverged;
+        LabcraftPrediction.Reactants = SimulationState->Reactants;
+
+        // Products from final concentrations
+        for (const auto& Pair : Prediction.FinalConcentrations)
+        {
+            FChemboxReactionComponent Product;
+            Product.MoleculeName = Pair.Key;
+            Product.StoichiometricMoles = Pair.Value * SimulationState->VolumeLiters;
+            Product.Purity = 100.0f;
+            LabcraftPrediction.Products.Add(Product);
+        }
+
+        LabcraftPrediction.EnthalpyDeltaHKJPerMol = Prediction.EnthalpyDeltaKJPerMol;
+        LabcraftPrediction.ActivationEnergyEaKJPerMol = Prediction.ActivationEnergyKJPerMol;
+        LabcraftPrediction.EquilibriumConstantKeq = Prediction.EquilibriumConstant;
+        LabcraftPrediction.bIsExothermic = Prediction.bIsExothermic;
+        LabcraftPrediction.bFormsPrecipitate = Prediction.bFormsPrecipitate;
+        LabcraftPrediction.EvolvedGases = Prediction.EvolvedGases;
+        LabcraftPrediction.SourceEngine = EChemboxSimulationMode::DeterministicOffline;
+
+        SimulationState->CompletionCallback.ExecuteIfBound(LabcraftPrediction);
     }
 }
 
@@ -253,9 +292,17 @@ void AChemBoxReactionChamberActor::SetPressure(float InPressureBar)
     }
 }
 
-TMap<FString, TArray<float>> AChemBoxReactionChamberActor::GetSpeciesConcentrationHistory() const
+TArray<FChemboxSpeciesHistory> AChemBoxReactionChamberActor::GetSpeciesConcentrationHistory() const
 {
-    return SpeciesConcentrationHistory;
+    TArray<FChemboxSpeciesHistory> Result;
+    for (const auto& Pair : SpeciesConcentrationHistory)
+    {
+        FChemboxSpeciesHistory Entry;
+        Entry.SpeciesName = Pair.Key;
+        Entry.ConcentrationHistory = Pair.Value;
+        Result.Add(Entry);
+    }
+    return Result;
 }
 
 TArray<float> AChemBoxReactionChamberActor::GetTimeSamples() const

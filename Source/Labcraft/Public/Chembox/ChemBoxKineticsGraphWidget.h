@@ -4,7 +4,17 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
-#include "ChemBox/ChemBoxKineticsGraphWidget.generated.h"
+#include "Widgets/SCompoundWidget.h"
+#include "Widgets/SOverlay.h"
+#include "Widgets/SWidget.h"
+#include "Widgets/Views/SListView.h"
+#include "Widgets/Views/STableRow.h"
+#include "Widgets/Views/STableViewBase.h"
+#include "Layout/Geometry.h"
+#include "Styling/SlateColor.h"
+#include "Styling/SlateTypes.h"
+#include "Framework/Application/SlateApplication.h"
+#include "ChemBoxKineticsGraphWidget.generated.h"
 
 class SKineticsGraphSlate;
 
@@ -19,6 +29,7 @@ struct FKineticsDataPoint
     UPROPERTY(BlueprintReadWrite, Category = "ChemBox|Kinetics")
     float Concentration = 0.0f;
 };
+
 
 USTRUCT(BlueprintType)
 struct FKineticsSpeciesData

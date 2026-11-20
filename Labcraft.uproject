@@ -22,7 +22,8 @@
         "PhysicsCore",
         "RenderCore",
         "RHI",
-        "Projects"
+        "Projects",
+        "LabcraftReactionEngine"
       ]
     },
     {
@@ -50,8 +51,7 @@
         "Projects",
         "RenderCore",
         "RHI",
-        "Niagara",
-        "Labcraft"
+        "Niagara"
       ]
     }
   ],
@@ -94,10 +94,6 @@
     },
     {
       "Name": "RemoteControl",
-      "Enabled": true
-    },
-    {
-      "Name": "WebRemoteControl",
       "Enabled": true
     }
   ],

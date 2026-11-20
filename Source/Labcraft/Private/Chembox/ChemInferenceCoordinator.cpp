@@ -20,17 +20,17 @@ void UChemInferenceCoordinator::InitializeCascade(
     ChemLLMSubsystem = InChemLLMSubsystem;
     GoogleAIProSubsystem = InGoogleAIProSubsystem;
 
-    // Bind delegates
+    // Bind delegates using AddDynamic (for UFUNCTIONs)
     if (ChemLLMSubsystem)
     {
-        ChemLLMSubsystem->OnInferenceComplete.AddDynamic(this, &UChemInferenceCoordinator::OnTierComplete);
-        ChemLLMSubsystem->OnInferenceError.AddDynamic(this, &UChemInferenceCoordinator::OnTierError);
+        ChemLLMSubsystem->OnInferenceComplete.AddDynamic(this, &UChemInferenceCoordinator::OnChemLLMComplete);
+        ChemLLMSubsystem->OnInferenceError.AddDynamic(this, &UChemInferenceCoordinator::OnChemLLMError);
     }
 
     if (GoogleAIProSubsystem)
     {
-        GoogleAIProSubsystem->OnInferenceComplete.AddDynamic(this, &UChemInferenceCoordinator::OnTierComplete);
-        GoogleAIProSubsystem->OnInferenceError.AddDynamic(this, &UChemInferenceCoordinator::OnTierError);
+        GoogleAIProSubsystem->OnInferenceComplete.AddDynamic(this, &UChemInferenceCoordinator::OnGoogleAIProComplete);
+        GoogleAIProSubsystem->OnInferenceError.AddDynamic(this, &UChemInferenceCoordinator::OnGoogleAIProError);
     }
 }
 
@@ -76,7 +76,7 @@ void UChemInferenceCoordinator::CancelCurrentRequest()
     CurrentTier = EChemInferenceTier::Tier_Exhausted;
 }
 
-void UChemInferenceCoordinator::SetTier2MockTransport(TSharedPtr<UChemLLMInferenceSubsystem::IChemInferenceTransport> MockTransport)
+void UChemInferenceCoordinator::SetTier2MockTransport(TScriptInterface<IChemInferenceTransport> MockTransport)
 {
     if (ChemLLMSubsystem)
     {
@@ -84,12 +84,34 @@ void UChemInferenceCoordinator::SetTier2MockTransport(TSharedPtr<UChemLLMInferen
     }
 }
 
-void UChemInferenceCoordinator::SetTier3MockTransport(TSharedPtr<UGoogleAIProBridgeSubsystem::IChemInferenceTransport> MockTransport)
+void UChemInferenceCoordinator::SetTier3MockTransport(TScriptInterface<IChemInferenceTransport> MockTransport)
 {
     if (GoogleAIProSubsystem)
     {
         GoogleAIProSubsystem->SetMockTransport(MockTransport);
     }
+}
+
+void UChemInferenceCoordinator::OnChemLLMComplete(const FChemInferencePayload& Payload)
+{
+    FChemInferenceResult Result = ConvertPayloadToResult(Payload, EChemInferenceTier::Tier2_ChemLLM);
+    OnTierComplete(EChemInferenceTier::Tier2_ChemLLM, Result);
+}
+
+void UChemInferenceCoordinator::OnChemLLMError(const FString& Error)
+{
+    OnTierError(EChemInferenceTier::Tier2_ChemLLM, Error);
+}
+
+void UChemInferenceCoordinator::OnGoogleAIProComplete(const FChemInferencePayload& Payload)
+{
+    FChemInferenceResult Result = ConvertPayloadToResult(Payload, EChemInferenceTier::Tier3_GoogleAIPro);
+    OnTierComplete(EChemInferenceTier::Tier3_GoogleAIPro, Result);
+}
+
+void UChemInferenceCoordinator::OnGoogleAIProError(const FString& Error)
+{
+    OnTierError(EChemInferenceTier::Tier3_GoogleAIPro, Error);
 }
 
 void UChemInferenceCoordinator::ExecuteTier1_LocalDB()
@@ -236,27 +258,27 @@ void UChemInferenceCoordinator::OnTierError(EChemInferenceTier Tier, const FStri
     AdvanceToNextTier(Tier, Error);
 }
 
-void UChemInferenceCoordinator::AdvanceToNextTier(EChemInferenceTier CurrentTier, const FString& Reason)
+void UChemInferenceCoordinator::AdvanceToNextTier(EChemInferenceTier InCurrentTier, const FString& Reason)
 {
     EChemInferenceTier NextTier = EChemInferenceTier::Tier_Exhausted;
 
-    switch (CurrentTier)
+    switch (InCurrentTier)
     {
         case EChemInferenceTier::Tier1_LocalDB:
             NextTier = EChemInferenceTier::Tier2_ChemLLM;
-            OnTierTransition.Broadcast(CurrentTier, NextTier);
+            OnTierTransition.Broadcast(InCurrentTier, NextTier);
             ExecuteTier2_ChemLLM();
             break;
 
         case EChemInferenceTier::Tier2_ChemLLM:
             NextTier = EChemInferenceTier::Tier3_GoogleAIPro;
-            OnTierTransition.Broadcast(CurrentTier, NextTier);
+            OnTierTransition.Broadcast(InCurrentTier, NextTier);
             ExecuteTier3_GoogleAIPro();
             break;
 
         case EChemInferenceTier::Tier3_GoogleAIPro:
             NextTier = EChemInferenceTier::Tier4_Heuristic;
-            OnTierTransition.Broadcast(CurrentTier, NextTier);
+            OnTierTransition.Broadcast(InCurrentTier, NextTier);
             ExecuteTier4_Heuristic();
             break;
 
@@ -284,18 +306,6 @@ bool UChemInferenceCoordinator::ShouldAcceptResult(const FChemInferenceResult& R
 
     float Threshold = GetThresholdForTier(Tier);
     return Result.ConfidenceScore >= Threshold;
-}
-
-float UChemInferenceCoordinator::GetThresholdForTier(EChemInferenceTier Tier) const
-{
-    switch (Tier)
-    {
-        case EChemInferenceTier::Tier1_LocalDB: return Tier1ConfidenceThreshold;
-        case EChemInferenceTier::Tier2_ChemLLM: return Tier2ConfidenceThreshold;
-        case EChemInferenceTier::Tier3_GoogleAIPro: return Tier3ConfidenceThreshold;
-        case EChemInferenceTier::Tier4_Heuristic: return 0.0f; // Always accept heuristic as last resort
-        default: return 1.0f;
-    }
 }
 
 bool UChemInferenceCoordinator::LookupInLocalDB(const FChemInferenceRequest& Request, FChemInferenceResult& OutResult) const
@@ -336,6 +346,33 @@ bool UChemInferenceCoordinator::SolveWithMayrPatzHeuristic(const FChemInferenceR
     OutResult.Conditions.Add(TEXT("method"), TEXT("Mayr-Patz Heuristic"));
 
     return true;
+}
+
+FChemInferenceResult UChemInferenceCoordinator::ConvertPayloadToResult(const FChemInferencePayload& Payload, EChemInferenceTier SourceTier) const
+{
+    FChemInferenceResult Result;
+    Result.SourceTier = SourceTier;
+    Result.PredictedProductSMILES = Payload.PredictedProductSMILES;
+    Result.Conditions = Payload.Conditions;
+    Result.EnthalpyDeltaKJPerMol = Payload.EnthalpyDeltaKJPerMol;
+    Result.RateConstantK = Payload.RateConstantK;
+    Result.ConfidenceScore = Payload.ConfidenceScore;
+    Result.bValid = Payload.bValid;
+    Result.ErrorMessage = Payload.ErrorMessage;
+    Result.TiersAttempted = TiersAttempted;
+    return Result;
+}
+
+float UChemInferenceCoordinator::GetThresholdForTier(EChemInferenceTier Tier) const
+{
+    switch (Tier)
+    {
+        case EChemInferenceTier::Tier1_LocalDB: return Tier1ConfidenceThreshold;
+        case EChemInferenceTier::Tier2_ChemLLM: return Tier2ConfidenceThreshold;
+        case EChemInferenceTier::Tier3_GoogleAIPro: return Tier3ConfidenceThreshold;
+        case EChemInferenceTier::Tier4_Heuristic: return 0.0f; // Always accept heuristic as last resort
+        default: return 1.0f;
+    }
 }
 
 // ============================================================================

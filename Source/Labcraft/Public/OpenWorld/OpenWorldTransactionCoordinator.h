@@ -17,27 +17,27 @@ public:
     /**
      * Initiates a new streaming transaction, incrementing the GenerationID and retaining source cells.
      */
-    uint64 BeginTransaction(EOpenWorldDistrictHub DestinationHub, const TArray<FName>& CurrentCells);
+    int32 BeginTransaction(EOpenWorldDistrictHub DestinationHub, const TArray<FName>& CurrentCells);
 
     /**
      * Updates an individual readiness condition. Fails if GenerationID is stale.
      */
-    bool UpdateReadiness(uint64 InGenerationID, EOpenWorldReadinessFlag Flag, bool bValue);
+    bool UpdateReadiness(int32 InGenerationID, EOpenWorldReadinessFlag Flag, bool bValue);
 
     /**
      * Checks if all 5 destination readiness conditions are met for the active transaction.
      */
-    bool IsDestinationReady(uint64 InGenerationID) const;
+    bool IsDestinationReady(int32 InGenerationID) const;
 
     /**
      * Commits the destination transaction and releases retained source cells.
      */
-    bool CommitTransaction(uint64 InGenerationID);
+    bool CommitTransaction(int32 InGenerationID);
 
     /**
      * Returns true if the provided GenerationID matches the current active generation.
      */
-    bool IsGenerationValid(uint64 InGenerationID) const;
+    bool IsGenerationValid(int32 InGenerationID) const;
 
     /**
      * Returns true if source recovery cells are currently retained in memory.
@@ -47,13 +47,13 @@ public:
     /**
      * Accessors for state tracking and debugging.
      */
-    uint64 GetCurrentGenerationID() const { return CurrentGenerationID; }
+    int32 GetCurrentGenerationID() const { return CurrentGenerationID; }
     EOpenWorldDistrictHub GetDestinationHub() const { return ActiveDestinationHub; }
     const TArray<FName>& GetRetainedSourceCells() const { return RetainedSourceCells; }
     uint8 GetReadinessMask() const { return ActiveTransaction.ReadinessMask; }
 
 private:
-    uint64 CurrentGenerationID;
+    int32 CurrentGenerationID;
     EOpenWorldDistrictHub ActiveDestinationHub;
     FOpenWorldTransactionState ActiveTransaction;
     TArray<FName> RetainedSourceCells;

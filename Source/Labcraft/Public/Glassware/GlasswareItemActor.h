@@ -530,7 +530,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Glassware|Physics")
 	void UpdateCompositeCenterOfMass(bool bForce = false);
 
-	TArray<AGlasswareItemActor*>& GetConnectedItems() { return ConnectedGlassware; }
+	TArray<TObjectPtr<AGlasswareItemActor>>& GetConnectedItems() { return ConnectedGlassware; }
 
 	UPROPERTY(BlueprintReadWrite, Category = "Glassware|Assembly")
 	TWeakObjectPtr<class AApparatusAssemblyActor> OwningAssembly;

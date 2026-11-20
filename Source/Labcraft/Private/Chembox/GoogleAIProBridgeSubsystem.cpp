@@ -26,7 +26,7 @@ void UGoogleAIProBridgeSubsystem::Deinitialize()
     Super::Deinitialize();
 }
 
-void UGoogleAIProBridgeSubsystem::SetMockTransport(TSharedPtr<IChemInferenceTransport> MockTransport)
+void UGoogleAIProBridgeSubsystem::SetMockTransport(IChemInferenceTransport* MockTransport)
 {
     Transport = MockTransport;
 }
@@ -100,16 +100,20 @@ void UGoogleAIProBridgeSubsystem::ExecuteRequest()
 
     CurrentRetryAttempt = PendingRequest->RetryAttempt;
 
-    Transport->SendRequest(
-        URL,
-        TEXT("POST"),
-        RequestBody,
-        Headers,
-        [this](int32 ResponseCode, const FString& ResponseBody, const TMap<FString, FString>& ResponseHeaders, bool bWasSuccessful)
-        {
-            OnRequestComplete(ResponseCode, ResponseBody, ResponseHeaders, bWasSuccessful);
-        }
-    );
+    // Cast to access SendRequestWithHeaders method
+    if (auto* HttpTransport = static_cast<FHttpTransport*>(Transport.Get()))
+    {
+        HttpTransport->SendRequestWithHeaders(
+            URL,
+            TEXT("POST"),
+            RequestBody,
+            Headers,
+            [this](int32 ResponseCode, const FString& ResponseBody, const TMap<FString, FString>& ResponseHeaders, bool bWasSuccessful)
+            {
+                OnRequestComplete(ResponseCode, ResponseBody, ResponseHeaders, bWasSuccessful);
+            }
+        );
+    }
 }
 
 void UGoogleAIProBridgeSubsystem::CancelPendingRequest()
@@ -409,10 +413,51 @@ FString UGoogleAIProBridgeSubsystem::BuildRequestBody(
 }
 
 // ============================================================================
-// FHttpTransport Implementation
+// FHttpTransport Implementation (implements shared IChemInferenceTransport)
 // ============================================================================
 
 void UGoogleAIProBridgeSubsystem::FHttpTransport::SendRequest(
+    const FString& URL,
+    const FString& Verb,
+    const FString& Content,
+    TFunction<void(int32, const FString&, bool)> OnComplete)
+{
+    // Default implementation - unused for Google AI Pro (uses SendRequestWithHeaders)
+    TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = FHttpModule::Get().CreateRequest();
+    Request->SetURL(URL);
+    Request->SetVerb(Verb);
+    Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
+    Request->SetContentAsString(Content);
+
+    Request->OnProcessRequestComplete().BindLambda([OnComplete](FHttpRequestPtr RequestPtr, FHttpResponsePtr ResponsePtr, bool bWasSuccessful)
+    {
+        int32 ResponseCode = 0;
+        FString ResponseBody;
+
+        if (ResponsePtr.IsValid())
+        {
+            ResponseCode = ResponsePtr->GetResponseCode();
+            ResponseBody = ResponsePtr->GetContentAsString();
+        }
+
+        OnComplete(ResponseCode, ResponseBody, bWasSuccessful);
+    });
+
+    Request->ProcessRequest();
+}
+
+void UGoogleAIProBridgeSubsystem::FHttpTransport::SendStreamingRequest(
+    const FString& URL,
+    const FString& Verb,
+    const FString& Content,
+    TFunction<void(const FString&)> OnChunk,
+    TFunction<void(int32, const FString&, bool)> OnComplete)
+{
+    // Not used for Google AI Pro
+    OnComplete(0, TEXT(""), false);
+}
+
+void UGoogleAIProBridgeSubsystem::FHttpTransport::SendRequestWithHeaders(
     const FString& URL,
     const FString& Verb,
     const FString& Content,

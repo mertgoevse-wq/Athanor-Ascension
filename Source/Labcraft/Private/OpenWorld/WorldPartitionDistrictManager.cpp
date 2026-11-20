@@ -38,12 +38,12 @@ void UWorldPartitionDistrictManager::SetStreamingProfile(EOpenWorldStreamingProf
     ActiveTuning = FOpenWorldStreamingMath::GetTuningForProfile(NewProfile);
 }
 
-uint64 UWorldPartitionDistrictManager::RequestDistrictTransition(EOpenWorldDistrictHub TargetHub)
+int32 UWorldPartitionDistrictManager::RequestDistrictTransition(EOpenWorldDistrictHub TargetHub)
 {
     TArray<FName> DummySourceCells;
     DummySourceCells.Add(FOpenWorldStreamingMath::GetHubDataLayerName(CurrentHub));
 
-    const uint64 GenID = Coordinator.BeginTransaction(TargetHub, DummySourceCells);
+    const int32 GenID = Coordinator.BeginTransaction(TargetHub, DummySourceCells);
 
     if (OnTransitionReadinessChanged.IsBound())
     {
@@ -55,7 +55,7 @@ uint64 UWorldPartitionDistrictManager::RequestDistrictTransition(EOpenWorldDistr
 
 bool UWorldPartitionDistrictManager::UpdateDestinationReadiness(EOpenWorldReadinessFlag Flag, bool bValue)
 {
-    const uint64 ActiveGenID = Coordinator.GetCurrentGenerationID();
+    const int32 ActiveGenID = Coordinator.GetCurrentGenerationID();
     const bool bSuccess = Coordinator.UpdateReadiness(ActiveGenID, Flag, bValue);
 
     const bool bReady = Coordinator.IsDestinationReady(ActiveGenID);
@@ -69,7 +69,7 @@ bool UWorldPartitionDistrictManager::UpdateDestinationReadiness(EOpenWorldReadin
 
 bool UWorldPartitionDistrictManager::CommitCurrentTransition()
 {
-    const uint64 ActiveGenID = Coordinator.GetCurrentGenerationID();
+    const int32 ActiveGenID = Coordinator.GetCurrentGenerationID();
     if (!Coordinator.IsDestinationReady(ActiveGenID))
     {
         return false;

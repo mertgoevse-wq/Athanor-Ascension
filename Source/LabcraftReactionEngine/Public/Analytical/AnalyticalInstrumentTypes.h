@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Thermodynamics/ThermodynamicTypes.h"
+#include "Thermodynamics/AnalyticalTypes.h"
 #include "AnalyticalInstrumentTypes.generated.h"
 
 /**
@@ -385,7 +386,7 @@ struct LABCRAFTREACTIONENGINE_API FAnalysisResult
 	FString SampleId;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Analysis")
-	FChemicalSpectrumData Spectrum;
+	FBlueprintChemicalSpectrumData Spectrum;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Analysis")
 	double MeasurementTimeSeconds;
@@ -437,7 +438,7 @@ protected:
 /**
  * Helper to generate spectra without a full instrument config.
  */
-LABCRAFTREACTIONENGINE_API FChemicalSpectrumData GenerateSpectrumForInstrument(
+LABCRAFTREACTIONENGINE_API FBlueprintChemicalSpectrumData GenerateSpectrumForInstrument(
 	EInstrumentFamily Family,
 	const FString& CompoundId,
 	double FieldFrequencyMHz = 600.0,

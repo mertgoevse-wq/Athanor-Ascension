@@ -44,7 +44,7 @@ public:
      * Initiates a transition request to a target metropolitan content hub.
      */
     UFUNCTION(BlueprintCallable, Category = "Open World|Streaming")
-    uint64 RequestDistrictTransition(EOpenWorldDistrictHub TargetHub);
+    int32 RequestDistrictTransition(EOpenWorldDistrictHub TargetHub);
 
     /**
      * Updates an individual readiness condition on the active transition.
@@ -80,7 +80,7 @@ public:
      * Queries the active transaction generation ID.
      */
     UFUNCTION(BlueprintPure, Category = "Open World|Streaming")
-    uint64 GetActiveGenerationID() const { return Coordinator.GetCurrentGenerationID(); }
+    int32 GetActiveGenerationID() const { return Coordinator.GetCurrentGenerationID(); }
 
     /**
      * Checks if the active transition is fully ready for commit.

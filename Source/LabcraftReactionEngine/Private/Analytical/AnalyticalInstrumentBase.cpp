@@ -1,9 +1,11 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Analytical/AnalyticalInstrumentBase.h"
+#include "Analytical/AnalyticalInstrumentTypes.h"
 #include "Thermodynamics/ThermodynamicTypes.h"
 #include "Database/ChemicalDatabase.h"
 #include "Thermodynamics/SpectralHeuristics.h"
+#include "Thermodynamics/AnalyticalTypes.h"
 
 FAnalyticalInstrumentBase::FAnalyticalInstrumentBase(const FInstrumentConfig& InConfig)
 	: Config(InConfig)
@@ -26,10 +28,10 @@ void FAnalyticalInstrumentBase::Recalibrate(const FString& CalibratedBy, const F
 	Calibration.CalibratedBy = CalibratedBy;
 	Calibration.CalibrationStandard = Standard;
 	Calibration.HoursSinceCalibration = 0.0;
-	Calibration.CalibrationError = 0.5; // Reset to factory
+	Calibration.InitialDrift = 0.5; // Reset to factory default drift
 }
 
-FChemicalSpectrumData GenerateSpectrumForInstrument(
+FBlueprintChemicalSpectrumData GenerateSpectrumForInstrument(
 	EInstrumentFamily Family,
 	const FString& CompoundId,
 	double FieldFrequencyMHz,
@@ -65,5 +67,34 @@ FChemicalSpectrumData GenerateSpectrumForInstrument(
 		break;
 	}
 
-	return FUNIFACSolver::GenerateDeterministicSpectrum(CompoundId, SpectrumType, FieldFrequencyMHz, Solvent);
+	FChemicalSpectrumData PlainSpectrum;
+	switch (SpectrumType)
+	{
+	case ESpectrumType::UV_Vis:
+		PlainSpectrum = FSpectralHeuristics::GenerateUVVisSpectrum(CompoundId, FieldFrequencyMHz, Solvent);
+		break;
+	case ESpectrumType::FTIR:
+		PlainSpectrum = FSpectralHeuristics::GenerateFTIRSpectrum(CompoundId, FieldFrequencyMHz, Solvent);
+		break;
+	case ESpectrumType::H1_NMR:
+		PlainSpectrum = FSpectralHeuristics::GenerateH1NMRSpectrum(CompoundId, FieldFrequencyMHz, Solvent);
+		break;
+	case ESpectrumType::C13_NMR:
+		PlainSpectrum = FSpectralHeuristics::GenerateC13NMRSpectrum(CompoundId, FieldFrequencyMHz, Solvent);
+		break;
+	case ESpectrumType::EI_MS:
+		PlainSpectrum = FSpectralHeuristics::GenerateEIMSSpectrum(CompoundId, FieldFrequencyMHz, Solvent);
+		break;
+	case ESpectrumType::ESI_MS:
+		PlainSpectrum = FSpectralHeuristics::GenerateESIMSSpectrum(CompoundId, FieldFrequencyMHz, Solvent);
+		break;
+	case ESpectrumType::Raman:
+		PlainSpectrum = FSpectralHeuristics::GenerateRamanSpectrum(CompoundId, FieldFrequencyMHz, Solvent);
+		break;
+	default:
+		PlainSpectrum = FSpectralHeuristics::GenerateH1NMRSpectrum(CompoundId, FieldFrequencyMHz, Solvent);
+		break;
+	}
+
+	return PlainSpectrum.ToBlueprintType();
 }

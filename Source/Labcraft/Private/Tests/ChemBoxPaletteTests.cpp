@@ -2,7 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
-#include "Misc/PlatformTime.h"
+#include "HAL/PlatformTime.h"
 #include "ChemBox/ChemBoxPaletteWidget.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -374,7 +374,7 @@ bool FCompoundDispensingZeroCostTest::RunTest(const FString& Parameters)
     SearchIndex.BuildIndex(Catalog);
 
     UChemBoxPaletteWidget* PaletteWidget = NewObject<UChemBoxPaletteWidget>();
-    PaletteWidget->Initialize(Catalog, nullptr); // nullptr reaction chamber for unit test
+    PaletteWidget->InitializePalette(Catalog, nullptr); // nullptr reaction chamber for unit test
 
     // Verify Creative Mode gate passes
     TestTrue(TEXT("Palette reports Creative Mode access"), PaletteWidget->IsCreativeMode());

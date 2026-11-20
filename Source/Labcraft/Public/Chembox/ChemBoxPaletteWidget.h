@@ -12,6 +12,15 @@
 #include "Misc/Optional.h"
 #include "Async/Async.h"
 #include "Async/Future.h"
+#include "Widgets/SCompoundWidget.h"
+#include "Widgets/Views/SListView.h"
+#include "Widgets/Views/STableRow.h"
+#include "Widgets/Views/STableViewBase.h"
+#include "Layout/Geometry.h"
+#include "Styling/SlateColor.h"
+#include "Styling/SlateTypes.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Widgets/SWidget.h"
 #include "ChemBoxPaletteWidget.generated.h"
 
 // Forward declarations
@@ -198,7 +207,7 @@ public:
 
     /** Initialize the widget with compound catalog and reaction chamber reference */
     UFUNCTION(BlueprintCallable, Category = "ChemBox|Palette")
-    void Initialize(const TArray<FCompoundCatalogEntry>& InCatalog, AChemBoxReactionChamberActor* InReactionChamber);
+    void InitializePalette(const TArray<FCompoundCatalogEntry>& InCatalog, AChemBoxReactionChamberActor* InReactionChamber);
 
     /** Open the palette (checks Creative Mode gate) */
     UFUNCTION(BlueprintCallable, Category = "ChemBox|Palette")
